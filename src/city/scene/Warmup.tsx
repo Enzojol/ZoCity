@@ -22,6 +22,8 @@ export function Warmup({ skip, onSlow }: { skip: boolean; onSlow: () => boolean 
     Promise.all([document.fonts.load('700 132px Unbounded'), document.fonts.load('800 150px Unbounded')])
       .catch(() => undefined)
       .then(() => gl.compileAsync(scene, camera))
+      // Si la compilation échoue, la ville démarre quand même : les shaders se compileront à la volée
+      .catch((error) => console.warn('Compilation des shaders impossible, repli sur la compilation à la volée', error))
       .then(() => {
         if (!alive) return
         compiled.current = true
