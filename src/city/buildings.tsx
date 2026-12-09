@@ -399,11 +399,11 @@ export function Reserved() {
         <meshStandardMaterial color={yellow} roughness={0.6} />
       </mesh>
       <group ref={jib} position={[0.5, 2.7, -0.5]}>
-        <mesh position={[-0.55, 0, 0]} castShadow>
+        <mesh position={[-0.55, 0, 0]}>
           <boxGeometry args={[2.5, 0.07, 0.07]} />
           <meshStandardMaterial color={yellow} roughness={0.6} />
         </mesh>
-        <mesh position={[0.62, -0.06, 0]} castShadow>
+        <mesh position={[0.62, -0.06, 0]}>
           <boxGeometry args={[0.24, 0.16, 0.14]} />
           <meshStandardMaterial color="#4c4a66" roughness={0.7} />
         </mesh>
@@ -411,7 +411,7 @@ export function Reserved() {
           <boxGeometry args={[0.012, 1, 0.012]} />
           <meshStandardMaterial color="#2c2940" />
         </mesh>
-        <mesh position={[-1.25, -1.03, 0]} castShadow>
+        <mesh position={[-1.25, -1.03, 0]}>
           <boxGeometry args={[0.2, 0.08, 0.2]} />
           <meshStandardMaterial color="#57618f" roughness={0.6} />
         </mesh>
