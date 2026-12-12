@@ -55,8 +55,8 @@ export function staticPage() {
     </main>`
 }
 
-/** Décide avant le premier affichage : la ville si le navigateur peut l'afficher, le texte sinon. */
-export const CHOOSE_MODE = `(function(){try{var q=new URLSearchParams(location.search);if(q.has('texte'))return;var g=document.createElement('canvas').getContext('webgl2');if(g)document.documentElement.classList.add('city')}catch(e){}})()`
+/** Décide avant le premier affichage : la ville si le navigateur peut l'afficher, le texte sinon. La classe gl ne dit que « WebGL2 présent » : elle montre le lien vers la ville, même à qui a choisi ?texte. */
+export const CHOOSE_MODE = `(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search),g=document.createElement('canvas').getContext('webgl2');if(g)d.classList.add('gl');if(q.has('texte'))return;if(g)d.classList.add('city')}catch(e){}})()`
 
 export const STATIC_CSS = `
   body{margin:0;background:#14163a;color:#fff3e6;font:16px/1.6 'Instrument Sans',ui-sans-serif,system-ui,sans-serif}
@@ -71,7 +71,8 @@ export const STATIC_CSS = `
   #static a{color:#ffe14d}
   #static .s-role{font-size:18px}
   #static .s-meta{color:#ffc9c2;font-size:14px}
-  #static .s-city{margin-top:48px}
+  #static .s-city{display:none;margin-top:48px}
+  html.gl #static .s-city{display:block}
   #static ul.s-lines{list-style:none;margin:8px 0 0;padding:0}
   #static .s-lines li{margin:9px 0 0;padding-left:12px;border-left:2px solid #34376f}
   #static .s-lines li:first-child{margin-top:0}
