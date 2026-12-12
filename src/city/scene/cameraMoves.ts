@@ -96,6 +96,9 @@ export class LookAround {
         // On attrape la rue : glisser vers la droite la fait venir à droite
         this.drag.yaw += (e.clientX - this.lastX) * LOOK.perPixel
         this.drag.pitch += (e.clientY - this.lastY) * LOOK.perPixel
+        // Le cumul reste proche de la butée : le retour et le glissé inverse répondent tout de suite
+        this.drag.yaw = THREE.MathUtils.clamp(this.drag.yaw, -2 * LOOK.dragYaw, 2 * LOOK.dragYaw)
+        this.drag.pitch = THREE.MathUtils.clamp(this.drag.pitch, -2 * LOOK.dragPitch, 2 * LOOK.dragPitch)
         this.lastX = e.clientX
         this.lastY = e.clientY
       } else if (e.pointerType === 'mouse' && this.dragging === null && el.contains(e.target as Node)) {
