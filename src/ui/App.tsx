@@ -95,6 +95,7 @@ function Legend() {
             <button
               className={focus === p.id || hovered === p.id ? 'on' : ''}
               aria-label={`${p.number}. ${p.section}`}
+              aria-pressed={focus === p.id}
               onClick={() => setFocus(focus === p.id ? null : p.id)}
               onPointerEnter={() => setHovered(p.id)}
               onPointerLeave={() => setHovered(null)}
