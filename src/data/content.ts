@@ -4,8 +4,6 @@ export const IDENTITY = {
   name: 'Enzo Jolivet',
   role: 'Chef de projet technique',
   specialty: 'IA, Data & Automatisation',
-  domains: ['Web', 'Mobile', 'Machine learning'],
-  tagline: ['Je cadre.', 'Je construis.', 'Je déploie.'],
 }
 
 export interface Project {
@@ -20,10 +18,8 @@ export interface Project {
   demo?: string
   /** Page de présentation du projet, servie depuis public/. */
   caseStudy?: string
-  /** Visuel de la carte, à la place du dégradé. */
+  /** Visuel du panneau. */
   image?: string
-  /** Dégradé utilisé comme visuel tant qu'il n'y a pas de screenshot. */
-  gradient: string
 }
 
 export const PROJECTS: Project[] = [
@@ -36,7 +32,6 @@ export const PROJECTS: Project[] = [
     tech: ['React Native', 'Expo', 'TypeScript', 'FastAPI', 'PostgreSQL'],
     caseStudy: '/gymzo/',
     image: '/gymzo/cover.jpg',
-    gradient: 'linear-gradient(135deg, #0b0a08 0%, #ff5a1f 60%, #ff2e7e 100%)',
   },
   {
     slug: 'zocity',
@@ -47,7 +42,6 @@ export const PROJECTS: Project[] = [
     tech: ['React', 'Three.js', 'R3F', 'Blender', 'TypeScript', 'Zustand'],
     github: 'https://github.com/Enzojol/ZoCity',
     image: '/zocity/cover.jpg',
-    gradient: 'linear-gradient(135deg, #1d2b4f 0%, #6d5ae8 55%, #ff9e6d 100%)',
   },
 ]
 
