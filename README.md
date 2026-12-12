@@ -35,6 +35,7 @@ plonge au niveau de la rue. La ville se laisse tourner, approcher, et une fois d
 npm install
 npm run dev     # http://localhost:3001
 npm run build   # vérification des types et build de production
+npm run preview # sert le build sur http://localhost:3001
 npm run lint    # ESLint
 npm run bake    # reconstruit les modèles (Blender requis), ou : npm run bake -- gym tower
 ```
@@ -48,6 +49,8 @@ blender/
   lib.py            # matériaux, volumes, lumière du crépuscule, bake, export
   models/           # un script par modèle
 scripts/bake-city.sh
+docs/cv/cv.html     # source du CV ; la commande qui l’imprime en public/cv-enzo-jolivet.pdf est en tête du fichier
+public/gymzo/       # page statique du projet Gymzo
 src/
   city/
     places.ts       # le registre des lieux
