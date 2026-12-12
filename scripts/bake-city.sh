@@ -11,7 +11,7 @@ trap 'rm -rf "$RAW"' EXIT
 
 # modèle:taille d'atlas[:échantillons]. Les bâtiments vus de près ont droit à plus de détail que le fond.
 # Les immeubles de fond ont de grands murs unis, où le bruit de la cuisson se voit : plus d'échantillons.
-ALL="gym:2048 tower:2048 school:2048 workshop:1536 post:1536 interests:2048 square:2048 filler:2048:1024"
+ALL="gym:2048 tower:2048 school:2048 workshop:1536 post:1536 depot:1536 interests:2048 square:2048 filler:2048:1024"
 WANTED="${*:-}"
 
 # Un nom mal tapé ne doit pas passer pour une cuisson réussie
