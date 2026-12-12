@@ -7,7 +7,7 @@ import { makeBaked } from './shaders'
 /** Une unité de modèle dans la ville. Commune à tout : c'est ce qui garde les bâtiments cohérents entre eux. */
 export const MODEL_SCALE = 0.52
 
-export const MODEL_URLS = ['gym', 'tower', 'school', 'workshop', 'post', 'interests', 'square', 'filler'].map((n) => `/city/${n}.glb`)
+export const MODEL_URLS = ['gym', 'tower', 'school', 'workshop', 'post', 'depot', 'interests', 'square', 'filler'].map((n) => `/city/${n}.glb`)
 MODEL_URLS.forEach((url) => useGLTF.preload(url))
 
 export function useBaked(url: string) {

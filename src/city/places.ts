@@ -5,9 +5,9 @@
 // L'ordre des entrées donne les numéros affichés sur la carte.
 import type { ComponentType } from 'react'
 import { plotCenter, plotHalfSize, type Plot, type Sightline } from './layout'
-import { Gym, Interests, Post, School, Square, Tower, Workshop } from './buildings'
+import { Depot, Gym, Interests, Post, School, Square, Tower, Workshop } from './buildings'
 import { FOV_CLOSE, PLINTH, type PlaceId, type V3 } from './store'
-import { ContactPanel, ExperiencePanel, GymPanel, InterestsPanel, SchoolPanel, SkillsPanel, ZoCityPanel } from '@/ui/panels'
+import { ContactPanel, ExperiencePanel, GymPanel, InterestsPanel, OpenSourcePanel, SchoolPanel, SkillsPanel, ZoCityPanel } from '@/ui/panels'
 
 interface PlaceEntry {
   id: PlaceId
@@ -95,6 +95,15 @@ const ENTRIES: PlaceEntry[] = [
     Panel: ZoCityPanel,
   },
   {
+    id: 'opensource',
+    section: 'Open source',
+    building: 'Dépôt · projets publiés',
+    plot: { block: [8, 8], lots: ['se'] },
+    height: 1.55,
+    Model: Depot,
+    Panel: OpenSourcePanel,
+  },
+  {
     id: 'formation',
     section: 'Formation',
     building: 'École',
@@ -163,11 +172,8 @@ export const PLACE_LIST: Place[] = ENTRIES.map((e, i) => {
 
 export const PLACES: Record<PlaceId, Place> = Object.fromEntries(PLACE_LIST.map((p) => [p.id, p]))
 
-/** Terrains à construire : la grue dit que la ville continue, sans lien cliquable. */
-export const RESERVED: Plot[] = [
-  { block: [8, 8], lots: ['se'] },
-  { block: [0, -8], lots: ['sw'] },
-]
+/** Terrain à construire : la grue dit que la ville continue, sans lien cliquable. */
+export const RESERVED: Plot[] = [{ block: [0, -8], lots: ['sw'] }]
 
 export const PLOTS: Plot[] = [...PLACE_LIST.map((p) => p.plot), ...RESERVED]
 

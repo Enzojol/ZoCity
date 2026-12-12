@@ -4,8 +4,11 @@
 import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
+import { DEPOT_PROJECTS } from '@/data/content'
 import { MODEL_SCALE, useBaked } from './models'
 import { useVille, type PlaceId, type V3 } from './store'
+
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function Baked({ url }: { url: string }) {
   return <primitive object={useBaked(url)} />
@@ -352,6 +355,53 @@ export function Interests() {
       <Sign id="interets" text="LIBRAIRIE" at={[-2.9, 3.32, 1.42]} size={[3, 0.48]} color={[3.2, 2.5, 1.5]} />
       <Sign id="interets" text="HOMELAB" at={[2.9, 1.86, 1.47]} size={[2.1, 0.34]} color={[1.5, 3.4, 2.6]} />
       <ServerLeds id="interets" at={[2.9, 0, -1.5]} />
+    </Scaled>
+  )
+}
+
+/**
+ * Un voyant par projet publié au-dessus de la porte, dans la couleur de sa pile de caisses :
+ * il respire lentement au repos, plus vite et plus fort quand on regarde le dépôt.
+ */
+function StatusLamps({ id, at }: { id: PlaceId; at: V3 }) {
+  const materials = useRef<(THREE.MeshBasicMaterial | null)[]>([])
+  const colors = useMemo(() => DEPOT_PROJECTS.map((p) => new THREE.Color(p.accent ?? '#ffffff')), [])
+  const phase = useRef(0)
+  const activity = useActivity(id, 4)
+  useFrame((_, dt) => {
+    const a = activity.current
+    phase.current += Math.min(dt, 0.05) * (1.1 + a * 2.6)
+    materials.current.forEach((m, i) => {
+      if (!m) return
+      // Décalés d'un tiers de cycle : les trois ne s'allument jamais d'un bloc
+      const breath = REDUCED_MOTION ? 0.5 : 0.5 + 0.5 * Math.sin(phase.current + (i * Math.PI * 2) / 3)
+      const k = 1.4 + a * 1.8 + breath * (0.9 + a * 2.4)
+      m.color.copy(colors[i]).multiplyScalar(k)
+    })
+  })
+  return (
+    <group position={at}>
+      {colors.map((_, i) => (
+        <mesh key={i} position={[(i - (colors.length - 1) / 2) * 0.36, 0, 0]}>
+          <sphereGeometry args={[0.042, 14, 10]} />
+          <meshBasicMaterial
+            ref={(m) => {
+              materials.current[i] = m
+            }}
+            toneMapped={false}
+          />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+export function Depot() {
+  return (
+    <Scaled>
+      <Baked url="/city/depot.glb" />
+      <Sign id="opensource" text="DÉPÔT" at={[0, 2.6, 1.43]} size={[1.9, 0.4]} color={[3.6, 2.9, 1.7]} rest={0.65} />
+      <StatusLamps id="opensource" at={[0, 2.24, 1.45]} />
     </Scaled>
   )
 }
