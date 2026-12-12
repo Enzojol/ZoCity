@@ -114,7 +114,7 @@ export function Marker({ place }: { place: Place }) {
   return (
     <Html position={place.marker} center zIndexRange={[20, 10]} style={{ pointerEvents: hidden ? 'none' : 'auto' }}>
       <button
-        className={`pin ${hidden ? 'pin-hidden' : ''} ${hovered === place.id ? 'pin-on' : ''}`}
+        className={`pin ${hidden ? 'pin-hidden' : ''} ${hovered === place.id ? 'pin-on' : ''} ${place.label ? `pin-${place.label}` : ''}`}
         // inert : masqué, le marqueur sort aussi de l'arbre d'accessibilité et ne peut plus être activé
         inert={hidden}
         aria-label={`${place.building} : ${place.section}`}

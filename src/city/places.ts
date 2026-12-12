@@ -19,6 +19,10 @@ interface PlaceEntry {
   height: number
   /** Vue depuis la rue, calculée par défaut à partir du terrain et de la hauteur. À régler seulement si un voisin la gêne. */
   view?: Partial<StreetView>
+  /** Deux lieux du même bloc ont des marqueurs voisins : l'un décale le sien au sol (x, z), et leurs étiquettes s'écartent. */
+  markerShift?: [number, number]
+  /** Côté de l'étiquette du marqueur, à droite par défaut. Au-dessus, elle ne sort pas d'un écran étroit pour un lieu du bord est. */
+  label?: 'left' | 'above'
   Model: ComponentType
   Panel: ComponentType
 }
@@ -100,6 +104,8 @@ const ENTRIES: PlaceEntry[] = [
     building: 'Dépôt · projets publiés',
     plot: { block: [8, 8], lots: ['se'] },
     height: 1.55,
+    markerShift: [0.9, 0],
+    label: 'above',
     Model: Depot,
     Panel: OpenSourcePanel,
   },
@@ -139,6 +145,7 @@ const ENTRIES: PlaceEntry[] = [
     building: 'Bureau de poste',
     plot: { block: [8, 8], lots: ['sw'] },
     height: 3.5,
+    label: 'left',
     Model: Post,
     Panel: ContactPanel,
   },
@@ -161,7 +168,7 @@ export const PLACE_LIST: Place[] = ENTRIES.map((e, i) => {
     ...e,
     number: i + 1,
     center: [x, 0, z],
-    marker: [x, e.height + 0.35, z],
+    marker: [x + (e.markerShift?.[0] ?? 0), e.height + 0.35, z + (e.markerShift?.[1] ?? 0)],
     halfSize: plotHalfSize(e.plot),
     camera: {
       position: [from[0], eye, from[1]],
