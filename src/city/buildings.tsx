@@ -375,7 +375,8 @@ function StatusLamps({ id, at }: { id: PlaceId; at: V3 }) {
       if (!m) return
       // Décalés d'un tiers de cycle : les trois ne s'allument jamais d'un bloc
       const breath = REDUCED_MOTION ? 0.5 : 0.5 + 0.5 * Math.sin(phase.current + (i * Math.PI * 2) / 3)
-      const k = 1.4 + a * 1.8 + breath * (0.9 + a * 2.4)
+      // Plafond assez bas pour que l'orange reste orange : plus fort, l'étalonnage le blanchit
+      const k = 0.9 + a * 0.5 + breath * (0.5 + a * 0.6)
       m.color.copy(colors[i]).multiplyScalar(k)
     })
   })
