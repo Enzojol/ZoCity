@@ -15,7 +15,7 @@ class FallBackToText extends Component<{ children: ReactNode }, { failed: boolea
     return { failed: true }
   }
   componentDidCatch() {
-    document.documentElement.classList.remove('city')
+    document.documentElement.classList.remove('city', 'gl')
   }
   render() {
     return this.state.failed ? null : this.props.children
