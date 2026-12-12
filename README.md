@@ -13,10 +13,11 @@ plonge au niveau de la rue. La ville se laisse tourner, approcher, et une fois d
 | 1  | Immeuble d'affaires   | Expériences       |
 | 2  | Salle de sport        | Gymzo             |
 | 3  | Maquette sur la place | ZoCity            |
-| 4  | École                 | Formation         |
-| 5  | Atelier               | Compétences       |
-| 6  | Librairie et garage   | Centres d'intérêt |
-| 7  | Bureau de poste       | Contact           |
+| 4  | Dépôt                 | Open source       |
+| 5  | École                 | Formation         |
+| 6  | Atelier               | Compétences       |
+| 7  | Librairie et garage   | Centres d'intérêt |
+| 8  | Bureau de poste       | Contact           |
 
 | Au niveau de la rue, Gymzo…                         | …et l'immeuble d'affaires                                    |
 | --------------------------------------------------- | ------------------------------------------------------------ |
@@ -27,7 +28,7 @@ plonge au niveau de la rue. La ville se laisse tourner, approcher, et une fois d
 - React 19, Vite, TypeScript
 - Three.js via React Three Fiber (`@react-three/drei`, `@react-three/postprocessing`), Zustand
 - Blender piloté par script pour modéliser les bâtiments et cuire leur lumière dans des atlas
-- `gltf-transform` pour la compression : les 8 modèles pèsent 2,2 Mo au total
+- `gltf-transform` pour la compression : les 9 modèles pèsent 2,5 Mo au total
 
 ## Développement
 
