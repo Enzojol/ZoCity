@@ -6,7 +6,7 @@ import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { terrainHeight } from '../layout'
 import { readFootprint } from './footprint'
-import { clearance, REDUCED_MOTION, streetCamera } from './focus'
+import { clearance, disposeTree, REDUCED_MOTION, streetCamera } from './focus'
 import { PIER } from './harbour'
 import { junctionWait, legCars, legWalkers, onBlock } from './network'
 import { buildWalkways, SPREAD, type WalkPath, type Walkways } from './walkways'
@@ -344,6 +344,8 @@ function createCrowd(isMobile: boolean) {
 export function People({ isMobile }: { isMobile: boolean }) {
   const scene = useThree((s) => s.scene)
   const crowd = useMemo(() => createCrowd(isMobile), [isMobile])
+  // Passer sous 768 px (ou l'inverse) refait la foule : l'ancienne rend ses tampons
+  useEffect(() => () => disposeTree(crowd.group), [crowd])
   // Une fois la ville posée, on lit l'emprise des bâtiments pour savoir où l'on peut marcher
   useEffect(() => crowd.setup(buildWalkways(readFootprint(scene))), [crowd, scene])
   // Figés, ils gardent leur place de départ : la caméra de rue continue d'écarter ceux qui la touchent

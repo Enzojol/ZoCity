@@ -1,9 +1,9 @@
 // Quelques mouettes qui tournent au-dessus de la plage : elles battent des ailes, puis planent un moment.
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { clearance, REDUCED_MOTION, streetCamera } from './focus'
+import { clearance, disposeTree, REDUCED_MOTION, streetCamera } from './focus'
 
 function painted(g: THREE.BufferGeometry, color: THREE.ColorRepresentation) {
   const c = new THREE.Color(color)
@@ -60,6 +60,14 @@ export function Gulls({ isMobile }: { isMobile: boolean }) {
     }
     return { body, wings, bird: new THREE.Object3D(), hinge: new THREE.Matrix4(), wing: new THREE.Matrix4() }
   }, [count])
+
+  useEffect(
+    () => () => {
+      disposeTree(meshes.body)
+      disposeTree(meshes.wings)
+    },
+    [meshes],
+  )
 
   useFrame((state) => {
     const { body, wings, bird, hinge, wing } = meshes

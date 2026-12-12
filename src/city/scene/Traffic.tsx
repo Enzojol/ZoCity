@@ -1,11 +1,11 @@
 // La circulation : les véhicules suivent le réseau des rues, ralentissent aux carrefours, tournent,
 // s'attendent les uns les autres et laissent passer les piétons. Rien ne disparaît : une impasse se finit en demi-tour.
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { junctionQuarters, junctionWait, LANE, LANES_FROM, legCars, legOf, legWalkers, ROADS, type Lane } from './network'
 import { vehicleKinds, type VehicleKind } from './vehicles'
-import { clearanceBox, REDUCED_MOTION, streetCamera } from './focus'
+import { clearanceBox, disposeTree, REDUCED_MOTION, streetCamera } from './focus'
 
 const ON_LANE = 0
 const TURNING = 1
@@ -298,6 +298,7 @@ function createTraffic(isMobile: boolean) {
 
 export function Traffic({ isMobile }: { isMobile: boolean }) {
   const traffic = useMemo(() => createTraffic(isMobile), [isMobile])
+  useEffect(() => () => disposeTree(traffic.group), [traffic])
   useFrame((_, dt) => traffic.step(REDUCED_MOTION ? 0 : Math.min(dt, 0.05)))
   return <primitive object={traffic.group} />
 }

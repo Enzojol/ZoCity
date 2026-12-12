@@ -1,4 +1,5 @@
 // Ce qui bouge dans la ville s'efface autour de la caméra de rue : rien ne doit la traverser.
+import * as THREE from 'three'
 import { PLACES } from '../places'
 import { useVille } from '../store'
 
@@ -36,4 +37,16 @@ export function clearanceBox(c: { x: number; z: number } | null, x: number, z: n
   const along = Math.max(0, Math.abs(rx * hx + rz * hz) - halfLength)
   const across = Math.max(0, Math.abs(-rx * hz + rz * hx) - halfWidth)
   return clearance(ORIGIN, along, across, 0.12, 0.32)
+}
+
+/** Libère ce que l'arbre tient sur la carte graphique : un objet posé tel quel dans la scène n'est jamais libéré par R3F. */
+export function disposeTree(root: THREE.Object3D) {
+  root.traverse((o) => {
+    if (o instanceof THREE.InstancedMesh) o.dispose()
+    const m = o as THREE.Mesh
+    m.geometry?.dispose()
+    const mat = m.material as THREE.Material | THREE.Material[] | undefined
+    if (Array.isArray(mat)) mat.forEach((x) => x.dispose())
+    else mat?.dispose()
+  })
 }
