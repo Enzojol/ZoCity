@@ -180,4 +180,5 @@ a { color: inherit; text-decoration: none; }
   .pin-pulse { animation: none; opacity: 0; }
   .panel { animation: none; }
   .loader { transition-duration: 0.01s; }
+  .hud, .identity, .identity h1, .pin, .pin-head, .loader-bar span { transition-duration: 0.01s; }
 }
