@@ -20,7 +20,8 @@ export const useVille = create<VilleState>((set) => ({
   focus: null,
   hovered: null,
   setPhase: (phase) => set({ phase }),
-  setFocus: (focus) => set({ focus, hovered: null }),
+  // Un lieu ne s'ouvre qu'une fois la ville libre : pendant le chargement et la descente, les commandes invisibles du HUD ne doivent rien déclencher
+  setFocus: (focus) => set((s) => (focus === null || s.phase === 'city' ? { focus, hovered: null } : {})),
   setHovered: (hovered) => set({ hovered }),
 }))
 
