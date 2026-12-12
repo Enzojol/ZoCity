@@ -50,14 +50,12 @@ a { color: inherit; text-decoration: none; }
 .legend { position: absolute; left: 24px; top: 112px; width: 190px; padding: 14px 10px 8px; background: rgba(20, 22, 58, 0.9); border-radius: 6px; pointer-events: auto; }
 .legend h2 { margin: 0 8px 10px; font: 500 10.5px/1 var(--display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--blush); }
 .legend ul { list-style: none; margin: 0; padding: 0; }
-.legend li > button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 4px 8px; border-radius: 4px; text-align: left; }
-.legend li > button { transition: background 0.15s; }
+.legend li > button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 4px 8px; border-radius: 4px; text-align: left; transition: background 0.15s; }
 .legend li > button:hover, .legend li > button.on, .legend li > button:focus-visible { background: rgba(255, 225, 77, 0.16); outline: none; }
 .legend li > button:focus-visible { box-shadow: inset 0 0 0 2px var(--neon); }
 .legend .num { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--neon); color: var(--night); font: 700 10.5px/1 var(--display); }
 .legend .txt { display: flex; flex-direction: column; gap: 1px; }
 .legend b { font-size: 14px; font-weight: 600; }
-.legend i { display: none; }
 /* Lieu ouvert : la légende se replie en colonne de numéros pour laisser voir la rue, et se déplie au survol ou au clavier */
 @media (min-width: 768px) {
   .hud.focused .legend:not(:hover):not(:focus-within) { width: auto; padding-top: 8px; }

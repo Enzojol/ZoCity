@@ -103,7 +103,6 @@ function Legend() {
               <span className="num">{p.number}</span>
               <span className="txt">
                 <b>{p.section}</b>
-                <i>{p.building}</i>
               </span>
             </button>
           </li>
