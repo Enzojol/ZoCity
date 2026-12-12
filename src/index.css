@@ -20,8 +20,9 @@ a { color: inherit; text-decoration: none; }
 .loader-bar { display: block; width: min(260px, 60vw); height: 3px; background: rgba(255, 255, 255, 0.22); border-radius: 2px; overflow: hidden; }
 .loader-bar span { display: block; height: 100%; background: var(--neon); transform-origin: left; transition: transform 0.3s ease; }
 
-.hud { position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0; transition: opacity 1s ease; }
-.hud.show { opacity: 1; }
+/* visibility en plus de l'opacité : tant que la ville n'est pas libre, les commandes ne sont ni au clavier ni au toucher */
+.hud { position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 1s ease; }
+.hud.show { opacity: 1; visibility: visible; }
 .hud a, .hud button { pointer-events: auto; }
 
 .hud::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 210px; background: linear-gradient(rgba(20, 22, 58, 0.72), rgba(20, 22, 58, 0.36) 55%, transparent); }
