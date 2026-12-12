@@ -37,8 +37,6 @@ export function terrainHeight(x: number, z: number) {
 const QUIET = ['#d9b9ad', '#cfa6ab', '#aab9c9', '#ddd2c2', '#a5b2c0', '#b9a7c6', '#9dbcb9', '#cf9c8c', '#c9c4d6']
 /** Étages des modèles dessinés de filler.glb, dans l'ordre. */
 const DESIGN_FLOORS = [2, 2, 3, 3, 4, 4, 5, 6, 7, 9]
-/** Étages de chaque modèle de filler.glb : les dessinés, puis leurs copies symétriques dans le même ordre. */
-export const FILLER_FLOORS = [...DESIGN_FLOORS, ...DESIGN_FLOORS]
 /** Deux lots plus proches que ça se voient côte à côte, y compris de part et d'autre d'une rue. */
 const NEIGHBOUR = 5.2
 /** Hauteur permise par quartier, en étages. Un bloc absent d'ici ne reçoit aucun immeuble de fond. */
