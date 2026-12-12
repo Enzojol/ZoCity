@@ -250,8 +250,7 @@ export function CameraRig({ isMobile }: { isMobile: boolean }) {
     } else {
       c.smoothTime = 1.05
       c.setLookAt(p.x, p.y, p.z, q.x, q.y, q.z, !REDUCED_MOTION)
-      // Les limites ne reviennent qu'une fois la caméra rentrée, sinon elles contrarient le retour
-      const id = window.setTimeout(() => {
+      const lock = () => {
         c.minPolarAngle = Math.PI / 2 - rest.elevation - ORBIT.higher
         c.maxPolarAngle = Math.min(Math.PI / 2 - rest.elevation + ORBIT.lower, Math.PI / 2 - ORBIT.minElevation)
         c.minAzimuthAngle = REST_AZIMUTH - ORBIT.azimuth
@@ -265,7 +264,14 @@ export function CameraRig({ isMobile }: { isMobile: boolean }) {
         c.touches.one = CameraControlsImpl.ACTION.TOUCH_ROTATE
         c.touches.two = CameraControlsImpl.ACTION.TOUCH_DOLLY
         c.touches.three = 0
-      }, 1500)
+      }
+      // Déjà en vue d'arrivée (descente finie, ou redimensionnement au repos) : rien ne contrarie les limites.
+      // Au retour d'un lieu, elles ne reviennent qu'une fois la caméra rentrée, sinon elles contrarient le retour
+      if (from === null) {
+        lock()
+        return
+      }
+      const id = window.setTimeout(lock, 1500)
       return () => window.clearTimeout(id)
     }
   }, [focus, phase, rest])
