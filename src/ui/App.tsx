@@ -55,8 +55,16 @@ function Panel() {
     if (focus) wasOpen.current = true
     else if (wasOpen.current) {
       wasOpen.current = false
-      const lost = !document.activeElement || document.activeElement === document.body
-      if (lost && opener.current?.isConnected) opener.current.focus({ preventScroll: true })
+      // Un marqueur de la carte ne redevient actif qu'une image ou deux plus tard, la scène 3D se met à jour de son côté :
+      // le retour du clavier l'attend au lieu de retomber sur le début de la page
+      const restore = (tries: number) => {
+        const el = opener.current
+        if (!el?.isConnected) return
+        if (el.closest('[inert]') && tries > 0) return void requestAnimationFrame(() => restore(tries - 1))
+        const lost = !document.activeElement || document.activeElement === document.body
+        if (lost) el.focus({ preventScroll: true })
+      }
+      restore(5)
     }
   }, [focus])
   if (!focus) return null
