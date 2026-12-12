@@ -14,6 +14,15 @@ trap 'rm -rf "$RAW"' EXIT
 ALL="gym:2048 tower:2048 school:2048 workshop:1536 post:1536 interests:2048 square:2048 filler:2048:1024"
 WANTED="${*:-}"
 
+# Un nom mal tapé ne doit pas passer pour une cuisson réussie
+NAMES=" $(for entry in $ALL; do printf '%s ' "${entry%%:*}"; done)"
+for want in $WANTED; do
+  case "$NAMES" in
+    *" $want "*) ;;
+    *) echo "modèle inconnu : $want (connus :${NAMES% })" >&2; exit 1 ;;
+  esac
+done
+
 for entry in $ALL; do
   IFS=: read -r name atlas samples <<<"$entry"
   samples="${samples:-256}"
