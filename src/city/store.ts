@@ -27,6 +27,9 @@ export const useVille = create<VilleState>((set) => ({
 
 export type V3 = [number, number, number]
 
+/** Mouvement réduit : lu une fois au chargement, la ville garde son image mais ne s'anime plus. */
+export const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 /** Le socle, et son centre au sol. */
 export const PLINTH = { xMin: -19.25, xMax: 11.25, zMin: -11.25, zMax: 13, bottom: -3.4 }
 export const CENTER: V3 = [(PLINTH.xMin + PLINTH.xMax) / 2, 0, (PLINTH.zMin + PLINTH.zMax) / 2]

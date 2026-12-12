@@ -3,7 +3,8 @@ import { useEffect, useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { clearance, disposeTree, REDUCED_MOTION, streetCamera } from './focus'
+import { REDUCED_MOTION } from '../store'
+import { clearance, disposeTree, streetCamera } from './focus'
 
 function painted(g: THREE.BufferGeometry, color: THREE.ColorRepresentation) {
   const c = new THREE.Color(color)

@@ -4,9 +4,8 @@ import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { Html } from '@react-three/drei'
 import * as THREE from 'three'
 import type { Place } from '../places'
-import { useVille } from '../store'
+import { REDUCED_MOTION, useVille } from '../store'
 
-const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 /** Durée du petit rebond d'un bâtiment qu'on ouvre, comme un immeuble qu'on pose dans un jeu de construction de ville. */
 const POP_SECONDS = 0.55
 const RIPPLE_SECONDS = 0.8

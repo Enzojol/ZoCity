@@ -5,7 +5,8 @@ import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { junctionQuarters, junctionWait, LANE, LANES_FROM, legCars, legOf, legWalkers, ROADS, type Lane } from './network'
 import { vehicleKinds, type VehicleKind } from './vehicles'
-import { clearanceBox, disposeTree, REDUCED_MOTION, streetCamera } from './focus'
+import { REDUCED_MOTION } from '../store'
+import { clearanceBox, disposeTree, streetCamera } from './focus'
 
 const ON_LANE = 0
 const TURNING = 1

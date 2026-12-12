@@ -6,9 +6,7 @@ import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { DEPOT_PROJECTS } from '@/data/content'
 import { MODEL_SCALE, useBaked } from './models'
-import { useVille, type PlaceId, type V3 } from './store'
-
-const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+import { REDUCED_MOTION, useVille, type PlaceId, type V3 } from './store'
 
 function Baked({ url }: { url: string }) {
   return <primitive object={useBaked(url)} />

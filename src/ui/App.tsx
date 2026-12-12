@@ -4,9 +4,9 @@ import { useProgress } from '@react-three/drei'
 import { CONTACT, IDENTITY } from '@/data/content'
 import { PLACE_LIST, PLACES } from '@/city/places'
 import { Scene } from '@/city/Scene'
-import { useVille } from '@/city/store'
+import { REDUCED_MOTION, useVille } from '@/city/store'
 
-const SKIP = new URLSearchParams(window.location.search).has('skip') || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const SKIP = new URLSearchParams(window.location.search).has('skip') || REDUCED_MOTION
 
 /** Si la ville ne peut pas se charger, le visiteur retombe sur la version texte plutôt que sur un écran vide. */
 class FallBackToText extends Component<{ children: ReactNode }, { failed: boolean }> {

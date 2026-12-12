@@ -2,8 +2,7 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { CENTER } from '../store'
-import { REDUCED_MOTION } from './focus'
+import { CENTER, REDUCED_MOTION } from '../store'
 
 /** Ellipse un peu plus large que le socle, hauteur de vol, et un tour en cinq minutes : il glisse sans attirer l'œil. */
 const ORBIT = { rx: 20, rz: 17.5, y: 4.8, seconds: 300 }

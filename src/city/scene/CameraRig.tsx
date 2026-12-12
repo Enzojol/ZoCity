@@ -5,12 +5,11 @@ import { CameraControls, CameraControlsImpl } from '@react-three/drei'
 import * as THREE from 'three'
 import { U } from '../shaders'
 import { PLACE_LIST, PLACES } from '../places'
-import { CENTER, FOV_CLOSE, FOV_FAR, PLINTH, REST_AZIMUTH, restElevation, useVille } from '../store'
+import { CENTER, FOV_CLOSE, FOV_FAR, PLINTH, REDUCED_MOTION, REST_AZIMUTH, restElevation, useVille } from '../store'
 import { Flight, IdleDrift, LookAround } from './cameraMoves'
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
-const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const DESCENT_SECONDS = 4.5
 /** Vitesse commune de l'objectif et du décentrage : ils suivent le vol de la caméra. */
 const LENS_RATE = 2.1

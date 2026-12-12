@@ -3,9 +3,6 @@ import * as THREE from 'three'
 import { PLACES } from '../places'
 import { useVille } from '../store'
 
-/** Mouvement réduit : la vie de la ville reste en place mais s'immobilise, sans quitter l'image. */
-export const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
 const cam = { x: 0, z: 0 }
 const ORIGIN = { x: 0, z: 0 }
 
