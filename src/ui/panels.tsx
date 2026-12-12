@@ -1,6 +1,6 @@
 // Contenu des panneaux, tiré des vraies données du site.
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
-import { CONTACT, INTERESTS, JOBS, SCHOOLS, SKILLS, SOCIALS, projectBySlug, type Project } from '@/data/content'
+import { CONTACT, DEPOT_PROJECTS, INTERESTS, JOBS, SCHOOLS, SKILLS, SOCIALS, projectBySlug, type Project } from '@/data/content'
 import { MODEL_URLS } from '@/city/models'
 import { useRenderStats } from '@/city/renderStats'
 import { resultLines } from './results'
@@ -83,6 +83,34 @@ export function ZoCityPanel() {
     <ProjectBody project={ZOCITY}>
       <UnderTheHood />
     </ProjectBody>
+  )
+}
+
+/** Les projets publiés : une pile de caisses chacun au dépôt, la même couleur sur sa pastille. */
+export function OpenSourcePanel() {
+  return (
+    <div className="stack depot">
+      {DEPOT_PROJECTS.map((p) => (
+        <section key={p.slug}>
+          <span className="period">{p.kind}</span>
+          <h3>
+            {p.accent && <span className="dot" style={{ background: p.accent }} />}
+            {p.title}
+          </h3>
+          <p>{p.description}</p>
+          <ul className="tags">
+            {p.tech.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          {p.github && (
+            <a className="cta ghost" href={p.github} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+          )}
+        </section>
+      ))}
+    </div>
   )
 }
 

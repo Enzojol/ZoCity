@@ -113,6 +113,11 @@ a { color: inherit; text-decoration: none; }
 .stack .tags { margin: 0; }
 .stack .period { font-size: 13px; font-weight: 500; color: var(--neon); }
 .dot { width: 9px; height: 9px; border-radius: 50%; }
+/* Dépôt : un bloc par projet publié, séparés d'un filet, le lien sous ses étiquettes */
+.depot section { display: grid; justify-items: start; gap: 8px; }
+.depot section + section { padding-top: 22px; border-top: 1px solid rgba(255, 201, 194, 0.18); }
+.depot h3 { margin: 0; }
+.depot .tags { margin: 4px 0 6px; }
 .stack .email { margin: 2px 0 12px; font-size: 18px; font-weight: 500; color: #fff; overflow-wrap: anywhere; }
 .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .links a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 4px; background: var(--night-2); font-size: 15px; }

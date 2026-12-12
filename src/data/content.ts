@@ -20,6 +20,10 @@ export interface Project {
   caseStudy?: string
   /** Visuel du panneau. */
   image?: string
+  /** Rangé au dépôt, avec les autres projets publiés, plutôt que dans un bâtiment à lui. */
+  depot?: boolean
+  /** Couleur de sa pile de caisses au dépôt, reprise par son voyant au-dessus de la porte. */
+  accent?: string
 }
 
 export const PROJECTS: Project[] = [
@@ -43,7 +47,43 @@ export const PROJECTS: Project[] = [
     github: 'https://github.com/Enzojol/ZoCity',
     image: '/zocity/cover.jpg',
   },
+  {
+    slug: 'last-track',
+    title: 'Last Track',
+    kind: 'App macOS',
+    description:
+      'Une app de barre de menus qui montre quels agents de code travaillent sur le Mac (Claude Code, Codex et d’autres), le garde éveillé pendant ce temps, puis peut le mettre en veille ou l’éteindre quand le dernier a fini, après un compte à rebours annulable.',
+    tech: ['Swift 6', 'SwiftUI', 'AppKit', 'Swift Testing'],
+    github: 'https://github.com/Enzojol/LastTrack',
+    depot: true,
+    accent: '#ff8a3d',
+  },
+  {
+    slug: 'fandom-kb',
+    title: 'fandom-kb',
+    kind: 'Skill Claude Code',
+    description:
+      'Télécharge un wiki Fandom ou MediaWiki dans une base SQLite locale, pour que Claude réponde aux questions de classement, de comptage et de comparaison avec du SQL plutôt qu’à partir d’extraits de recherche. Sur 21 questions et 3 wikis : 98 % de bonnes réponses, contre 62 % avec la recherche web seule.',
+    tech: ['Python', 'SQLite', 'API MediaWiki'],
+    github: 'https://github.com/Enzojol/WikiFandom-Skill',
+    depot: true,
+    accent: '#5f9dff',
+  },
+  {
+    slug: 'homelab-ops',
+    title: 'homelab-ops',
+    kind: 'Skills Claude Code',
+    description:
+      'Des skills pour administrer un homelab sans casse : snapshot ou sauvegarde avant chaque écriture Proxmox, validation et garde-fou anti-verrouillage avant chaque changement de politique Tailscale. Du Markdown et du Bash, avec curl et jq pour seules dépendances.',
+    tech: ['Bash', 'Proxmox', 'Tailscale'],
+    github: 'https://github.com/Enzojol/claude-homelab-skills',
+    depot: true,
+    accent: '#4fd39a',
+  },
 ]
+
+/** Les projets publiés rangés au dépôt, dans l'ordre de leurs piles de caisses. */
+export const DEPOT_PROJECTS = PROJECTS.filter((p) => p.depot)
 
 /** Le projet de ce slug. Appelé au chargement des panneaux : un slug inconnu échoue tout de suite, au lieu d'un panneau vide. */
 export function projectBySlug(slug: string): Project {
