@@ -189,6 +189,7 @@ export function CameraRig({ isMobile }: { isMobile: boolean }) {
   const flight = useRef(new Flight())
   const touching = useRef(false)
   const previous = useRef<string | null>(null)
+  const returning = useRef(false)
   const gl = useThree((s) => s.gl)
   const surface = useThree((s) => s.events.connected) as HTMLElement | undefined
 
@@ -265,12 +266,17 @@ export function CameraRig({ isMobile }: { isMobile: boolean }) {
         c.touches.three = 0
       }
       // Déjà en vue d'arrivée (descente finie, ou redimensionnement au repos) : rien ne contrarie les limites.
-      // Au retour d'un lieu, elles ne reviennent qu'une fois la caméra rentrée, sinon elles contrarient le retour
-      if (from === null) {
+      // Au retour d'un lieu, elles ne reviennent qu'une fois la caméra rentrée, sinon elles contrarient le retour.
+      // Un redimensionnement pendant ce retour relance l'attente au lieu de verrouiller en plein vol
+      if (from !== null) returning.current = true
+      if (!returning.current) {
         lock()
         return
       }
-      const id = window.setTimeout(lock, 1500)
+      const id = window.setTimeout(() => {
+        returning.current = false
+        lock()
+      }, 1500)
       return () => window.clearTimeout(id)
     }
   }, [focus, phase, rest])
