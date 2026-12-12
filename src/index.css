@@ -145,20 +145,19 @@ a { color: inherit; text-decoration: none; }
   .hud.focused .identity { left: 0; top: 12px; padding: 0 16px; }
   .hud.focused .identity h1 { font-size: 22px; }
   .hud.focused .identity p { font-size: 13px; margin-top: 4px; }
-  /* Un seul bloc en bas : CV et Contact, puis les sept lieux sur deux colonnes, tout visible sans défilement caché */
+  /* Un seul bloc en bas : le CV, puis les lieux sur deux colonnes, puis la version texte sur sa propre ligne, quel que soit le nombre de lieux. Contact y figure déjà comme lieu */
   .dock { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px 8px 10px; background: rgba(20, 22, 58, 0.92); border-radius: 12px 12px 0 0; pointer-events: auto; }
   .hud.focused .dock { display: none; }
-  .actions { position: static; grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .actions a, .actions button { display: grid; place-items: center; height: 42px; padding: 0; font-size: 15px; }
-  .actions button { background: var(--night-2); box-shadow: inset 0 0 0 1.5px rgba(255, 243, 230, 0.4); }
-  .legend { position: static; grid-column: 1 / -1; grid-row: 2; width: auto; padding: 0; background: none; border-radius: 0; }
+  .actions { position: static; grid-column: 1 / -1; display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .actions button { display: none; }
+  .actions a { display: grid; place-items: center; height: 42px; padding: 0; font-size: 15px; }
+  .legend { position: static; grid-column: 1 / -1; width: auto; padding: 0; background: none; border-radius: 0; }
   .legend h2 { display: none; }
   .legend ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; }
   .legend li > button { height: 40px; gap: 8px; padding: 0 8px; background: var(--night-2); }
   .legend b { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .legend .txt { min-width: 0; }
-  /* La version texte prend la huitième case, laissée libre par les sept lieux */
-  .plain { position: static; grid-column: 2; grid-row: 2; align-self: end; display: grid; place-items: center; height: 40px; padding: 0; background: none; font-size: 13px; color: var(--blush); text-decoration: underline; text-underline-offset: 3px; }
+  .plain { position: static; grid-column: 1 / -1; display: grid; place-items: center; height: 40px; padding: 0; background: none; font-size: 13px; color: var(--blush); text-decoration: underline; text-underline-offset: 3px; }
   .plain:hover { background: none; color: var(--paper); }
   .pin-label { display: none; }
   .pin-head { width: 28px; height: 28px; font-size: 12px; box-shadow: 0 0 0 2px var(--night), 0 0 14px rgba(255, 225, 77, 0.7); }
