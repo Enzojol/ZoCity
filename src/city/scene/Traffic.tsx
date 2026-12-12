@@ -5,7 +5,7 @@ import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { junctionQuarters, junctionWait, LANE, LANES_FROM, legCars, legOf, legWalkers, ROADS, type Lane } from './network'
 import { vehicleKinds, type VehicleKind } from './vehicles'
-import { clearanceBox, streetCamera } from './focus'
+import { clearanceBox, REDUCED_MOTION, streetCamera } from './focus'
 
 const ON_LANE = 0
 const TURNING = 1
@@ -298,7 +298,7 @@ function createTraffic(isMobile: boolean) {
 
 export function Traffic({ isMobile }: { isMobile: boolean }) {
   const traffic = useMemo(() => createTraffic(isMobile), [isMobile])
-  useFrame((_, dt) => traffic.step(Math.min(dt, 0.05)))
+  useFrame((_, dt) => traffic.step(REDUCED_MOTION ? 0 : Math.min(dt, 0.05)))
   return <primitive object={traffic.group} />
 }
 

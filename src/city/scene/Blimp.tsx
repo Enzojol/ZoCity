@@ -3,6 +3,7 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { CENTER } from '../store'
+import { REDUCED_MOTION } from './focus'
 
 /** Ellipse un peu plus large que le socle, hauteur de vol, et un tour en cinq minutes : il glisse sans attirer l'œil. */
 const ORBIT = { rx: 20, rz: 17.5, y: 4.8, seconds: 300 }
@@ -50,7 +51,7 @@ export function Blimp() {
   useFrame((state) => {
     const g = ref.current
     if (!g) return
-    const t = state.clock.elapsedTime
+    const t = REDUCED_MOTION ? 0 : state.clock.elapsedTime
     const a = (t / ORBIT.seconds) * Math.PI * 2 + 2.2
     g.position.set(CENTER[0] + Math.cos(a) * ORBIT.rx, ORBIT.y + Math.sin(t * 0.4) * 0.12, CENTER[2] + Math.sin(a) * ORBIT.rz)
     // Le nez suit la trajectoire, avec un léger tangage
