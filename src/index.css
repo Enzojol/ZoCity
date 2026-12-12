@@ -85,9 +85,11 @@ a { color: inherit; text-decoration: none; }
 @keyframes slide { from { transform: translateX(40px); opacity: 0; } }
 .panel header { display: flex; align-items: center; gap: 14px; padding: 24px 24px 18px; border-bottom: 1px solid rgba(255, 201, 194, 0.18); }
 .panel .num { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--neon); color: var(--night); font: 800 17px/1 var(--display); }
+.panel header > div { min-width: 0; }
 .panel .kicker { font-size: 13px; color: var(--blush); }
-.panel h2 { margin: 3px 0 0; font: 700 25px/1.1 var(--display); letter-spacing: -0.015em; }
-.panel .close { margin-left: auto; width: 38px; height: 38px; border-radius: 50%; font-size: 24px; line-height: 1; background: rgba(255, 255, 255, 0.08); }
+/* Le titre rétrécit avec le panneau (40vw) pour qu'un mot long comme « Compétences » tienne à côté du numéro et de la croix, sans dépasser 25px */
+.panel h2 { margin: 3px 0 0; font: 700 clamp(17px, calc((40vw - 160px) / 8.7), 25px)/1.1 var(--display); letter-spacing: -0.015em; overflow-wrap: anywhere; }
+.panel .close { flex: none; margin-left: auto; width: 38px; height: 38px; border-radius: 50%; font-size: 24px; line-height: 1; background: rgba(255, 255, 255, 0.08); }
 .panel .close:hover { background: var(--neon); color: var(--night); }
 .panel-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 20px 24px 28px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.2) transparent; }
 .lead { margin: 0 0 16px; font-size: 16px; line-height: 1.5; }
