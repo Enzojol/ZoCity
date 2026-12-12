@@ -1,9 +1,12 @@
 // Contenu des panneaux, tiré des vraies données du site.
-import { useEffect, useState, type ReactNode } from 'react'
-import { CONTACT, INTERESTS, PROJECTS, SKILLS, SOCIALS, TIMELINE, type Project } from '@/data/content'
+import { Fragment, useEffect, useState, type ReactNode } from 'react'
+import { CONTACT, INTERESTS, JOBS, SCHOOLS, SKILLS, SOCIALS, projectBySlug, type Project } from '@/data/content'
 import { MODEL_URLS } from '@/city/models'
 import { useRenderStats } from '@/city/renderStats'
 import { resultLines } from './results'
+
+const GYMZO = projectBySlug('gymzo')
+const ZOCITY = projectBySlug('zocity')
 
 function ProjectBody({ project, children }: { project: Project; children?: ReactNode }) {
   return (
@@ -33,7 +36,7 @@ function ProjectBody({ project, children }: { project: Project; children?: React
 }
 
 export function GymPanel() {
-  return <ProjectBody project={PROJECTS[0]} />
+  return <ProjectBody project={GYMZO} />
 }
 
 const nf = new Intl.NumberFormat('fr-FR')
@@ -77,7 +80,7 @@ function UnderTheHood() {
 
 export function ZoCityPanel() {
   return (
-    <ProjectBody project={PROJECTS[1]}>
+    <ProjectBody project={ZOCITY}>
       <UnderTheHood />
     </ProjectBody>
   )
@@ -86,7 +89,7 @@ export function ZoCityPanel() {
 export function ExperiencePanel() {
   return (
     <ol className="floors">
-      {TIMELINE.slice(0, 3).map((e) => (
+      {JOBS.map((e) => (
         <li key={e.period}>
           <span className="period">{e.period}</span>
           <h3>{e.title}</h3>
@@ -105,13 +108,16 @@ export function ExperiencePanel() {
 }
 
 export function SchoolPanel() {
-  const e = TIMELINE[3]
   return (
     <div className="floors one">
-      <span className="period">{e.period}</span>
-      <h3>{e.title}</h3>
-      <span className="where">{e.place}</span>
-      <p>{e.detail}</p>
+      {SCHOOLS.map((e) => (
+        <Fragment key={e.period}>
+          <span className="period">{e.period}</span>
+          <h3>{e.title}</h3>
+          <span className="where">{e.place}</span>
+          <p>{e.detail}</p>
+        </Fragment>
+      ))}
     </div>
   )
 }

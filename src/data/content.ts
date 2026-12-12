@@ -9,6 +9,8 @@ export const IDENTITY = {
 }
 
 export interface Project {
+  /** Identifiant stable : les panneaux retrouvent leur projet par lui, jamais par sa place dans la liste. */
+  slug: string
   title: string
   /** Nature du projet en deux mots. */
   kind: string
@@ -26,6 +28,7 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    slug: 'gymzo',
     title: 'Gymzo',
     kind: 'App mobile',
     description:
@@ -36,6 +39,7 @@ export const PROJECTS: Project[] = [
     gradient: 'linear-gradient(135deg, #0b0a08 0%, #ff5a1f 60%, #ff2e7e 100%)',
   },
   {
+    slug: 'zocity',
     title: 'ZoCity',
     kind: 'Portfolio 3D',
     description:
@@ -46,6 +50,13 @@ export const PROJECTS: Project[] = [
     gradient: 'linear-gradient(135deg, #1d2b4f 0%, #6d5ae8 55%, #ff9e6d 100%)',
   },
 ]
+
+/** Le projet de ce slug. Appelé au chargement des panneaux : un slug inconnu échoue tout de suite, au lieu d'un panneau vide. */
+export function projectBySlug(slug: string): Project {
+  const project = PROJECTS.find((p) => p.slug === slug)
+  if (!project) throw new Error(`Projet inconnu : ${slug}`)
+  return project
+}
 
 export interface SkillCategory {
   name: string
@@ -67,6 +78,7 @@ export const SKILLS: SkillCategory[] = [
 ]
 
 export interface TimelineEntry {
+  kind: 'job' | 'school'
   period: string
   title: string
   place: string
@@ -77,6 +89,7 @@ export interface TimelineEntry {
 
 export const TIMELINE: TimelineEntry[] = [
   {
+    kind: 'job',
     period: 'Nov. 2023 — Avr. 2026',
     title: 'Chef de Projet IT',
     place: 'Lunettes Pour Tous — Paris',
@@ -85,6 +98,7 @@ export const TIMELINE: TimelineEntry[] = [
     highlights: ['31 magasins', '98 %', '70 % à 95 %', '~80 tickets/semaine', '16 personnes, +25 % de productivité'],
   },
   {
+    kind: 'job',
     period: 'Jan. 2022 — Août 2022',
     title: 'Développeur Full-Stack (alternance)',
     place: 'Orchestra — Paris',
@@ -93,6 +107,7 @@ export const TIMELINE: TimelineEntry[] = [
     highlights: ['30 %'],
   },
   {
+    kind: 'job',
     period: 'Juil. 2021 — Déc. 2021',
     title: 'Développeur Full-Stack (alternance)',
     place: 'Sikiwis Digitalizr — Paris',
@@ -101,6 +116,7 @@ export const TIMELINE: TimelineEntry[] = [
     highlights: ['−40 %'],
   },
   {
+    kind: 'school',
     period: '2019 — 2024',
     title: 'EPITECH Paris',
     place: 'Formation',
@@ -108,6 +124,9 @@ export const TIMELINE: TimelineEntry[] = [
       'Expert en Management des Systèmes d’Information (Bac+5, 2024) et Responsable de Projet Web & Mobile (Bac+3/4, 2022).',
   },
 ]
+
+export const JOBS = TIMELINE.filter((e) => e.kind === 'job')
+export const SCHOOLS = TIMELINE.filter((e) => e.kind === 'school')
 
 export const CONTACT = {
   email: 'enzojol@hotmail.com',

@@ -1,12 +1,12 @@
 // La version texte du site : écrite dans le HTML au build, à partir des mêmes données que la ville.
 // C'est ce que voient les moteurs de recherche, les lecteurs d'écran, et les navigateurs sans WebGL ni JavaScript.
-import { CONTACT, IDENTITY, INTERESTS, PROJECTS, SKILLS, SOCIALS, TIMELINE } from '../data/content'
+import { CONTACT, IDENTITY, INTERESTS, JOBS, PROJECTS, SCHOOLS, SKILLS, SOCIALS, type TimelineEntry } from '../data/content'
 import { resultLines } from '../ui/results'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 /** Un poste : une ligne par phrase, chiffres clés en gras, comme dans la ville. La formation garde son paragraphe. */
-const entry = (e: (typeof TIMELINE)[number], lines = false) => {
+const entry = (e: TimelineEntry, lines = false) => {
   const detail = lines
     ? `<ul class="s-lines">${resultLines(e.detail, e.highlights)
         .map((line) => `<li>${line.map((s) => (s.strong ? `<strong>${esc(s.text)}</strong>` : esc(s.text))).join('')}</li>`)
@@ -22,8 +22,8 @@ const entry = (e: (typeof TIMELINE)[number], lines = false) => {
 }
 
 export function staticPage() {
-  const jobs = TIMELINE.slice(0, 3).map((e) => entry(e, true)).join('')
-  const school = TIMELINE.slice(3).map((e) => entry(e)).join('')
+  const jobs = JOBS.map((e) => entry(e, true)).join('')
+  const school = SCHOOLS.map((e) => entry(e)).join('')
   const projects = PROJECTS.map((p) => {
     const links = [p.caseStudy && `<a href="${esc(p.caseStudy)}">Voir le projet</a>`, p.github && `<a href="${esc(p.github)}">GitHub</a>`].filter(Boolean).join(' · ')
     return `
