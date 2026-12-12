@@ -33,6 +33,12 @@ function QualityGuard({ onDecline }: { onDecline: () => void }) {
   return open ? <PerformanceMonitor flipflops={2} onDecline={onDecline} /> : null
 }
 
+/** Montés pendant le chargement, les marqueurs n'étaient pas tous dessinés : le premier restait vide. Ils arrivent une fois la ville prête. */
+function Markers() {
+  const loaded = useVille((s) => s.phase !== 'loading')
+  return loaded ? PLACE_LIST.map((p) => <Marker key={p.id} place={p} />) : null
+}
+
 export function Scene({ isMobile, skip }: { isMobile: boolean; skip: boolean }) {
   const [dpr, setDpr] = useState(Math.min(window.devicePixelRatio, 1.5))
   const dprRef = useRef(dpr)
@@ -103,9 +109,7 @@ export function Scene({ isMobile, skip }: { isMobile: boolean; skip: boolean }) 
         <CloudLayer />
         <Warmup skip={skip} onSlow={lowerResolution} />
       </Suspense>
-      {PLACE_LIST.map((p) => (
-        <Marker key={p.id} place={p} />
-      ))}
+      <Markers />
       <CameraRig isMobile={isMobile} />
       <RenderProbe />
       {/* La lumière est peinte dans les modèles : les effets d'écran se limitent au halo des néons et à l'étalonnage */}
