@@ -33,6 +33,7 @@ Le dépôt range les projets publiés en open source : une pile de caisses et un
 - Three.js via React Three Fiber (`@react-three/drei`, `@react-three/postprocessing`), Zustand
 - Blender piloté par script pour modéliser les bâtiments et cuire leur lumière dans des atlas
 - `gltf-transform` pour la compression : les 9 modèles pèsent 2,5 Mo au total
+- Polices Unbounded, Instrument Sans et JetBrains Mono servies par le site, sans hébergeur tiers
 
 ## Développement
 
@@ -55,13 +56,17 @@ blender/
   models/           # un script par modèle
 scripts/bake-city.sh
 docs/cv/cv.html     # source du CV ; la commande qui l’imprime en public/cv-enzo-jolivet.pdf est en tête du fichier
-public/gymzo/       # page statique du projet Gymzo
+public/
+  city/             # modèles cuits, un fichier .glb par script
+  fonts/            # polices variables et leur licence OFL
+  gymzo/            # page statique du projet Gymzo
 src/
   city/
     places.ts       # le registre des lieux
     layout.ts       # blocs, lots, terrain, immeubles de fond, mobilier urbain
     buildings.tsx   # éléments vivants des bâtiments : enseignes, néons, animations
     models.ts       # chargement des modèles cuits
+    store.ts        # état partagé : phase, lieu ouvert, mouvement réduit, mesures du socle
     Scene.tsx       # toile 3D, lumière, effets d'écran
     scene/          # socle et paysage, rues, lieux et marqueurs, caméra, préparation, et la vie de la ville :
                     # circulation, passants, mouettes, dirigeable
@@ -69,6 +74,7 @@ src/
   ui/               # titre, légende, panneaux, écran de chargement
   static/page.ts    # version texte, écrite dans le HTML au build
   data/content.ts   # contenu éditorial, source unique de la ville et de la version texte
+vite.config.ts      # écrit la version texte dans le HTML, sépare le moteur 3D du code du site
 ```
 
 ### Ajouter un lieu
@@ -77,6 +83,10 @@ Une entrée dans `src/city/places.ts` suffit : elle réserve des lots sur la gri
 marqueur, la légende, la caméra et le panneau suivent. La vue de rue est calculée à partir du terrain et de la
 hauteur ; on ne la règle à la main que si un voisin gêne le cadre. Un projet occupe un lot comme n'importe quel immeuble : c'est
 son style et son marqueur qui le distinguent, pas sa taille. Tous les modèles partagent la même échelle.
+
+Un bâtiment neuf demande en plus son script dans `blender/models/`, son nom dans `scripts/bake-city.sh` et dans
+`src/city/models.ts`. Deux lieux du même bloc ont des marqueurs voisins : `markerShift` décale l'un des deux au sol
+et `label` choisit le côté de son étiquette.
 
 ### Décisions notables
 
@@ -96,3 +106,11 @@ son style et son marqueur qui le distinguent, pas sa taille. Tous les modèles p
 - **Version texte pour tous les autres.** Moteurs de recherche, lecteurs d'écran, navigateurs sans WebGL ou sans
   JavaScript lisent une page écrite dans le HTML à partir des mêmes données. Elle prend aussi le relais si la ville
   échoue à se charger.
+- **Le moteur 3D dans son propre fichier.** Il pèse 1,2 Mo, à part du code du site : la version texte ne le
+  télécharge jamais.
+- **Mouvement réduit.** Avec le réglage système qui réduit les animations, la descente est sautée et la ville reste
+  complète mais immobile : véhicules, passants, mouettes et lampes gardent leur place.
+
+## Versions
+
+Les notes de chaque version sont dans les [releases](https://github.com/Enzojol/ZoCity/releases).
