@@ -23,6 +23,10 @@ plonge au niveau de la rue. La ville se laisse tourner, approcher, et une fois d
 | --------------------------------------------------- | ------------------------------------------------------------ |
 | ![Gymzo](docs/screenshots/city-gymzo.png)           | ![Expériences](docs/screenshots/city-experience.png)         |
 
+Le dépôt range les projets publiés en open source : une pile de caisses et une lampe d'état par projet.
+
+![Le dépôt et le panneau Open source](docs/screenshots/city-depot.png)
+
 ## Stack
 
 - React 19, Vite, TypeScript
