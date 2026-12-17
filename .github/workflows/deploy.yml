@@ -36,8 +36,6 @@ jobs:
 
       - name: Build
         run: npm run build
-        env:
-          GITHUB_SHA: ${{ github.sha }}
 
       - name: Check weight budget
         run: npm run check:budget

@@ -32,6 +32,7 @@ beforeAll(async () => {
 })
 
 const lotKeys = (plots: { block: [number, number]; lots: string[] }[]) => plots.flatMap(({ block, lots }) => lots.map((l) => `${block[0]},${block[1]},${l}`))
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
 
 describe('registre des lieux', () => {
@@ -128,7 +129,7 @@ describe('liens', () => {
 
   it('la preuve, la version et l’installation d’un projet restent cohérentes avec son dépôt', () => {
     for (const p of PROJECTS) {
-      if (p.evidence) expect(p.evidence, p.slug).toMatch(new RegExp(`^${p.github}/tree/main/[\\w./-]+$`))
+      if (p.evidence) expect(p.evidence, p.slug).toMatch(new RegExp(`^${escapeRegExp(p.github!)}/(blob|tree)/main/[\\w./-]+$`))
       if (p.release) expect(p.release, p.slug).toMatch(/^\d+\.\d+\.\d+$/)
       expect(Boolean(p.release), `${p.slug} : version et installation vont ensemble`).toBe(Boolean(p.install?.length))
     }

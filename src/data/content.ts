@@ -74,10 +74,10 @@ export const PROJECTS: Project[] = [
     title: 'fandom-kb',
     kind: 'Skill Claude Code',
     description:
-      'Télécharge un wiki Fandom ou MediaWiki dans une base SQLite locale, pour que Claude réponde aux questions de classement, de comptage et de comparaison avec du SQL plutôt qu’à partir d’extraits de recherche. Sur 3 wikis, un seul passage de 21 questions, pas un benchmark : 98 % de bonnes réponses, contre 62 % avec la recherche web seule.',
+      'Télécharge un wiki Fandom ou MediaWiki dans une base SQLite locale, pour que Claude réponde aux questions de classement, de comptage et de comparaison avec du SQL plutôt qu’à partir d’extraits de recherche. Sur 3 wikis, 3 passages de 21 questions, pas un benchmark : 98 % de bonnes réponses, contre 82 % avec la recherche web seule.',
     tech: ['Python', 'SQLite', 'API MediaWiki'],
     github: 'https://github.com/Enzojol/WikiFandom-Skill',
-    evidence: 'https://github.com/Enzojol/WikiFandom-Skill/tree/main/evals/results/2026-11-24-v3',
+    evidence: 'https://github.com/Enzojol/WikiFandom-Skill/blob/main/evals/results/2026-12-17-v4/report.md',
     release: '0.1.1',
     install: ['/plugin marketplace add Enzojol/WikiFandom-Skill', '/plugin install fandom-kb@fandom-kb'],
     depot: true,

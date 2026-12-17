@@ -22,14 +22,21 @@ const jsonLd = {
   sameAs: [CONTACT.github, CONTACT.linkedin],
 }
 
-/** Remplace les repères `<!--seo-…-->` de index.html. */
+/** Remplace les repères `<!--seo-…-->` de index.html ; échoue si un repère reste, ou si le titre ou les données structurées manquent. */
 export function seoHead(html: string) {
-  return html
+  const out = html
     .replace('<!--seo-title-->', `<title>${esc(title)}</title>`)
     .replace('<!--seo-description-->', `<meta name="description" content="${esc(description)}" />`)
     .replace('<!--seo-og-title-->', `<meta property="og:title" content="${esc(title)}" />`)
     .replace('<!--seo-twitter-title-->', `<meta name="twitter:title" content="${esc(title)}" />`)
     .replace('<!--seo-json-ld-->', `<script type="application/ld+json">\n${JSON.stringify(jsonLd, null, 2).replace(/</g, '\\u003c')}\n    </script>`)
+  const problems = [
+    ...(out.match(/<!--seo-[\w-]*-->/g) ?? []).map((m) => `repère ${m} resté dans le HTML`),
+    ...(out.includes('<title>') ? [] : ['balise <title> absente']),
+    ...(out.includes('type="application/ld+json"') ? [] : ['bloc ld+json absent']),
+  ]
+  if (problems.length) throw new Error(`index.html : ${problems.join(', ')}`)
+  return out
 }
 
 /** Échoue le build si un lien de projet (GitHub, étude de cas) manque dans le HTML statique. */
