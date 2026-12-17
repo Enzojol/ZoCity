@@ -126,6 +126,14 @@ describe('liens', () => {
     expect(CONTACT.linkedin).toMatch(/^https:\/\/www\.linkedin\.com\//)
   })
 
+  it('la preuve, la version et l’installation d’un projet restent cohérentes avec son dépôt', () => {
+    for (const p of PROJECTS) {
+      if (p.evidence) expect(p.evidence, p.slug).toMatch(new RegExp(`^${p.github}/tree/main/[\\w./-]+$`))
+      if (p.release) expect(p.release, p.slug).toMatch(/^\d+\.\d+\.\d+$/)
+      expect(Boolean(p.release), `${p.slug} : version et installation vont ensemble`).toBe(Boolean(p.install?.length))
+    }
+  })
+
   it('chaque projet a un lien GitHub ou une page de présentation', () => {
     for (const p of PROJECTS) expect(p.github ?? p.caseStudy, `projet « ${p.slug} » sans lien`).toBeTruthy()
   })

@@ -34,7 +34,7 @@ export function seoHead(html: string) {
 
 /** Échoue le build si un lien de projet (GitHub, étude de cas) manque dans le HTML statique. */
 export function assertProjectLinks(html: string) {
-  const missing = PROJECTS.flatMap((p) => [p.github, p.caseStudy].filter((u): u is string => !!u).map((url) => ({ slug: p.slug, url }))).filter(
+  const missing = PROJECTS.flatMap((p) => [p.github, p.evidence, p.caseStudy].filter((u): u is string => !!u).map((url) => ({ slug: p.slug, url }))).filter(
     ({ url }) => !html.includes(`href="${esc(url)}"`),
   )
   if (missing.length) throw new Error(`Liens de projet absents du HTML statique : ${missing.map((m) => `${m.slug} → ${m.url}`).join(', ')}`)

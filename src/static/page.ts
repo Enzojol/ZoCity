@@ -25,13 +25,21 @@ export function staticPage(build: string) {
   const jobs = JOBS.map((e) => entry(e, true)).join('')
   const school = SCHOOLS.map((e) => entry(e)).join('')
   const projects = PROJECTS.map((p) => {
-    const links = [p.caseStudy && `<a href="${esc(p.caseStudy)}">Voir le projet</a>`, p.github && `<a href="${esc(p.github)}">GitHub</a>`].filter(Boolean).join(' · ')
+    const links = [
+      p.caseStudy && `<a href="${esc(p.caseStudy)}">Voir le projet</a>`,
+      p.github && `<a href="${esc(p.github)}">GitHub</a>`,
+      p.evidence && `<a href="${esc(p.evidence)}">Résultats de l’évaluation</a>`,
+    ]
+      .filter(Boolean)
+      .join(' · ')
+    const ship = p.release && p.install ? `<p class="s-meta">Version ${esc(p.release)} · Installation : ${p.install.map((c) => `<code>${esc(c)}</code>`).join(', puis ')}</p>` : ''
     return `
       <article>
         <h3>${esc(p.title)}</h3>
         <p class="s-meta">${esc(p.kind)}</p>
         <p>${esc(p.description)}</p>
         <p class="s-meta">${p.tech.map(esc).join(', ')}</p>
+        ${ship}
         ${links ? `<p>${links}</p>` : ''}
       </article>`
   }).join('')

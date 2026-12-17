@@ -103,10 +103,27 @@ export function OpenSourcePanel() {
               <li key={t}>{t}</li>
             ))}
           </ul>
-          {p.github && (
-            <a className="cta ghost" href={p.github} target="_blank" rel="noreferrer">
-              GitHub
-            </a>
+          {p.release && p.install && (
+            <p className="ship">
+              Version {p.release} · Installation :
+              {p.install.map((cmd) => (
+                <code key={cmd}>{cmd}</code>
+              ))}
+            </p>
+          )}
+          {(p.github || p.evidence) && (
+            <div className="row">
+              {p.github && (
+                <a className="cta ghost" href={p.github} target="_blank" rel="noreferrer">
+                  GitHub
+                </a>
+              )}
+              {p.evidence && (
+                <a className="cta ghost" href={p.evidence} target="_blank" rel="noreferrer">
+                  Résultats de l’évaluation
+                </a>
+              )}
+            </div>
           )}
         </section>
       ))}

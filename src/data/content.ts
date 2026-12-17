@@ -18,6 +18,12 @@ export interface Project {
   description: string
   tech: string[]
   github?: string
+  /** Page des résultats qui appuient un chiffre de la description. */
+  evidence?: string
+  /** Dernière version publiée, saisie à la main (sans le « v »). */
+  release?: string
+  /** Commandes d'installation, recopiées du README du projet. */
+  install?: string[]
   demo?: string
   /** Page de présentation du projet, servie depuis public/. */
   caseStudy?: string
@@ -58,6 +64,8 @@ export const PROJECTS: Project[] = [
       'Une app de barre de menus qui montre quels agents de code travaillent sur le Mac (Claude Code, Codex et d’autres), le garde éveillé pendant ce temps, puis peut le mettre en veille ou l’éteindre quand le dernier a fini, après un compte à rebours annulable.',
     tech: ['Swift 6', 'SwiftUI', 'AppKit', 'Swift Testing'],
     github: 'https://github.com/Enzojol/LastTrack',
+    release: '0.1.0',
+    install: ['git clone https://github.com/Enzojol/LastTrack.git lasttrack', 'cd lasttrack && scripts/install.sh'],
     depot: true,
     accent: '#ff8a3d',
   },
@@ -66,9 +74,12 @@ export const PROJECTS: Project[] = [
     title: 'fandom-kb',
     kind: 'Skill Claude Code',
     description:
-      'Télécharge un wiki Fandom ou MediaWiki dans une base SQLite locale, pour que Claude réponde aux questions de classement, de comptage et de comparaison avec du SQL plutôt qu’à partir d’extraits de recherche. Sur 21 questions et 3 wikis : 98 % de bonnes réponses, contre 62 % avec la recherche web seule.',
+      'Télécharge un wiki Fandom ou MediaWiki dans une base SQLite locale, pour que Claude réponde aux questions de classement, de comptage et de comparaison avec du SQL plutôt qu’à partir d’extraits de recherche. Sur 3 wikis, un seul passage de 21 questions, pas un benchmark : 98 % de bonnes réponses, contre 62 % avec la recherche web seule.',
     tech: ['Python', 'SQLite', 'API MediaWiki'],
     github: 'https://github.com/Enzojol/WikiFandom-Skill',
+    evidence: 'https://github.com/Enzojol/WikiFandom-Skill/tree/main/evals/results/2026-11-24-v3',
+    release: '0.1.1',
+    install: ['/plugin marketplace add Enzojol/WikiFandom-Skill', '/plugin install fandom-kb@fandom-kb'],
     depot: true,
     accent: '#5f9dff',
   },
@@ -80,6 +91,8 @@ export const PROJECTS: Project[] = [
       'Des skills pour administrer un homelab sans casse : snapshot ou sauvegarde avant chaque écriture Proxmox, validation et garde-fou anti-verrouillage avant chaque changement de politique Tailscale. Du Markdown et du Bash, avec curl et jq pour seules dépendances.',
     tech: ['Bash', 'Proxmox', 'Tailscale'],
     github: 'https://github.com/Enzojol/claude-homelab-skills',
+    release: '0.2.0',
+    install: ['/plugin marketplace add Enzojol/claude-homelab-skills', '/plugin install homelab-ops@enzojol-homelab'],
     depot: true,
     accent: '#4fd39a',
   },
