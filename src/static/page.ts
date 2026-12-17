@@ -21,7 +21,7 @@ const entry = (e: TimelineEntry, lines = false) => {
       </article>`
 }
 
-export function staticPage() {
+export function staticPage(build: string) {
   const jobs = JOBS.map((e) => entry(e, true)).join('')
   const school = SCHOOLS.map((e) => entry(e)).join('')
   const projects = PROJECTS.map((p) => {
@@ -52,6 +52,7 @@ export function staticPage() {
       <section><h2>Centres d’intérêt</h2><ul>${interests}</ul></section>
       <section><h2>Contact</h2><ul>${socials}</ul></section>
       <footer class="s-city"><a href="/">Voir la ville en 3D</a></footer>
+      <p class="s-build">Version ${esc(build)}</p>
     </main>`
 }
 
@@ -76,6 +77,7 @@ export const STATIC_CSS = `
   #static a{color:#ffe14d}
   #static .s-role{font-size:18px}
   #static .s-meta{color:#ffc9c2;font-size:14px}
+  #static .s-build{margin-top:32px;color:#ffc9c2;font-size:12px;opacity:.7}
   #static .s-city{display:none;margin-top:48px}
   html.gl #static .s-city{display:block}
   #static ul.s-lines{list-style:none;margin:8px 0 0;padding:0}
