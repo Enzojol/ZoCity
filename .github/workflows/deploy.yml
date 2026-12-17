@@ -36,6 +36,9 @@ jobs:
         env:
           GITHUB_SHA: ${{ github.sha }}
 
+      - name: Check weight budget
+        run: npm run check:budget
+
       - name: Upload dist
         uses: actions/upload-artifact@v7
         with:

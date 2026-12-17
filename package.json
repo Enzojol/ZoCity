@@ -11,7 +11,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 3001",
     "bake": "scripts/bake-city.sh",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "check:budget": "node scripts/check-budget.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.0.0",
