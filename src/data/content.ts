@@ -4,6 +4,9 @@ export const IDENTITY = {
   name: 'Enzo Jolivet',
   role: 'Chef de projet technique',
   specialty: 'IA, Data & Automatisation',
+  city: 'Paris',
+  pitch: 'Web, mobile et machine learning, du cadrage au déploiement.',
+  knowsAbout: ['Intelligence artificielle', 'Machine learning', 'Automatisation', 'Développement web', 'Développement mobile'],
 }
 
 export interface Project {

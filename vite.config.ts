@@ -4,6 +4,7 @@ import { execSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { CHOOSE_MODE, STATIC_CSS, staticPage } from './src/static/page'
+import { assertProjectLinks, seoHead, sitemap } from './src/static/head'
 
 /** Version du paquet et commit du build : GITHUB_SHA en CI, git en local, « dev » sans dépôt. */
 const version: string = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version
@@ -17,17 +18,30 @@ const sha = (() => {
 })()
 const build = `${version}+${sha}`
 
+/** Date du dernier commit (AAAA-MM-JJ) pour le sitemap ; le jour du build sans dépôt git. */
+const lastmod = (() => {
+  try {
+    return execSync('git log -1 --format=%cs', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || new Date().toISOString().slice(0, 10)
+  } catch {
+    return new Date().toISOString().slice(0, 10)
+  }
+})()
+
 /** Écrit la version texte dans le HTML, pour qu'elle existe sans JavaScript. */
 function staticVersion(): Plugin {
   return {
     name: 'static-version',
-    transformIndexHtml: (html) => ({
-      html: html
+    transformIndexHtml: (source) => {
+      const html = seoHead(source)
         .replace('<!--static-style-->', `<style>${STATIC_CSS}</style>`)
         .replace('<!--choose-mode-->', `<script>${CHOOSE_MODE}</script>`)
-        .replace('<!--static-page-->', staticPage(build)),
-      tags: [{ tag: 'meta', attrs: { name: 'build', content: build }, injectTo: 'head' }],
-    }),
+        .replace('<!--static-page-->', staticPage(build))
+      assertProjectLinks(html)
+      return { html, tags: [{ tag: 'meta', attrs: { name: 'build', content: build }, injectTo: 'head' }] }
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(lastmod) })
+    },
   }
 }
 
