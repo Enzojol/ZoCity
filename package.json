@@ -3,6 +3,9 @@
   "version": "0.5.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "dev": "vite --port 3001",
     "build": "tsc --noEmit && vite build",
@@ -17,7 +20,7 @@
     "postprocessing": "^6.39.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "three": "^0.180.0",
+    "three": "~0.180.0",
     "zustand": "^5.0.0"
   },
   "devDependencies": {
@@ -26,7 +29,7 @@
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.180.0",
+    "@types/three": "~0.180.0",
     "@vitejs/plugin-react": "^4.3.0",
     "eslint": "^9.39.5",
     "eslint-plugin-react-hooks": "^5.2.0",
