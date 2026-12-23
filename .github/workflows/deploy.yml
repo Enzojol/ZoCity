@@ -40,11 +40,14 @@ jobs:
       - name: Check weight budget
         run: npm run check:budget
 
-      - name: Upload dist
+      - name: Build the portfolio
+        run: npm run build:portfolio
+
+      - name: Upload the portfolio
         uses: actions/upload-artifact@v7
         with:
-          name: dist
-          path: dist
+          name: portfolio
+          path: dist-portfolio
           if-no-files-found: error
 
   deploy:
@@ -54,16 +57,16 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Download dist
+      - name: Download the portfolio
         uses: actions/download-artifact@v8
         with:
-          name: dist
-          path: dist
+          name: portfolio
+          path: dist-portfolio
 
-      - name: Deploy dist to 'dist' branch
+      - name: Deploy the portfolio to the 'dist' branch
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
+          publish_dir: ./dist-portfolio
           publish_branch: dist
           force_orphan: true

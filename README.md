@@ -1,10 +1,24 @@
 # ZoCity
 
-**Démo live : [enzojolivet.com](https://enzojolivet.com)**
+Ce dépôt contient deux versions de mon portfolio :
 
-Mon portfolio est une ville miniature au crépuscule, posée sur un socle au-dessus d'une mer de nuages.
+- **le site en ligne, [enzojolivet.com](https://enzojolivet.com)**, dans [`portfolio/`](portfolio/README.md) : une pièce
+  de plâtre blanc et une dalle de verre pliée par projet, qui prend ses couleurs au survol ;
+- **ZoCity**, la version précédente, dans le reste du dépôt : une ville miniature qui se visite.
+
+[![L'accueil du portfolio](portfolio/partage.jpg)](https://enzojolivet.com)
+
+## Mise en ligne
+
+`npm run build:portfolio` prépare le site dans `dist-portfolio/` et vérifie que chaque fichier cité existe. À chaque
+push sur `main`, la CI contrôle aussi la ville, puis publie ce dossier sur la branche `dist`.
+
+## La ville
+
+ZoCity est une ville miniature au crépuscule, posée sur un socle au-dessus d'une mer de nuages.
 La caméra descend du ciel, puis chaque bâtiment ouvre une section : un marqueur numéroté dessus, un clic, et on
 plonge au niveau de la rue. La ville se laisse tourner, approcher, et une fois dans la rue on peut regarder autour de soi.
+Elle se lance avec `npm run dev`.
 
 ![La ville à l'arrivée](docs/screenshots/city-arrival.png)
 

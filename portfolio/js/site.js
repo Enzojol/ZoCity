@@ -10,7 +10,7 @@ import { remplir, animer } from './page.js';
 import { ticket } from './objets.js';
 import { telephone } from './telephone.js';
 
-const N = P.length, $ = i => document.getElementById(i), page = $('page'), anneau = $('anneau'), racine = document.documentElement;
+const N = P.length, $ = i => document.getElementById(i), page = $('page'), anneau = $('anneau'), racine = document.documentElement, TITRE = document.title;
 const calme = matchMedia('(prefers-reduced-motion:reduce)').matches, tactile = matchMedia('(hover:none)').matches;
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a + (b - a) * k;
 const lineaire = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), fichier = p => `img/${p.id}.webp`, nomDessine = p => `img/noms/${p.id}.${p.nom || 'svg'}`;
@@ -155,7 +155,7 @@ function route() {
       if (enFin) { sel = suite; go(sel, false); u = 0; } else go(sel, u < 1);
       souris.la = false; if (calme || !R) u = 0; $('accueil').inert = false; if (R) aRendre = sel; else { plat(); rendreFocus(sel); }
     }
-    $('accueil').inert = false; document.title = MOI.nom;
+    $('accueil').inert = false; document.title = TITRE;
   }
 }
 addEventListener('hashchange', route);
