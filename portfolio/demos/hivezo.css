@@ -1,0 +1,55 @@
+/* La journée en couloir : deux étages de quatre cases, ou quatre étages de deux quand la feuille est étroite */
+.serie-hivezo .demo-hivezo { --cols: 4; --reserve: max(17cqh, 118px); display: grid; grid-template-rows: minmax(0, 1fr) var(--reserve); -webkit-user-select: none; user-select: none; background: #020306; }
+.serie-hivezo .hv-jour { position: relative; min-height: 0; }
+.serie-hivezo .hv-jour canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .5s; }
+.serie-hivezo .hv-pret canvas { opacity: 1; }
+.serie-hivezo .hv-cases { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-auto-rows: 1fr; }
+.serie-hivezo .demo-hivezo button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.serie-hivezo .hv-cases li { display: grid; }
+/* l'heure est gravée sur la tranche de la dalle */
+.serie-hivezo .hv-cases button { display: flex; align-items: flex-end; gap: .4em; padding: 0 .5em calc(100cqw / var(--cols) / 3.6 * .30 - .6em) calc(100cqw / var(--cols) / 3.6 * .95); font-family: "Grenze Gotisch", "Secours étroit", serif; font-weight: 700; font-size: clamp(18px, 100cqw / var(--cols) * .096, 44px); line-height: 1.1; white-space: nowrap; text-shadow: 0 1px 0 #000, 0 0 .3em #000, 0 0 .6em #000; }
+.serie-hivezo .hv-cases b { font-weight: 800; color: #aebdd0; transition: color .3s; }
+.serie-hivezo .hv-cases span { color: var(--os); }
+.serie-hivezo .hv-cases [data-etat=pose] b { color: var(--bleu); }
+.serie-hivezo .hv-cases [data-etat=fait] :is(b, span) { color: var(--or); }
+.serie-hivezo .hv-cases [data-etat=fait] span { text-decoration: line-through; text-decoration-thickness: .09em; }
+.serie-hivezo .hv-cases [data-etat=passe] b { color: #7d8796; }
+.serie-hivezo .hv-cases button:disabled { cursor: default; }
+.serie-hivezo .demo-hivezo button:focus-visible { outline: 3px solid var(--os); outline-offset: -5px; border-radius: 4px; }
+/* la réserve : les figurines attendent au premier plan */
+.serie-hivezo .hv-reserve { position: relative; display: flex; align-items: stretch; justify-content: space-between; gap: 3cqw; padding: 0 3.4cqw; background: linear-gradient(#020306, #02030688 26%, #020306d0), url(../affiches/hivezo/couloir1-feu.webp) 0 -260px / 1500px auto #0b0908; }
+.serie-hivezo .hv-choix { display: flex; gap: 1cqw; }
+.serie-hivezo .hv-choix button { position: relative; width: calc(var(--reserve) * 1.12); cursor: grab; }
+.serie-hivezo .hv-choix img { position: absolute; left: 50%; bottom: 17%; height: 84%; width: auto; max-width: none; translate: -50% 0; pointer-events: none; filter: brightness(.62) saturate(.8); transition: filter .2s, scale .2s; transform-origin: 50% 80%; }
+.serie-hivezo .hv-choix b { position: absolute; left: 0; right: 0; bottom: 6%; text-align: center; font: 700 clamp(18px, 1.6cqw, 26px)/1 "Grenze Gotisch", "Secours étroit", serif; color: #cdbf9f; text-shadow: 0 0 .4em #000, 0 1px 0 #000; }
+.serie-hivezo .hv-choix button:is(:hover, [aria-pressed=true]) img { filter: none; }
+.serie-hivezo .hv-choix [aria-pressed=true] img { scale: 1.08; }
+.serie-hivezo .hv-choix [aria-pressed=true] b { color: var(--or); }
+.serie-hivezo .hv-avancer { align-self: center; }
+.serie-hivezo .demo-hivezo .hv-avancer { min-height: 52px; padding: .34em .8em .46em; background: url(../affiches/hivezo/velin.webp) 40% 50% / 700px auto; color: var(--encre); font: 800 clamp(22px, 2.1cqw, 36px)/1 "Grenze Gotisch", "Secours étroit", serif; white-space: nowrap; clip-path: polygon(0 9%, 7% 2%, 21% 6%, 38% 0, 55% 5%, 71% 1%, 88% 6%, 99% 0, 98.5% 28%, 100% 47%, 98% 71%, 99% 96%, 84% 92%, 66% 100%, 47% 94%, 29% 99%, 13% 93%, 1% 98%, 2% 66%, 0 41%); transition: filter .15s, scale .15s; }
+.serie-hivezo .hv-avancer:hover { filter: brightness(1.12); }
+.serie-hivezo .hv-avancer:active { scale: .97; }
+.serie-hivezo .demo-hivezo .hv-avancer:focus-visible { outline: 3px solid var(--sang); outline-offset: -7px; }
+.serie-hivezo .hv-dit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.serie-hivezo .hv-prise { position: absolute; z-index: 5; left: 0; top: 0; width: calc(100cqw / var(--cols) * .82); height: auto; margin: calc(100cqw / var(--cols) * -.46) 0 0 calc(100cqw / var(--cols) * -.41); pointer-events: none; filter: drop-shadow(0 18px 14px #000b); }
+.serie-hivezo .hv-tient, .serie-hivezo .hv-tient button { cursor: grabbing !important; }
+.serie-hivezo .hv-fixe .hv-jour { background: url(../affiches/hivezo/couloir1-feu.webp) 50% 100% / cover; }
+
+@media (max-width: 719px), (max-aspect-ratio: 4/5) {
+  .serie-hivezo .demo-hivezo { --reserve: auto; }
+  .serie-hivezo .hv-reserve { flex-direction: column; gap: 0; padding: 0 0 12px; --reserve: 84px; }
+  .serie-hivezo .hv-choix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; height: var(--reserve); }
+  .serie-hivezo .hv-choix button { width: auto; }
+  .serie-hivezo .hv-choix b { bottom: 4%; }
+}
+@media (max-width: 719px) {
+  .serie-hivezo .demo-hivezo { --cols: 2; }
+  .serie-hivezo .hv-cases button { font-size: 19px; padding-bottom: 0; line-height: 1.05; }
+}
+/* 4:5 et 9:16 : l'affiche part en image, le bouton n'y sert à rien */
+@media (min-width: 720px) and (max-aspect-ratio: 4/5) {
+  .serie-hivezo .hv-reserve { --reserve: 230px; padding-bottom: calc(20px + var(--bas)); }
+  .serie-hivezo .hv-avancer { display: none; }
+  .serie-hivezo .hv-choix b { font-size: 38px; }
+  .serie-hivezo .hv-cases button { font-size: 30px; }
+}

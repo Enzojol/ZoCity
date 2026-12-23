@@ -1,0 +1,202 @@
+/* Série Skills. Plastique moulé, six bandes de couleur, lettrage de jaquette.
+   Mesures en cqw et cqh : la même composition sert à l'écran, au téléphone, en 4:5 et en 9:16. */
+@import url(https://fonts.googleapis.com/css2?family=Bowlby+One&family=Chakra+Petch:wght@600;700&display=swap);
+@import url(../demos/skills.css);
+
+.serie-skills {
+  --encre: #1b1430; --ivoire: #fff4d9; --rouge: #f0401f; --orange: #ff7a12; --jaune: #ffc21a; --vert: #12a87c; --bleu: #2743e0; --rose: #ff6fa8;
+  --gros-sk: "Bowlby One", "Arial Black", sans-serif;
+  --bord-sk: max(18px, 3.4cqw);
+  font-family: "Chakra Petch", "Trebuchet MS", sans-serif; font-weight: 600; color: var(--encre);
+}
+.serie-skills h2 { font-family: var(--gros-sk); font-weight: 400; line-height: .98; letter-spacing: -.01em; }
+.serie-skills .affiche { background: var(--fond); }
+.serie-skills p, .serie-skills dd { font-size: clamp(16px, 1.38cqw, 23px); line-height: 1.36; text-wrap: pretty; }
+
+/* Chaque feuille se branche sur la précédente : une rangée de contacts dorés dépasse de son bord */
+.serie-skills .affiche + .affiche::before, .serie-skills .affiche + .affiche::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; transition: translate .3s cubic-bezier(.2, .8, .2, 1); }
+.serie-skills .affiche + .affiche::before { bottom: calc(100% - 1px); height: 44px; background: linear-gradient(#ffffff40, #fff0 3px), linear-gradient(#0f7f5b, #0a5c42); box-shadow: 0 -10px 18px #0004; }
+.serie-skills .affiche + .affiche::after { bottom: 100%; height: 37px; background: linear-gradient(#fff6cf, #f7b733 22%, #d98f17 60%, #ffdf86 78%, #b8720c); -webkit-mask: repeating-linear-gradient(90deg, #0000 0 11px, #000 11px 45px, #0000 45px 56px); mask: repeating-linear-gradient(90deg, #0000 0 11px, #000 11px 45px, #0000 45px 56px); }
+.serie-skills .affiche:not(.monte)::before, .serie-skills .affiche:not(.monte)::after { translate: 0 46px; visibility: hidden; }
+
+/* La feuille de listing : une image vierge, large de --w, dont les bandes hautes de --pas servent de lignes au texte */
+.serie-skills .sk-fiche, .serie-skills .sk-carte { --pas: calc(var(--w) * var(--k)); position: absolute; color: var(--encre); padding: calc(var(--w) * var(--t)) calc(2.6 * var(--pas)) 0; }
+.serie-skills .sk-fiche::before, .serie-skills .sk-carte::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 0; bottom: 0; width: var(--w); translate: -50% 0; background: var(--feuille) 50% 0 / 100% auto no-repeat; filter: drop-shadow(0 -.4cqh 1.1cqh #1a0a2a99); }
+.serie-skills .sk-fiche { --w: 105cqw; --k: .01533; --t: .0436; --feuille: url(skills/papier-l.webp); }
+.serie-skills .sk-carte { --k: .021886; --t: .0775; --feuille: url(skills/papier-p.webp); }
+
+/* 1. Arrivée : la fiche imprimée passe devant la console */
+.serie-skills .sk-arrivee { background: none; color: var(--ivoire); }
+.serie-skills .sk-arrivee::before { content: ""; position: absolute; left: 0; top: 0; width: 440px; height: 210px; background: radial-gradient(ellipse at 0 0, #7a1500d9, #7a150099 40%, #7a150000 70%); pointer-events: none; }
+.serie-skills .sk-fiche { left: 0; right: 0; bottom: -3cqh; padding-bottom: 5.6cqh; padding-inline: var(--bord-sk); rotate: -.9deg; }
+.serie-skills .sk-listing { margin: 0; padding: 0; list-style: none; font: 500 clamp(14px, 1.14cqw, 22px)/var(--pas) ui-monospace, Menlo, Consolas, monospace; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; }
+.serie-skills .sk-listing li:last-child b { background: linear-gradient(94deg, #ffc21a00, #ffc21a 3%, #ffc21aee 97%, #ffc21a00); }
+.serie-skills .sk-fiche h2 { font-size: 4.5cqw; white-space: nowrap; margin-top: calc(.5 * var(--pas)); }
+.serie-skills .sk-fiche p { margin-top: .4em; }
+
+/* 2. La console : la démonstration occupe toute la feuille */
+.serie-skills .sk-jouer { --fond: #f0a51c; }
+.serie-skills .sk-jouer .demo { position: absolute; inset: 0; }
+.serie-skills .sk-invite { position: absolute; z-index: 2; left: var(--bord-sk); top: 106px; pointer-events: none; transition: opacity .25s; }
+.serie-skills .sk-invite h2 { width: 6.4em; font-size: min(3cqw, 4.9cqh); }
+.serie-skills .sk-invite p { display: none; }
+.serie-skills .sk-jouer:has(.lecture) .sk-invite { opacity: 0; }
+
+/* 3. La cartouche ouverte. Cinq couches rendues dans le même cadre : elles s'écartent le long de leur axe. */
+.serie-skills .sk-dedans { --fond: var(--rose); }
+.serie-skills .sk-dedans h2 { position: absolute; left: 0; right: 0; bottom: 1.5cqh; text-align: center; white-space: nowrap; color: var(--ivoire); font-size: 14.9cqw; line-height: .8; letter-spacing: -.03em; }
+.serie-skills .sk-dedans h2 i { letter-spacing: -.5em; }
+.serie-skills .sk-total { text-wrap: balance; position: absolute; right: 4cqw; bottom: calc(12.4cqw + 2.6cqh); width: 9.4em; text-align: right; font: 400 clamp(20px, 1.9cqw, 34px)/1.12 var(--gros-sk) !important; }
+.serie-skills .sk-total span { white-space: nowrap; }
+.serie-skills .sk-eclate { position: absolute; }
+.serie-skills .sk-eclate img { position: absolute; height: auto; }
+.serie-skills .couche, .serie-skills .sk-legendes { left: 50%; top: 47%; --l: min(90cqw, 150cqh); width: var(--l); aspect-ratio: 2000 / 1130; translate: -50% -50%; }
+.serie-skills .couche { --dx: .1806; --dy: -.0576; }
+/* Place de chaque couche dans le cadre du rendu ; --e : son écart le long de l'axe, en décimètres */
+.serie-skills .couche .k-etiquette { left: 4.85%; top: 42.74%; width: 17.7%; --e: 2.05; }
+.serie-skills .couche .k-face { left: 20.45%; top: 27.79%; width: 24.65%; --e: 1.12; }
+.serie-skills .couche .k-carte { left: 43.75%; top: 17.17%; width: 21.0%; --e: 0; }
+.serie-skills .couche .k-dos { left: 60.5%; top: 5.22%; width: 24.4%; --e: -0.98; }
+.serie-skills .couche .k-vis { left: 71.75%; top: 30.71%; width: 24.75%; --e: -1.55; }
+.serie-skills .debout .k-etiquette { left: 20.6%; top: 6.53%; width: 61.6%; --e: 1.95; }
+.serie-skills .debout .k-face { left: 13.5%; top: 20.37%; width: 75%; --e: 1.22; }
+.serie-skills .debout .k-carte { left: 13.1%; top: 47.16%; width: 73.7%; --e: 0; }
+.serie-skills .debout .k-dos { left: 14.2%; top: 62.74%; width: 74.3%; --e: -0.8; }
+.serie-skills .debout .k-vis { left: 19.4%; top: 78.32%; width: 47.7%; --e: -1.12; }
+.serie-skills .debout { display: none; aspect-ratio: 1000 / 1900; --dx: 0; --dy: .375; }
+.serie-skills .sk-eclate { filter: drop-shadow(1cqw 2cqw 1.6cqw #8a0f3f66); }
+.serie-skills .sk-eclate svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--encre); stroke-width: 2.5; }
+.serie-skills .debout svg { stroke-width: 8; }
+.serie-skills .sk-eclate circle { r: 5px; fill: var(--ivoire); stroke-width: 2.5; }
+.serie-skills .debout circle { r: 15px; stroke-width: 7; }
+.serie-skills .sk-legendes { position: absolute; }
+.serie-skills .sk-legendes div { position: absolute; }
+.serie-skills .sk-legendes dt { font: 400 clamp(17px, min(1.75cqw, 3.1cqh), 30px)/1.15 var(--gros-sk); white-space: nowrap; }
+.serie-skills .sk-legendes dd { font-size: clamp(15px, 1.2cqw, 20px); line-height: 1.25; }
+.serie-skills .g-description { left: 1%; bottom: 65%; width: 16.5%; }
+.serie-skills .g-methode { left: 21%; top: 5%; width: 18%; }
+.serie-skills .g-references { left: 41%; top: 3%; width: 16%; }
+.serie-skills .g-scripts { left: 70%; top: 68%; width: 16%; }
+
+/* 4. Avec ou sans : une seule console, coupée au milieu */
+.serie-skills .sk-duel { --fond: var(--rouge); color: var(--ivoire); }
+.serie-skills .sk-sans { position: absolute; inset: 0 0 0 50%; background: var(--bleu); }
+.serie-skills .sk-duel h2 { position: absolute; left: 0; right: 0; top: max(13.5cqh, 114px); display: grid; grid-template-columns: 1fr 1fr; font-size: 15.4cqw; line-height: .8; text-transform: uppercase; text-align: center; letter-spacing: -.03em; }
+.serie-skills .sk-console { position: absolute; left: 50%; bottom: -2cqh; width: min(51cqw, 90cqh); aspect-ratio: 1500 / 928; translate: -50% 0; }
+.serie-skills .sk-console i { position: absolute; inset: 0; background: 50% 100% / contain no-repeat; }
+.serie-skills .sk-console i:first-child { clip-path: inset(0 50% 0 0); }
+.serie-skills .sk-console i:last-child { clip-path: inset(0 0 0 50%); }
+.serie-skills .sk-scores { list-style: none; margin: 0; padding: 0; position: absolute; left: var(--bord-sk); right: var(--bord-sk); top: 45cqh; display: grid; gap: 2.6cqh; }
+.serie-skills .sk-scores li { display: grid; grid-template-columns: 11.6cqw 9cqw 1fr 10.5cqw 11.6cqw; grid-template-areas: "nom a . s portee" "ba a . s bs"; align-items: center; gap: 3px 1cqw; height: 9.4cqh; }
+.serie-skills .sk-scores b { grid-area: nom; font-weight: 700; font-size: clamp(18px, 1.5cqw, 26px); line-height: 1; color: var(--encre); white-space: nowrap; align-self: end; }
+.serie-skills .sk-scores em { grid-area: portee; font-style: normal; font-size: clamp(15px, 1.1cqw, 18px); line-height: 1.1; align-self: end; white-space: nowrap; }
+.serie-skills .sk-scores .a, .serie-skills .sk-scores .s { font: 400 5.2cqw/.9 var(--gros-sk); letter-spacing: -.04em; white-space: nowrap; }
+.serie-skills .sk-scores small { margin-left: .12em; font-size: .42em; letter-spacing: 0; }
+.serie-skills .a { grid-area: a; } .serie-skills .s { grid-area: s; text-align: right; }
+.serie-skills .sk-barre { grid-area: ba; display: flex; gap: 2px; height: 16px; align-self: start; margin-top: 4px; }
+.serie-skills .s + .sk-barre { grid-area: bs; }
+.serie-skills .sk-barre i { flex: 1; background: #1b143066; }
+.serie-skills .sk-barre .on { background: var(--jaune); }
+.serie-skills .s + .sk-barre .on { background: var(--rose); }
+.serie-skills .sk-barre.pleine { background: linear-gradient(90deg, var(--c, var(--jaune)) var(--v), #1b143066 0); }
+.serie-skills .s + .sk-barre.pleine { --c: var(--rose); }
+.serie-skills .sk-portee { position: absolute; right: var(--bord-sk); top: 30px; width: 25em; font-size: clamp(15px, 1.2cqw, 19px); text-align: right; }
+
+/* 5. L'étagère : le cartel est imprimé sur la même feuille, posée à côté de la manette */
+.serie-skills .sk-fin { --fond: #0c5f49; color: var(--ivoire); }
+.serie-skills .sk-fin img { position: absolute; left: 50%; top: 0; height: 100%; width: auto; min-width: 100%; max-width: none; object-fit: cover; translate: -50% 0; }
+.serie-skills .sk-carte { --w: 41cqw; --cartel: var(--encre); left: 53.5cqw; width: var(--w); bottom: 17.5cqh; padding-bottom: 4px; rotate: 1deg; }
+.serie-skills .sk-petites { font-size: 16px; line-height: 1.35; margin-bottom: 14px !important; text-wrap: balance; }
+.serie-skills .sk-petites i { display: none; }
+
+/* Entrées : courtes, une par affiche */
+@media (prefers-reduced-motion: no-preference) {
+  /* La feuille avance ligne par ligne, comme à la sortie d'une imprimante */
+  .serie-skills.anime .sk-fiche { transition: translate .9s steps(9, end) .2s; }
+  .serie-skills.anime .sk-arrivee:not(.vue) .sk-fiche { translate: 0 100%; }
+  .serie-skills.anime .sk-eclate img { transition: translate 1s cubic-bezier(.3, 1.35, .4, 1) .15s; }
+  .serie-skills.anime .sk-dedans:not(.vue) .sk-eclate img { translate: calc(var(--e) * var(--dx) * var(--l)) calc(var(--e) * var(--dy) * var(--l)); }
+  .serie-skills.anime .sk-legendes div { transition: opacity .4s .9s; }
+  .serie-skills.anime .sk-dedans:not(.vue) .sk-legendes div { opacity: 0; }
+  .serie-skills.anime .sk-sans, .serie-skills.anime .sk-console i { transition: inset .8s cubic-bezier(.7, 0, .2, 1), clip-path .8s cubic-bezier(.7, 0, .2, 1); }
+  .serie-skills.anime .sk-duel:not(.vue) .sk-sans { inset: 0 0 0 100%; }
+  .serie-skills.anime .sk-duel:not(.vue) .sk-console i:first-child { clip-path: inset(0); }
+  .serie-skills.anime .sk-duel:not(.vue) .sk-console i:last-child { clip-path: inset(0 0 0 100%); }
+  .serie-skills.anime .sk-barre .on { transition: scale .2s calc(.5s + var(--i) * 45ms); }
+  .serie-skills.anime .sk-duel:not(.vue) .sk-barre .on { scale: 1 0; }
+}
+
+/* Portrait : téléphone, 4:5, 9:16 */
+@media (max-width: 719px), (max-aspect-ratio: 4/5) {
+  .serie-skills .sk-arrivee::before { width: 100%; height: 130px; background: linear-gradient(#140e26e6, #140e2600); }
+  .serie-skills .sk-fiche { --w: 108cqw; --k: .021886; --t: .0775; --feuille: url(skills/papier-p.webp); padding-bottom: 6cqh; rotate: -1.6deg; }
+  .serie-skills .sk-listing { font-size: 2.1cqw; }
+  .serie-skills .sk-listing span { display: none; }
+  .serie-skills .sk-fiche h2 { font-size: 7.5cqw; }
+  .serie-skills .sk-fiche h2 span { display: block; }
+  .serie-skills .sk-jouer .sk-invite { top: 88px; right: 0; }
+  .serie-skills .sk-invite h2 { width: auto; font-size: min(5.6cqw, 5cqh); white-space: nowrap; }
+  .serie-skills .sk-invite p { display: block; margin-top: .25em; }
+  .serie-skills .couche { display: none; }
+  .serie-skills .debout { display: block; }
+  .serie-skills .debout, .serie-skills .sk-legendes { --l: min(74cqw, 40cqh); --t: min(36.4cqw, 24cqh); width: var(--l); aspect-ratio: 1000 / 1900; left: calc((100cqw - .78 * var(--l) - var(--t)) / 2 - .13 * var(--l)); top: auto; bottom: 1cqh; translate: 0 0; }
+  .serie-skills .sk-dedans h2 { bottom: auto; top: max(92px, 11cqh); font-size: 14.8cqw; }
+  .serie-skills .sk-total { left: 0; right: 0; top: calc(max(92px, 11cqh) + 13cqw); bottom: auto; width: auto; text-align: center; font-size: 3.6cqw !important; }
+  .serie-skills .sk-legendes div { left: 91%; bottom: auto; width: var(--t); }
+  .serie-skills .sk-legendes dt { font-size: min(3.85cqw, 2.6cqh); }
+  .serie-skills .g-description { top: 7.5%; } .serie-skills .g-methode { top: 38%; } .serie-skills .g-references { top: 60%; } .serie-skills .g-scripts { top: 77%; }
+
+  .serie-skills .sk-duel h2 { top: max(104px, 11cqh); font-size: 15cqw; }
+  .serie-skills .sk-console { width: min(100cqw, 51cqh); bottom: auto; top: 18cqh; }
+  .serie-skills .sk-scores { top: auto; bottom: 12.6cqh; gap: 1.4cqh; }
+  .serie-skills .sk-scores li { grid-template-columns: 1fr 1fr; grid-template-areas: "nom portee" "a s" "ba bs"; gap: 2px 7cqw; height: auto; }
+  .serie-skills .sk-scores .a, .serie-skills .sk-scores .s { font-size: min(9.4cqw, 5cqh); }
+  .serie-skills .sk-scores em { text-align: right; }
+  .serie-skills .sk-portee { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 10.8cqh; padding: 1.3cqh var(--bord-sk); text-align: left; background: var(--encre); }
+
+  .serie-skills .sk-carte { --w: min(106cqw, 60cqh); left: calc(50cqw - var(--w) / 2); bottom: -2cqh; padding-bottom: 3cqh; rotate: -.8deg; }
+    .serie-skills .sk-petites { margin-bottom: .4em !important; }
+  .serie-skills .sk-petites span { display: none; }
+  .serie-skills .sk-petites i { display: inline; font-style: normal; }
+  .serie-skills .cartel-liens { gap: 0 16px; }
+
+  .serie-skills p, .serie-skills .sk-portee, .demo-skills .sk-gestes { font-size: max(16px, min(2.9cqw, 2.1cqh)); }
+  .serie-skills .sk-scores b { font-size: max(18px, min(3cqw, 2.1cqh)); }
+  .serie-skills .sk-legendes dd, .serie-skills .sk-scores em { font-size: max(15px, min(2.5cqw, 1.75cqh)); }
+  .serie-skills .cartel p, .serie-skills .sk-petites { font-size: max(16px, min(2.5cqw, 1.85cqh)); }
+  .serie-skills .cartel-nom b { font-size: 1.3em; }
+}
+@media (max-width: 719px) {
+  .serie-skills .sk-listing { font-size: 15px; line-height: calc(2 * var(--pas)); }
+  .serie-skills .sk-dedans h2 { font-size: 27cqw; line-height: .84; text-align: left; left: 14px; white-space: normal; width: 3.4em; }
+  .serie-skills .sk-total { left: 16px; right: 16px; text-wrap: balance; top: calc(max(92px, 11cqh) + 47cqw); text-align: left; font-size: 18px !important; }
+}
+/* 9:16 : rien d'écrit dans les 250 premiers et les 250 derniers pixels */
+@media (min-width: 720px) and (max-aspect-ratio: 3/5) {
+  .serie-skills .sk-fiche { padding-bottom: 16.4cqh; }
+  .serie-skills .sk-total { top: calc(13.4cqh + 13cqw); }
+  .serie-skills .sk-fin img { top: -5cqh; }
+  .serie-skills .sk-carte { padding-bottom: 15cqh; }
+  .serie-skills .cartel p, .serie-skills .sk-petites { font-size: 1.25cqh; }
+  .serie-skills .sk-jouer .sk-invite, .serie-skills .sk-dedans h2, .serie-skills .sk-duel h2 { top: 13.4cqh; }
+}
+/* Fenêtre basse : la feuille prend moins de place */
+@media (min-width: 720px) and (min-aspect-ratio: 19/10) {
+  .serie-skills .sk-listing li:first-child, .serie-skills .sk-petites span { display: none; }
+  .serie-skills .sk-petites i { display: inline; font-style: normal; }
+  .serie-skills .sk-petites { margin-bottom: 6px !important; }
+  .serie-skills .sk-carte { bottom: 15cqh; }
+}
+
+@media (min-width: 720px) and (max-width: 1100px) and (min-aspect-ratio: 1/1) {
+  .serie-skills .sk-scores em { white-space: normal; }
+  .serie-skills .sk-carte { --w: 44cqw; left: 50.5cqw; }
+  .serie-skills .sk-carte .cartel-liens { gap: 0 14px; }
+}
+/* Téléphone couché, puis téléphone étroit */
+@media (min-width: 720px) and (max-height: 560px) {
+  .serie-skills .sk-total { width: 7em; bottom: calc(12.4cqw + 1cqh); font-size: 16px !important; }
+  .serie-skills .sk-petites { display: none; }
+  .serie-skills .sk-carte { bottom: 13cqh; }
+}
+@media (max-width: 380px) { .serie-skills .sk-portee { height: auto; } }
