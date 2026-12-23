@@ -1,6 +1,5 @@
 /* Série d'affiches Quizzo. Toutes les mesures suivent la feuille (cqw, cqh) : la même
    composition sert à l'écran, au téléphone, en 4:5 et en 9:16. */
-@import url("https://fonts.googleapis.com/css2?family=League+Spartan:wght@500..900&display=swap");
 @import url(../demos/quizzo.css);
 
 .serie-quizzo {

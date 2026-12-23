@@ -22,6 +22,7 @@ Le site publié est ce dossier sans `scenes/` ni ce README, avec le CV, le plan 
 | `js/objets.js` | Le ticket du CV |
 | `affiches/` | Une série d'affiches par projet (`<id>.js`, `<id>.css`, images dans `<id>/`), sur la base commune `serie.js` |
 | `demos/` | L'affiche jouable de chaque série. Celle de Gymzo recolore des vues déjà rendues (`demos/gymzo/`) : le modèle 3D reste dans l'application |
+| `polices.css`, `polices/` | Les polices du site, réduites aux caractères latins. Un seul fichier de règles : une police ne se télécharge que si la page l'emploie |
 | `img/` | Un décor 16:9 par projet, les noms dessinés (`noms/`), les bas-reliefs (`platre/`, `relief/`) et la lumière de la pièce (`salle/`) |
 | `scenes/` | Les scripts qui fabriquent les décors (Blender), les noms (Python, fontTools), le téléphone et, dans `accueil/`, les images de l'accueil |
 
@@ -111,7 +112,7 @@ Tant que les deux images manquent, l'accueil tire un relief provisoire de la lum
 
 ## Crédits
 
-three.js (MIT, `lib/three-LICENSE.txt`). Archivo, Dela Gothic One, Instrument Sans et les autres polices viennent de Google Fonts (SIL Open Font License).
+three.js (MIT, `lib/three-LICENSE.txt`). Les polices sont servies par le site, sans hébergeur tiers : `polices/`, déclarées dans `polices.css`, toutes sous SIL Open Font License (`polices/OFL.txt`). Les noms dessinés en emploient d'autres, de Google Fonts, sous la même licence.
 
 Les six sons de Canstack viennent de Freesound (CC0 1.0) : xkeril, BeatsBasteln, Emma7073, MutilatorBCB, kyles et IENBA.
 
