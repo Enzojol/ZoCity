@@ -2,6 +2,7 @@
 // les fichiers communs de public/, le plan du site, la redirection de l'ancienne page de Gymzo et, sous zocity/, la ville
 // construite dans dist/. À lancer après `npm run build`.
 import { execSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, extname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -44,10 +45,30 @@ cpSync(SOURCE, OUT, {
 cpSync(CITY, join(OUT, 'zocity'), { recursive: true, filter: (path) => inCity(relative(CITY, path)) && !path.endsWith('.DS_Store') })
 for (const file of SHARED) copyFileSync(join(ROOT, 'public', file), join(OUT, file))
 
+// Les navigateurs gardent scripts et styles plusieurs heures, mais redemandent toujours la page. Elle donne donc à chacun
+// une adresse qui change avec son contenu : directement pour ses propres liens, par une carte d'import pour les autres.
+const versions = {}
+for (const dir of ['js', 'demos', 'affiches', 'lib', '.']) {
+  for (const file of readdirSync(join(OUT, dir), { recursive: dir !== '.' })) {
+    const path = join(dir, file)
+    if (!['.js', '.css'].includes(extname(path))) continue
+    let text = readFileSync(join(OUT, path), 'utf8')
+    // Une série importe la feuille de sa démonstration, déjà passée
+    if (dir === 'affiches' && extname(path) === '.css') {
+      text = text.replace(/@import url\(\.\.\/(demos\/[\w-]+\.css)\)/g, (_, sheet) => `@import url(.${versions[`./${sheet}`]})`)
+      writeFileSync(join(OUT, path), text)
+    }
+    const hash = createHash('sha256').update(text).digest('hex').slice(0, 8)
+    versions[`./${path}`] = `./${path}?v=${hash}`
+  }
+}
 const index = join(OUT, 'index.html')
-const html = readFileSync(index, 'utf8')
-if (!html.includes('</head>')) throw new Error('portfolio/index.html : </head> absent')
-writeFileSync(index, html.replace('</head>', `<meta name="build" content="${sha}">\n</head>`))
+const html = readFileSync(index, 'utf8').replace(/\b(href|src)="([\w/-]+\.(?:js|css))"/g, (_, attribute, path) => `${attribute}="${versions[`./${path}`] ?? path}"`)
+if (!html.includes('</title>')) throw new Error('portfolio/index.html : </title> absent')
+writeFileSync(
+  index,
+  html.replace('</title>', `</title>\n<meta name="build" content="${sha}">\n<script type="importmap">${JSON.stringify({ imports: versions })}</script>`),
+)
 
 writeFileSync(
   join(OUT, 'sitemap.xml'),

@@ -11,7 +11,7 @@ const cartel = p => `<p class="cartel-nom"><b>${p.n}</b> <span>${p.k}</span></p>
 
 const styles = new Map();
 const style = href => { if (!styles.has(href)) styles.set(href, new Promise(ok => { const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href }); l.onload = l.onerror = ok; document.head.append(l); })); return styles.get(href); };
-const affiches = async p => { const [m] = await Promise.all([import(`../affiches/${p.id}.js`), style(`affiches/${p.id}.css`)]); return m; };
+const affiches = async p => { const [m] = await Promise.all([import(`../affiches/${p.id}.js`), style(import.meta.resolve?.(`../affiches/${p.id}.css`) ?? `affiches/${p.id}.css`)]); return m; };
 
 /* Rend la fonction qui démonte tout */
 export function animer(page, p, calme) {

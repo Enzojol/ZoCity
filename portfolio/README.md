@@ -9,7 +9,7 @@ npm run dev:portfolio     # depuis la racine du dépôt, http://localhost:3002
 npm run build:portfolio   # après npm run build, prépare le site publié dans dist-portfolio/
 ```
 
-Le site publié est ce dossier sans `scenes/` ni ce README, avec le CV, le plan du site, la redirection de `/gymzo/` et la ville sous `/zocity/`. `partage.jpg` est l'image des liens partagés : une capture de l'accueil en 1200 × 630.
+Le site publié est ce dossier sans `scenes/` ni ce README, avec le CV, le plan du site, la redirection de `/gymzo/` et la ville sous `/zocity/`. Ses scripts et ses styles y prennent une adresse qui change avec leur contenu, pour qu'une mise à jour se voie tout de suite ; une image remplacée doit changer de nom. `partage.jpg` est l'image des liens partagés : une capture de l'accueil en 1200 × 630.
 
 ## Où est quoi
 
