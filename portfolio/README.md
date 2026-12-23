@@ -6,10 +6,10 @@ Site statique, sans étape de build : dans une pièce de plâtre blanc, une dall
 
 ```bash
 npm run dev:portfolio     # depuis la racine du dépôt, http://localhost:3002
-npm run build:portfolio   # prépare le site publié dans dist-portfolio/
+npm run build:portfolio   # après npm run build, prépare le site publié dans dist-portfolio/
 ```
 
-Le site publié est ce dossier sans `scenes/` ni ce README, avec le CV, le plan du site et la redirection de `/gymzo/`. `partage.jpg` est l'image des liens partagés : une capture de l'accueil en 1200 × 630.
+Le site publié est ce dossier sans `scenes/` ni ce README, avec le CV, le plan du site, la redirection de `/gymzo/` et la ville sous `/zocity/`. `partage.jpg` est l'image des liens partagés : une capture de l'accueil en 1200 × 630.
 
 ## Où est quoi
 

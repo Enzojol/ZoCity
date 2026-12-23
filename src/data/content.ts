@@ -4,8 +4,6 @@ export const IDENTITY = {
   name: 'Enzo Jolivet',
   role: 'Chef de projet technique',
   specialty: 'IA, Data & Automatisation',
-  city: 'Paris',
-  pitch: 'Web, mobile et machine learning, du cadrage au déploiement.',
   knowsAbout: ['Intelligence artificielle', 'Machine learning', 'Automatisation', 'Développement web', 'Développement mobile'],
 }
 
@@ -25,9 +23,9 @@ export interface Project {
   /** Commandes d'installation, recopiées du README du projet. */
   install?: string[]
   demo?: string
-  /** Page de présentation du projet, servie depuis public/. */
+  /** Page de présentation du projet. */
   caseStudy?: string
-  /** Visuel du panneau. */
+  /** Visuel du panneau, depuis public/. */
   image?: string
   /** Rangé au dépôt, avec les autres projets publiés, plutôt que dans un bâtiment à lui. */
   depot?: boolean
@@ -43,7 +41,7 @@ export const PROJECTS: Project[] = [
     description:
       'Un carnet de musculation mis en scène comme un HUD de jeu : un corps scanné s’allume muscle par muscle, avec un feed privé entre amis.',
     tech: ['React Native', 'Expo', 'TypeScript', 'FastAPI', 'PostgreSQL'],
-    caseStudy: '/gymzo/',
+    caseStudy: 'https://enzojolivet.com/#gymzo',
     image: '/gymzo/cover.jpg',
   },
   {
@@ -182,7 +180,7 @@ export const CONTACT = {
   email: 'enzojol@hotmail.com',
   github: 'https://github.com/Enzojol',
   linkedin: 'https://www.linkedin.com/in/enzojolivet',
-  cv: '/cv-enzo-jolivet.pdf',
+  cv: 'https://enzojolivet.com/cv-enzo-jolivet.pdf',
 }
 
 export const SOCIALS = [

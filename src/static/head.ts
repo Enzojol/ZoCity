@@ -1,15 +1,15 @@
 // Titre, description et données structurées de la page, écrits au build à partir de IDENTITY, CONTACT et PROJECTS :
 // un seul endroit à changer quand le titre ou le texte d'accroche évolue.
+import { asset } from '../base'
 import { CONTACT, IDENTITY, PROJECTS } from '../data/content'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-export const SITE_URL = 'https://enzojolivet.com/'
-const IMAGE_URL = `${SITE_URL}og-image.jpg`
+const SITE_URL = 'https://enzojolivet.com/'
+const IMAGE_URL = `https://enzojolivet.com${asset('/og-image.jpg')}`
 
-const title = `${IDENTITY.name} — ${IDENTITY.role}, ${IDENTITY.specialty}`
-const lowerRole = IDENTITY.role.charAt(0).toLowerCase() + IDENTITY.role.slice(1)
-const description = `${IDENTITY.name}, ${lowerRole} à ${IDENTITY.city} (${IDENTITY.specialty}). ${IDENTITY.pitch}`
+const title = `ZoCity, une ville miniature en 3D — ${IDENTITY.name}`
+const description = `Le portfolio précédent d’${IDENTITY.name} : une ville miniature au crépuscule, où chaque bâtiment ouvre une section.`
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -45,23 +45,4 @@ export function assertProjectLinks(html: string) {
     ({ url }) => !html.includes(`href="${esc(url)}"`),
   )
   if (missing.length) throw new Error(`Liens de projet absents du HTML statique : ${missing.map((m) => `${m.slug} → ${m.url}`).join(', ')}`)
-}
-
-/** sitemap.xml : les pages indexables, avec la date du dernier commit. */
-export function sitemap(lastmod: string) {
-  const pages = [
-    { path: '', priority: '1.0' },
-    { path: 'gymzo/', priority: '0.8' },
-  ]
-  const urls = pages
-    .map(
-      (p) => `  <url>
-    <loc>${SITE_URL}${p.path}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>${p.priority}</priority>
-  </url>`,
-    )
-    .join('\n')
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
 }

@@ -4,7 +4,8 @@ import { execSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { CHOOSE_MODE, STATIC_CSS, staticPage } from './src/static/page'
-import { assertProjectLinks, seoHead, sitemap } from './src/static/head'
+import { assertProjectLinks, seoHead } from './src/static/head'
+import { BASE } from './src/base'
 
 /** Version du paquet et commit du build : GITHUB_SHA en CI, git en local, « dev » sans dépôt. */
 const version: string = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version
@@ -18,15 +19,6 @@ const sha = (() => {
 })()
 const build = `${version}+${sha}`
 
-/** Date du dernier commit (AAAA-MM-JJ) pour le sitemap ; le jour du build sans dépôt git. */
-const lastmod = (() => {
-  try {
-    return execSync('git log -1 --format=%cs', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || new Date().toISOString().slice(0, 10)
-  } catch {
-    return new Date().toISOString().slice(0, 10)
-  }
-})()
-
 /** Écrit la version texte dans le HTML, pour qu'elle existe sans JavaScript. */
 function staticVersion(): Plugin {
   return {
@@ -39,13 +31,11 @@ function staticVersion(): Plugin {
       assertProjectLinks(html)
       return { html, tags: [{ tag: 'meta', attrs: { name: 'build', content: build }, injectTo: 'head' }] }
     },
-    generateBundle() {
-      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(lastmod) })
-    },
   }
 }
 
 export default defineConfig({
+  base: BASE,
   plugins: [react(), staticVersion()],
   define: { __BUILD__: JSON.stringify(build) },
   resolve: {

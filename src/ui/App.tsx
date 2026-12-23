@@ -2,6 +2,7 @@
 import { Component, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useProgress } from '@react-three/drei'
 import { CONTACT, IDENTITY } from '@/data/content'
+import { BASE } from '@/base'
 import { PLACE_LIST, PLACES } from '@/city/places'
 import { Scene } from '@/city/Scene'
 import { REDUCED_MOTION, useVille } from '@/city/store'
@@ -167,7 +168,7 @@ export default function App() {
             <button onClick={() => setFocus('contact')}>Contact</button>
           </div>
           <Legend />
-          <a className="plain" href="/?texte">
+          <a className="plain" href={`${BASE}?texte`}>
             Version texte
           </a>
         </div>

@@ -1,5 +1,6 @@
 // La version texte du site : écrite dans le HTML au build, à partir des mêmes données que la ville.
 // C'est ce que voient les moteurs de recherche, les lecteurs d'écran, et les navigateurs sans WebGL ni JavaScript.
+import { BASE, asset } from '../base'
 import { CONTACT, IDENTITY, INTERESTS, JOBS, PROJECTS, SCHOOLS, SKILLS, SOCIALS, type TimelineEntry } from '../data/content'
 import { resultLines } from '../ui/results'
 
@@ -59,7 +60,7 @@ export function staticPage(build: string) {
       <section><h2>Compétences</h2><ul>${skills}</ul></section>
       <section><h2>Centres d’intérêt</h2><ul>${interests}</ul></section>
       <section><h2>Contact</h2><ul>${socials}</ul></section>
-      <footer class="s-city"><a href="/">Voir la ville en 3D</a></footer>
+      <footer class="s-city"><a href="${BASE}">Voir la ville en 3D</a></footer>
       <p class="s-build">Version ${esc(build)}</p>
     </main>`
 }
@@ -69,10 +70,10 @@ export const CHOOSE_MODE = `(function(){try{var d=document.documentElement,q=new
 
 export const STATIC_CSS = `
   /* Polices servies par le site : variables, latin d'abord (accents français, apostrophe typographique), latin étendu à la demande. */
-  @font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/instrument-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-  @font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/instrument-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-  @font-face{font-family:'Unbounded';font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/unbounded-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-  @font-face{font-family:'Unbounded';font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/unbounded-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(${asset('/fonts/instrument-sans-latin-ext.woff2')}) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(${asset('/fonts/instrument-sans-latin.woff2')}) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Unbounded';font-style:normal;font-weight:200 900;font-display:swap;src:url(${asset('/fonts/unbounded-latin-ext.woff2')}) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'Unbounded';font-style:normal;font-weight:200 900;font-display:swap;src:url(${asset('/fonts/unbounded-latin.woff2')}) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   body{margin:0;background:#14163a;color:#fff3e6;font:16px/1.6 'Instrument Sans',ui-sans-serif,system-ui,sans-serif}
   #static{max-width:720px;margin:0 auto;padding:48px 24px 64px}
   #static h1{margin:0;font:800 clamp(34px,7vw,52px)/1.05 'Unbounded',ui-sans-serif,system-ui,sans-serif;letter-spacing:-.03em}

@@ -4,21 +4,22 @@ Ce dépôt contient deux versions de mon portfolio :
 
 - **le site en ligne, [enzojolivet.com](https://enzojolivet.com)**, dans [`portfolio/`](portfolio/README.md) : une pièce
   de plâtre blanc et une dalle de verre pliée par projet, qui prend ses couleurs au survol ;
-- **ZoCity**, la version précédente, dans le reste du dépôt : une ville miniature qui se visite.
+- **ZoCity, [enzojolivet.com/zocity/](https://enzojolivet.com/zocity/)**, la version précédente, dans le reste du dépôt :
+  une ville miniature qui se visite.
 
 [![L'accueil du portfolio](portfolio/partage.jpg)](https://enzojolivet.com)
 
 ## Mise en ligne
 
-`npm run build:portfolio` prépare le site dans `dist-portfolio/` et vérifie que chaque fichier cité existe. À chaque
-push sur `main`, la CI contrôle aussi la ville, puis publie ce dossier sur la branche `dist`.
+`npm run build` construit la ville, puis `npm run build:portfolio` assemble le site dans `dist-portfolio/`, la ville sous
+`zocity/`, et vérifie que chaque fichier cité existe. À chaque push sur `main`, la CI refait ces étapes et publie ce
+dossier sur la branche `dist`.
 
 ## La ville
 
 ZoCity est une ville miniature au crépuscule, posée sur un socle au-dessus d'une mer de nuages.
 La caméra descend du ciel, puis chaque bâtiment ouvre une section : un marqueur numéroté dessus, un clic, et on
 plonge au niveau de la rue. La ville se laisse tourner, approcher, et une fois dans la rue on peut regarder autour de soi.
-Elle se lance avec `npm run dev`.
 
 ![La ville à l'arrivée](docs/screenshots/city-arrival.png)
 
@@ -53,14 +54,14 @@ Le dépôt range les projets publiés en open source : une pile de caisses et un
 
 ```bash
 npm install
-npm run dev     # http://localhost:3001
+npm run dev     # http://localhost:3001/zocity/
 npm run build   # vérification des types et build de production
-npm run preview # sert le build sur http://localhost:3001
+npm run preview # sert le build sur http://localhost:3001/zocity/
 npm run lint    # ESLint
 npm run bake    # reconstruit les modèles (Blender requis), ou : npm run bake -- gym tower
 ```
 
-`/?skip` saute la descente, `/?texte` ouvre la version texte.
+`/zocity/?skip` saute la descente, `/zocity/?texte` ouvre la version texte.
 
 ## Architecture
 
@@ -86,6 +87,7 @@ src/
                     # circulation, passants, mouettes, dirigeable
     shaders.ts      # ciel, mer, sol, matériau des modèles cuits
   ui/               # titre, légende, panneaux, écran de chargement
+  base.ts           # l’adresse de la ville, /zocity/
   static/page.ts    # version texte, écrite dans le HTML au build
   data/content.ts   # contenu éditorial, source unique de la ville et de la version texte
 vite.config.ts      # écrit la version texte dans le HTML, sépare le moteur 3D du code du site

@@ -1,6 +1,7 @@
 // Contenu des panneaux, tiré des vraies données du site.
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { CONTACT, DEPOT_PROJECTS, INTERESTS, JOBS, SCHOOLS, SKILLS, SOCIALS, projectBySlug, type Project } from '@/data/content'
+import { asset } from '@/base'
 import { MODEL_URLS } from '@/city/models'
 import { useRenderStats } from '@/city/renderStats'
 import { resultLines } from './results'
@@ -13,7 +14,7 @@ function ProjectBody({ project, children }: { project: Project; children?: React
     <>
       <p className="lead">{project.description}</p>
       {children}
-      {project.image && <img className="cover" src={project.image} alt="" />}
+      {project.image && <img className="cover" src={asset(project.image)} alt="" />}
       <ul className="tags">
         {project.tech.map((t) => (
           <li key={t}>{t}</li>

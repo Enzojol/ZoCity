@@ -2,16 +2,17 @@
 import { useMemo } from 'react'
 import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
+import { asset } from '@/base'
 import { makeBaked } from './shaders'
 
 /** Une unité de modèle dans la ville. Commune à tout : c'est ce qui garde les bâtiments cohérents entre eux. */
 export const MODEL_SCALE = 0.52
 
 export const MODEL_URLS = ['gym', 'tower', 'school', 'workshop', 'post', 'depot', 'interests', 'square', 'filler'].map((n) => `/city/${n}.glb`)
-MODEL_URLS.forEach((url) => useGLTF.preload(url))
+MODEL_URLS.forEach((url) => useGLTF.preload(asset(url)))
 
 export function useBaked(url: string) {
-  const { scene } = useGLTF(url)
+  const { scene } = useGLTF(asset(url))
   return useMemo(() => {
     scene.traverse((o) => {
       const mesh = o as THREE.Mesh
@@ -32,7 +33,7 @@ export function useBaked(url: string) {
 
 /** Géométries et atlas de filler.glb, pour que la scène les instancie. */
 export function useFillerModels() {
-  const { nodes } = useGLTF('/city/filler.glb')
+  const { nodes } = useGLTF(asset('/city/filler.glb'))
   return useMemo(() => {
     const first = nodes.filler_0 as THREE.Mesh
     const map = (first.material as THREE.MeshStandardMaterial).map
