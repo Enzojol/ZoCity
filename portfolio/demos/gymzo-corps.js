@@ -1,6 +1,6 @@
 // Le corps de verre de Gymzo, recomposé à partir de vues : le modèle reste dans l'application, le site n'en a que des images.
 //
-// Chaque vue (gymzo/<jeu>/<nom>.bin) est faite de deux WebP bout à bout :
+// Chaque vue (gymzo/<jeu>/<nom>.webp) est faite de deux WebP bout à bout :
 //   une planche de poids en gris, qui dit combien chaque encre pèse dans chaque pixel ;
 //   la carte des muscles, sans perte, à demi-taille (douze fois le numéro).
 // Les encres se choisissent ici : la même vue sert de jour, de nuit et à tous les niveaux de travail.
@@ -243,7 +243,7 @@ export function creerCorps(toile, { theme = 'jour', calme = false, cadre = {}, r
     return v.octets ??= (async () => {
       telechargements++;
       try {
-        const tout = await chercher(`${cle}.bin`, r => r.arrayBuffer()), n = new DataView(tout).getUint32(4, true) + 8;
+        const tout = await chercher(`${cle}.webp`, r => r.arrayBuffer()), n = new DataView(tout).getUint32(4, true) + 8;
         v.arrivee = [tout.slice(0, n), tout.slice(n)].map(o => new Blob([o], { type: 'image/webp' }));
         return v.arrivee;
       } catch (e) { v.octets = null; v.manque = performance.now() + 5000; throw e; }
