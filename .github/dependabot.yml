@@ -10,6 +10,13 @@ updates:
           - three
           - "@types/three"
           - "@react-three/*"
+    # Moved by hand: three is pinned to 0.180.x in package.json, and a new major version of a tool
+    # waits until its plugins accept it.
+    ignore:
+      - dependency-name: three
+      - dependency-name: "@types/three"
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
