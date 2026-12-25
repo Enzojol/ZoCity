@@ -3,8 +3,9 @@
    Classes posées : anime sur la série (sauf animations réduites), vue sur une affiche déjà vue une fois,
    en-scene tant qu'elle est à l'écran et pas recouverte par la suivante (y lier toute animation continue),
    monte dès qu'elle commence à entrer. */
-/* Une démonstration qui ne peut pas tourner le dit, au lieu de laisser un aplat et des boutons sans effet */
-export const panne = place => { place.classList.add('en-panne'); if (!place.querySelector('.panne')) place.insertAdjacentHTML('beforeend', '<p class="panne">Cette démonstration a besoin de WebGL 2, absent de ce navigateur.</p>'); };
+/* Une démonstration qui ne peut pas tourner le dit, au lieu de laisser un aplat et des boutons sans effet. WebGL 2 n'est mis en cause que s'il manque */
+const sansWebgl2 = () => !document.createElement('canvas').getContext('webgl2');
+export const panne = (place, absent = sansWebgl2()) => { place.classList.add('en-panne'); if (!place.querySelector('.panne')) place.insertAdjacentHTML('beforeend', `<p class="panne">${absent ? 'Cette démonstration a besoin de WebGL 2, absent de ce navigateur.' : 'Cette démonstration n’a pas pu se charger. Rechargez la page.'}</p>`); };
 
 export const serie = (jeux = {}) => (el, { calme = false, conteneur = null } = {}) => {
   el.classList.toggle('anime', !calme);
@@ -40,8 +41,9 @@ export const serie = (jeux = {}) => (el, { calme = false, conteneur = null } = {
     const place = el.querySelector(ou); if (!place) continue;
     guetter([place], { rootMargin: '120% 0px' }, async (e, g) => {
       if (!e.isIntersecting) return; g.disconnect();
-      try { const [m] = await Promise.all([charger(), ouverte]); if (!mort) montes.push(m.monter(place, { calme })); }
-      catch (err) { console.error(err); panne(place); }
+      let m;
+      try { [m] = await Promise.all([charger(), ouverte]); } catch (err) { console.error(err); return panne(place, false); }
+      try { if (!mort) montes.push(m.monter(place, { calme })); } catch (err) { console.error(err); panne(place); }
     });
   }
   return { detruire() { mort = true; tailles.disconnect(); guets.forEach(g => g.disconnect()); montes.forEach(m => m?.detruire?.()); el.innerHTML = ''; el.classList.remove('anime'); } };
