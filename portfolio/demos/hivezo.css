@@ -46,10 +46,13 @@
   .serie-hivezo .demo-hivezo { --cols: 2; }
   .serie-hivezo .hv-cases button { font-size: 19px; padding-bottom: 0; line-height: 1.05; }
 }
-/* 4:5 et 9:16 : l'affiche part en image, le bouton n'y sert à rien */
+/* 4:5 et 9:16 */
 @media (min-width: 720px) and (max-aspect-ratio: 4/5) {
   .serie-hivezo .hv-reserve { --reserve: 230px; padding-bottom: calc(20px + var(--bas)); }
-  .serie-hivezo .hv-avancer { display: none; }
   .serie-hivezo .hv-choix b { font-size: 38px; }
   .serie-hivezo .hv-cases button { font-size: 30px; }
+}
+/* l'affiche part en image, le bouton n'y sert à rien ; le seuil laisse dehors les tablettes tenues debout */
+@media (min-width: 1060px) and (max-aspect-ratio: 4/5) {
+  .serie-hivezo .hv-avancer { display: none; }
 }

@@ -95,7 +95,7 @@ Tant que les deux images manquent, l'accueil tire un relief provisoire de la lum
 
 - Le module exporte `html`, une suite de `<section class="affiche">`, et `monter = serie({ '.demo-<id>': () => import('../demos/<id>.js') })`.
 - La première affiche est transparente : le décor et le nom sont peints derrière elle. La dernière contient `<div class="cartel"></div>`, rempli par le site.
-- Tout se mesure en `cqw` et `cqh` : la même composition sert à l'écran, au téléphone et en image à publier (4:5 et 9:16).
+- Tout se mesure en `cqw` et `cqh` : la même composition sert à l'écran, au téléphone et en image à publier (4:5 et 9:16). Ce qui ne s'efface que pour l'image (un bouton, une consigne) se règle à partir de 1060 px de large, au-dessus des tablettes tenues debout.
 - `serie.js` pose les classes `anime`, `vue`, `en-scene` et `monte`. Une animation continue ne tourne que sous `en-scene`.
 - Une démonstration exporte `monter(el, { calme })` et rend `{ detruire() }`, qui libère écouteurs, boucles et WebGL.
 
