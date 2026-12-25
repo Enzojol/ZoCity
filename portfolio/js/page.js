@@ -9,8 +9,9 @@ export const remplir = (p, suivant) => typo(`<h1 class="sr">${p.n}</h1><div clas
 /* Le même cartel ferme toutes les séries, dans la typographie du site : c'est ce qui relie les mondes */
 const cartel = p => `<p class="cartel-nom"><b>${p.n}</b> <span>${p.k}</span></p><p class="cartel-etat">${p.etat}</p><p class="cartel-tech">${p.tech}</p>${p.liens.length ? `<p class="cartel-liens">${p.liens.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>` : ''}`;
 
+/* Une feuille qui n'arrive pas n'est pas gardée en mémoire : la prochaine ouverture du projet la redemande */
 const styles = new Map();
-const style = href => { if (!styles.has(href)) styles.set(href, new Promise(ok => { const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href }); l.onload = l.onerror = ok; document.head.append(l); })); return styles.get(href); };
+const style = href => { if (!styles.has(href)) styles.set(href, new Promise(ok => { const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href }); l.onload = ok; l.onerror = () => { styles.delete(href); l.remove(); ok(); }; document.head.append(l); })); return styles.get(href); };
 const affiches = async p => { const [m] = await Promise.all([import(`../affiches/${p.id}.js`), style(import.meta.resolve?.(`../affiches/${p.id}.css`) ?? `affiches/${p.id}.css`)]); return m; };
 
 /* Rend la fonction qui démonte tout */
