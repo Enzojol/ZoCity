@@ -66,7 +66,7 @@ export function monter(el, { calme = false } = {}) {
   <p class="hv-dit" aria-live="polite"></p>`);
   const $ = s => el.querySelector(s), jour = $('.hv-jour'), toile = $('canvas'), avancer = $('.hv-avancer'), dit = $('.hv-dit');
   const boutons = [...el.querySelectorAll('.hv-cases button')], choix = [...el.querySelectorAll('.hv-choix button')];
-  let cases, ou, type = 'sport', file = 0, occupe = false, apercu = -1, fini = false;
+  let cases, ou, type = 'sport', file = 0, occupe = false, apercu = -1, fini = false, cible = -1;
   const heros = { x: 0, rang: 0, pose: 'marche', f: 0, a: 1 }, anims = new Set();
 
   /* ---- État de la journée ---- */
@@ -75,7 +75,7 @@ export function monter(el, { calme = false } = {}) {
     boutons.forEach((b, i) => {
       const c = cases[i], h = `${HEURES[i]} h`;
       b.lastElementChild.textContent = c.t ? TYPES[c.t] : ''; b.dataset.etat = c.fait ? 'fait' : c.t ? 'pose' : i <= ou ? 'passe' : 'libre';
-      b.disabled = i <= ou; b.setAttribute('aria-label', c.fait ? `${h}, ${TYPES[c.t]}, c’est fait` : c.t ? `${h}, ${TYPES[c.t]}. Retirer` : `${h}, libre. Poser : ${TYPES[type]}`);
+      b.disabled = i <= ou || i === cible; b.setAttribute('aria-label', c.fait ? `${h}, ${TYPES[c.t]}, c’est fait` : c.t ? `${h}, ${TYPES[c.t]}. Retirer` : `${h}, libre. Poser : ${TYPES[type]}`);
     });
     choix.forEach(b => b.setAttribute('aria-pressed', b.dataset.t === type));
     const s = suivant(); fini = s < 0 && cases.some(c => c.fait);
@@ -94,7 +94,7 @@ export function monter(el, { calme = false } = {}) {
     mener(c, vieux ? 900 : 620, u => { if (u < part) { c.k = u / part; return; } const v = (u - part) / (1 - part); c.reste = null; c.k = 1 - v; c.bleu = vieux ? 1 + .5 * Math.sin(v * Math.PI) : Math.min(1.35, v * 3) - Math.max(0, v - .45) * .64; }); maj();
     dit.textContent = `${TYPES[t]} à ${HEURES[i]} h${vieux && vieux !== t ? `, à la place de ${TYPES[vieux]}` : ''}.`;
   };
-  const retirer = i => { const c = cases[i]; c.reste = c.t; c.t = null; mener(c, 260, u => { c.bleu = 1 - u; c.k = u; if (u === 1) c.reste = null; }); maj(); dit.textContent = `${HEURES[i]} h est libre.`; };
+  const retirer = i => { if (boutons[i].disabled) return; const c = cases[i]; c.reste = c.t; c.t = null; mener(c, 260, u => { c.bleu = 1 - u; c.k = u; if (u === 1) c.reste = null; }); maj(); dit.textContent = `${HEURES[i]} h est libre.`; };
   const neuf = () => { ou = -1; fini = false; heros.rang = 0; heros.x = .62; heros.pose = 'marche'; heros.f = 0; heros.a = 1; cases = HEURES.map((_, i) => ({ t: null, k: 0, bleu: 0, or: 0, cendre: 0, g: i * 1.7, n: 0 })); };
   const debut = () => { neuf(); for (const [i, t] of Object.entries(DEPART)) Object.assign(cases[i], { t, bleu: 1 }); Object.assign(cases[0], { fait: true, k: 1, bleu: 0, or: 1, cendre: 1 }); ou = 0; type = 'sport'; maj(); };
   const recommencer = () => { debut(); for (const c of cases) if (c.t && !c.fait) mener(c, 700, u => { c.k = 1 - u; c.bleu = u; }); dit.textContent = 'La journée recommence.'; };
@@ -105,11 +105,12 @@ export function monter(el, { calme = false } = {}) {
     if (occupe) { file = Math.min(file + 1, 3); return; }
     const but = suivant(); if (but < 0) return recommencer();
     occupe = true; const c = cases[but], p = place(but);
+    cible = but; maj(); /* la case visée reste telle quelle jusqu'au coup */
     const marcher = async (x, v = 7.5) => { const x0 = heros.x, l = Math.abs(x - x0); if (l < .02) return; await anime(Math.min(900, l / v * 1000), u => { const e = u < .5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2; heros.x = x0 + (x - x0) * e; heros.pose = 'marche'; heros.f = Math.floor(Math.abs(heros.x - x0) * 3.4) % 6; if (u === 1) heros.f = 0; }); };
     while (heros.rang < p.rang) { await marcher(cols() * CASE + .4, 11); heros.rang++; heros.x = -1.6; }
     await marcher(p.x + .42); ou = but - 1;
     let touche = false;
-    const coup = u => { if (u < .5 || touche) return; touche = true; c.fait = true; c.bleu = 0; ou = but; maj(); mener(c, 950, v => { c.k = v; c.cendre = Math.min(1, v * 1.5); c.or = Math.min(1.5, v * 5) - Math.max(0, v - .4) * .83; }); };
+    const coup = u => { if (u < .5 || touche) return; touche = true; cible = -1; c.fait = true; c.bleu = 0; ou = but; maj(); mener(c, 950, v => { c.k = v; c.cendre = Math.min(1, v * 1.5); c.or = Math.min(1.5, v * 5) - Math.max(0, v - .4) * .83; }); };
     await anime(560, u => { heros.pose = 'frappe'; heros.f = Math.min(7, Math.floor(u * 8)); coup(u); });
     heros.pose = 'marche'; heros.f = 0; occupe = false; veille();
     dit.textContent = `${HEURES[but]} h, ${TYPES[c.t]}, c’est fait.${suivant() < 0 ? ' La journée est finie.' : ''}`;
