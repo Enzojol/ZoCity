@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Noeud, contexte, horloge, module_, navigateur } from './faux-dom'
 
-async function monter() {
+async function monter({ webgl = true } = {}) {
   navigateur()
   const temps = horloge()
   vi.stubGlobal('getComputedStyle', () => ({ getPropertyValue: () => '4' }))
@@ -24,7 +24,7 @@ async function monter() {
   const jour = el.querySelector('.hv-jour')
   Object.assign(jour, { clientWidth: 1200, clientHeight: 600 })
   const toile = el.querySelector('canvas')
-  toile.contexte = contexte
+  if (webgl) toile.contexte = contexte
 
   const { monter } = await module_('demos/hivezo.js')
   monter(el)
@@ -57,6 +57,29 @@ describe('démonstration Hivezo', () => {
     expect(h.dit()).toBe('10 h, Réunion, c’est fait.')
     h.avancer()
     await h.derouler(4000)
+    expect(h.cases[2].dataset.etat).toBe('fait')
+  })
+
+  it('avance sur l’image fixe quand le navigateur n’a pas WebGL', async () => {
+    const h = await monter({ webgl: false })
+    expect(h.el.classList.contains('hv-fixe')).toBe(true)
+    h.avancer()
+    await h.derouler(200)
+    expect(h.cases[1].dataset.etat).toBe('fait')
+    h.avancer()
+    await h.derouler(200)
+    expect(h.cases[2].dataset.etat).toBe('fait')
+  })
+
+  it('termine la marche en cours quand WebGL est perdu', async () => {
+    const h = await monter()
+    h.avancer()
+    await h.derouler(120)
+    h.toile.emettre('webglcontextlost')
+    await h.derouler(200)
+    expect(h.cases[1].dataset.etat).toBe('fait')
+    h.avancer()
+    await h.derouler(200)
     expect(h.cases[2].dataset.etat).toBe('fait')
   })
 })

@@ -66,7 +66,7 @@ export function monter(el, { calme = false } = {}) {
   <p class="hv-dit" aria-live="polite"></p>`);
   const $ = s => el.querySelector(s), jour = $('.hv-jour'), toile = $('canvas'), avancer = $('.hv-avancer'), dit = $('.hv-dit');
   const boutons = [...el.querySelectorAll('.hv-cases button')], choix = [...el.querySelectorAll('.hv-choix button')];
-  let cases, ou, type = 'sport', file = 0, occupe = false, apercu = -1, fini = false, cible = -1;
+  let cases, ou, type = 'sport', file = 0, occupe = false, apercu = -1, fini = false, cible = -1, fixe = false;
   const heros = { x: 0, rang: 0, pose: 'marche', f: 0, a: 1 }, anims = new Set();
 
   /* ---- État de la journée ---- */
@@ -82,7 +82,7 @@ export function monter(el, { calme = false } = {}) {
     avancer.firstElementChild.textContent = s >= 0 ? `Avancer jusqu’à ${HEURES[s]} h` : 'Recommencer la journée';
   };
   const anime = (ms, pas, suite) => new Promise(ok => {
-    if (calme) { pas(1); ok(); return veille(); }
+    if (calme || fixe) { pas(1); ok(); return veille(); }
     const d = performance.now(), f = now => { const u = Math.min(1, (now - d) / ms); pas(u); if (u === 1) { anims.delete(f); ok(); } };
     anims.add(f); veille();
   });
@@ -149,6 +149,8 @@ export function monter(el, { calme = false } = {}) {
   const gl = toile.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
   const G = { cols: 4 }, T = {}; let L = 0, H = 0, D = 1, prets = false, boucle = 0, dernier = 0;
   const P = {};
+  /* Plus rien ne se redessine : l'image fixe prend le relais et chaque mouvement aboutit aussitôt, celui en cours aussi */
+  const figer = () => { fixe = true; prets = false; el.classList.add('hv-fixe'); for (const f of [...anims]) f(Infinity); };
   function atelier() {
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
     for (const [k, f] of Object.entries(FS)) {
@@ -209,9 +211,9 @@ export function monter(el, { calme = false } = {}) {
   const tailles = new ResizeObserver(mesurer); tailles.observe(jour);
   const reveil = new MutationObserver(veille); reveil.observe(el.closest('.affiche') || el, { attributes: true, attributeFilter: ['class'] });
   if (gl) try {
-    atelier(); ecoute(toile, 'webglcontextlost', e => { e.preventDefault(); prets = false; el.classList.add('hv-fixe'); });
-    Promise.all(['couloir1-nuit', 'couloir1-feu', 'couloir2-nuit', 'couloir2-feu', 'heros', 'flamme', ...Object.keys(TYPES).flatMap(k => [`bete-${k}`, `encre-${k}`])].map(charger)).then(() => { if (fin.signal.aborted) return; prets = true; G.t = 0; mesurer(); el.classList.add('hv-pret'); });
-  } catch (e) { console.error(e); el.classList.add('hv-fixe'); } else el.classList.add('hv-fixe');
+    atelier(); ecoute(toile, 'webglcontextlost', e => { e.preventDefault(); figer(); });
+    Promise.all(['couloir1-nuit', 'couloir1-feu', 'couloir2-nuit', 'couloir2-feu', 'heros', 'flamme', ...Object.keys(TYPES).flatMap(k => [`bete-${k}`, `encre-${k}`])].map(charger)).then(() => { if (fin.signal.aborted || fixe) return; prets = true; G.t = 0; mesurer(); el.classList.add('hv-pret'); });
+  } catch (e) { console.error(e); figer(); } else figer();
 
   return { detruire() { fin.abort(); cancelAnimationFrame(boucle); tailles.disconnect(); reveil.disconnect(); anims.clear(); gl?.getExtension('WEBGL_lose_context')?.loseContext(); el.replaceChildren(); } };
 }
