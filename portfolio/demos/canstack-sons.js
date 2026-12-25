@@ -115,7 +115,8 @@ export function monter(el, { calme = false } = {}) {
     ctx ??= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
     const but = Math.round(r.a / Math.PI) * Math.PI - Math.PI * (calme ? 0 : 2); r.de = r.de + (r.a - r.de) * (1 - (1 - r.t) ** 3); r.a = but; r.t = 0; r.duree = calme ? .01 : 1.1; reveil();
     boutons.forEach((b, k) => b.classList.toggle('joue', k === i));
-    const piste = await (pistes[s.f] ??= fetch(ici(`${s.f}.m4a`)).then(x => x.arrayBuffer()).then(x => ctx.decodeAudioData(x)));
+    // Un échec ne reste pas en mémoire : le clic suivant redemande le son
+    const piste = await (pistes[s.f] ??= fetch(ici(`${s.f}.m4a`)).then(x => x.arrayBuffer()).then(x => ctx.decodeAudioData(x)).catch(e => { delete pistes[s.f]; throw e; }));
     if (mort) return; enCours.forEach(n => { try { n.stop(); } catch {} }); enCours = [];
     for (const [debut, duree, quand] of s.prises) { const n = ctx.createBufferSource(); n.buffer = piste; n.connect(ctx.destination); n.start(ctx.currentTime + quand, debut, duree); enCours.push(n); }
   }
