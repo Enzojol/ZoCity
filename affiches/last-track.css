@@ -1,0 +1,118 @@
+/* Série Last Track : extinction des feux. Mesures en cqw et cqh, la même composition sert à l'écran, au téléphone, en 4:5 et en 9:16. */
+@import url(../demos/last-track.css?v=6d846e92);
+
+.serie-last-track {
+  --nuit: #0b0f24; --blanc: #f4f5ff; --orange: #ff9f0a;
+  --tete: 92px; /* hauteur calme pour l'en-tête du site */
+  --bas: 0px;   /* hauteur sans texte en bas, en story */
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+.serie-last-track *, .serie-last-track *::before, .serie-last-track *::after { box-sizing: border-box; }
+.serie-last-track .affiche { color: var(--blanc); background: var(--nuit); }
+.serie-last-track .affiche:first-child { background: none; }
+#page .serie-last-track .lt-titre { font: 900 var(--t)/.86 "Big Shoulders", "Secours étroit", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: -.012em; text-wrap: balance; }
+.serie-last-track .lt-texte { font-size: clamp(16px, 1.3cqw, 21px); line-height: 1.4; font-weight: 500; }
+#page .serie-last-track .lt-texte { text-wrap: balance; }
+.serie-last-track .lt-fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* L'écran qui s'ouvre : chaque affiche monte derrière sa ligne de lumière, blanche puis orange */
+.serie-last-track .affiche + .affiche::before, .serie-last-track .affiche + .affiche::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: 100%; pointer-events: none; transition: opacity .3s; }
+.serie-last-track .affiche + .affiche::before { height: 15vh; background: linear-gradient(90deg, #fffaf2 58%, #ff8a0a 74%); -webkit-mask: linear-gradient(transparent, #0003 55%, #000a); mask: linear-gradient(transparent, #0003 55%, #000a); mix-blend-mode: screen; }
+.serie-last-track .affiche + .affiche::after { height: 6px; background: linear-gradient(90deg, #fff 60%, #ffa21f 70%); }
+.serie-last-track .affiche:not(.monte)::before, .serie-last-track .affiche:not(.monte)::after { opacity: 0; }
+
+/* 1. Arrivée : la phrase de part et d'autre du nom */
+.serie-last-track .affiche.lt-arrivee { --t: 3.3cqw; background: radial-gradient(ellipse 480px 200px at 60px 20px, #070a1ccc, #070a1c00); }
+.serie-last-track .lt-arrivee span { position: absolute; bottom: 14.5cqh; line-height: 1.03; }
+.serie-last-track .lt-arrivee span:first-child { left: 3.4cqw; width: 26cqw; }
+.serie-last-track .lt-arrivee span:last-child { left: 67cqw; }
+.serie-last-track .lt-arrivee b { display: block; font-weight: inherit; white-space: nowrap; }
+.serie-last-track .lt-arrivee span:last-child b { color: var(--orange); }
+.serie-last-track .lt-arrivee .lt-texte { position: absolute; left: 3.4cqw; bottom: 5cqh; }
+
+/* 2. 4 h 48 */
+.serie-last-track .lt-nombre { --t: 4.9cqw; }
+.serie-last-track .lt-pied { position: absolute; left: 3.4cqw; bottom: 4.2cqh; right: 34cqw; }
+.serie-last-track .lt-pied .lt-titre { white-space: nowrap; }
+.serie-last-track .lt-pied .lt-texte { margin-top: .5em; }
+.serie-last-track .lt-allume { opacity: 0; }
+
+/* 4. Annuler */
+.serie-last-track .lt-bouton { --t: min(7.1cqw, 13.6cqh); }
+.serie-last-track .lt-bouton .lt-titre { position: absolute; left: 22.5cqw; top: 5cqh; white-space: pre-line; }
+.serie-last-track .lt-bouton .lt-texte { position: absolute; right: 3.4cqw; top: 6cqh; width: 18cqw; }
+
+/* 5. Le lendemain matin : seule feuille en plein jour */
+.serie-last-track .lt-lendemain { --t: min(9.6cqw, 15.6cqh); --haut: max(14cqh, 104px); --nuit: #aebbe6; color: #101528; }
+.serie-last-track .lt-lendemain .lt-titre { position: absolute; left: 3.4cqw; top: var(--haut); width: 5em; }
+.serie-last-track .lt-lendemain .lt-texte { position: absolute; left: 3.4cqw; top: calc(var(--haut) + 1.83 * var(--t)); width: 40cqw; }
+
+/* 6. La porte. La fente du rendu mesure 0,64 % de l'image ; debout, l'image est rognée et la fente est redessinée à l'échelle */
+.serie-last-track .lt-porte { --t: min(20.2cqw, 42cqh); --cartel: #eef0ff; }
+.serie-last-track .lt-fente { display: none; }
+.serie-last-track .lt-mesure { position: absolute; left: 41cqw; right: 3.4cqw; top: 7cqh; }
+.serie-last-track .lt-mesure .lt-titre { white-space: nowrap; line-height: .8; margin-left: -.03em; background: linear-gradient(90deg, #fff 8%, #c3cbf2 50%, #8794dc); -webkit-background-clip: text; background-clip: text; color: transparent; padding: .04em 0; }
+.serie-last-track .lt-mesure .lt-texte { margin-top: 1.6cqh; max-width: 36em; }
+.serie-last-track .lt-tests { position: absolute; left: 41cqw; bottom: 3.6cqh; height: 132px; font-size: 16px; line-height: 1.3; font-weight: 500; width: 6.4em; }
+.serie-last-track .lt-tests b { display: block; font: 900 4.6cqw/.84 "Big Shoulders", "Secours étroit", sans-serif; }
+.serie-last-track .lt-porte .cartel { position: absolute; left: calc(43.6cqw + 6.4 * 16px); right: 3.4cqw; bottom: 3.6cqh; }
+
+/* Entrées */
+.serie-last-track.anime .lt-allume { animation: lt-coupure 1.9s linear both; animation-play-state: paused; }
+.serie-last-track.anime .vue .lt-allume { animation-play-state: running; }
+@keyframes lt-coupure { 0%, 38% { opacity: 1; } 40% { opacity: .15; } 44%, 52% { opacity: .9; } 54% { opacity: .1; } 58%, 60% { opacity: .6; } 63% { opacity: 0; } 72% { opacity: .22; } 75%, 100% { opacity: 0; } }
+.serie-last-track.anime .lt-bouton .lt-fond { transition: filter .9s cubic-bezier(.3, 0, .2, 1); }
+.serie-last-track.anime .lt-bouton:not(.vue) .lt-fond { filter: brightness(.25); }
+.serie-last-track.anime .lt-lendemain .lt-fond { transition: scale 1.2s cubic-bezier(.2, .8, .2, 1); transform-origin: 30% 80%; }
+.serie-last-track.anime .lt-lendemain:not(.vue) .lt-fond { scale: 1.12; }
+
+/* Feuilles debout : téléphone, 4:5, 9:16 */
+@container (max-aspect-ratio: 1/1) {
+  .serie-last-track .lt-texte { font-size: clamp(16px, 2.35cqw, 25px); }
+  .serie-last-track .feuille > * { --iw: max(100cqw, 80cqh); }
+  .serie-last-track .lt-arrivee .lt-titre { --t: min(5.9cqw, 2.75cqh); position: absolute; left: 5cqw; right: 5cqw; bottom: calc(1.9cqh + var(--bas)); line-height: 1.03; }
+  .serie-last-track .lt-arrivee .lt-titre span { position: static; width: auto; display: block; text-wrap: wrap; }
+  .serie-last-track .lt-arrivee b { white-space: normal; }
+  .serie-last-track .lt-arrivee .lt-texte { display: none; }
+
+  .serie-last-track .lt-pied { --t: min(8.7cqw, 4.3cqh); left: 5cqw; right: 5cqw; bottom: calc(1.8cqh + var(--bas)); }
+  .serie-last-track .lt-pied .lt-texte { max-width: 34em; }
+
+  .serie-last-track .lt-bouton .lt-titre { --t: min(17.4cqw, 11cqh); white-space: normal; left: 5cqw; right: 4cqw; width: auto; top: calc(var(--tete) + 1cqh); }
+  .serie-last-track .lt-bouton .lt-texte { left: 5cqw; right: 60px; width: auto; max-width: 30em; top: auto; bottom: calc(5cqh + var(--bas)); }
+
+  .serie-last-track .lt-lendemain .feuille > * { --t: min(18.4cqw, 9.6cqh); --haut: calc(var(--tete) + 1cqh); left: 5cqw; }
+  .serie-last-track .lt-lendemain .lt-texte { right: 5cqw; width: auto; max-width: 25em; }
+
+  .serie-last-track .lt-fente { display: block; position: absolute; width: .64cqw; left: calc(50cqw - .2046 * var(--iw)); translate: -50% 0; --ih: calc(var(--iw) * 1.25); top: calc(50cqh - .355 * var(--ih)); height: calc(.575 * var(--ih)); background: #fff; box-shadow: 0 0 14px #cfd8ff99; }
+  .serie-last-track .lt-mesure { left: calc(50cqw - .2046 * var(--iw) + 6cqw); right: 4cqw; top: calc(var(--tete) + 3cqh); }
+  .serie-last-track .lt-mesure .lt-titre { --t: calc((40cqw + .2046 * var(--iw)) / 2.72); }
+  .serie-last-track .lt-tests { left: calc(50cqw - .2046 * var(--iw) + 6cqw); bottom: auto; top: 57cqh; height: auto; font-size: clamp(16px, 2.35cqw, 25px); width: auto; }
+  .serie-last-track .lt-tests b { display: inline; font-size: min(12cqw, 6cqh); margin-right: .1em; }
+  /* --z : l'agrandissement du cartel, qui compte aussi dans ses marges */
+  .serie-last-track .lt-porte .cartel { --z: 1; zoom: var(--z); left: calc((56cqw - .2046 * var(--iw)) / var(--z)); right: calc(4cqw / var(--z)); bottom: calc((1.2cqh + var(--bas)) / var(--z)); }
+  .serie-last-track .cartel-nom span { display: block; }
+}
+/* Story : le haut et le bas restent sans texte */
+@container (max-aspect-ratio: 3/5) and (min-width: 900px) {
+  .serie-last-track .feuille > * { --tete: 13.2cqh; --bas: 13.2cqh; }
+  .serie-last-track .lt-arrivee .lt-titre { --t: 3.75cqw; bottom: 10.6cqh; }
+  .serie-last-track .lt-lendemain .feuille > * { --t: 8.4cqh; }
+  .serie-last-track .lt-nombre .lt-fond { height: 86%; -webkit-mask: linear-gradient(#000 88%, transparent); mask: linear-gradient(#000 88%, transparent); }
+}
+@container (max-aspect-ratio: 1/1) and (min-width: 900px) {
+  .serie-last-track .lt-porte .cartel { --z: 1.45; }
+  .serie-last-track .lt-arrivee b { display: inline; }
+  .serie-last-track .lt-texte, .serie-last-track .lt-tests, .serie-last-track .lt-dit p { font-size: 2.9cqw; }
+}
+/* 4:5 : le bouton touche presque les deux bords */
+@container (min-aspect-ratio: 3/5) and (max-aspect-ratio: 1/1) and (min-width: 900px) {
+  .serie-last-track .lt-bouton .lt-fond { translate: 0 6cqh; transform: scale(1.46); transform-origin: 50% 55%; }
+}
+/* Fenêtre large et basse : l'image est rognée en hauteur, les chiffres restent sous l'en-tête */
+@container (min-aspect-ratio: 9/5) {
+  .serie-last-track .lt-nombre .lt-fond { object-position: 50% 12%; }
+  .serie-last-track .lt-lendemain .lt-fond { object-position: 50% 0; }
+  .serie-last-track .lt-pied .lt-titre { --t: 7cqh; }
+  .serie-last-track .lt-pied .lt-texte { font-size: 16px; }
+}

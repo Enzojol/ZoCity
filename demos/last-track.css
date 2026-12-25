@@ -1,0 +1,151 @@
+/* Démonstration Last Track : le mur et ses trois tubes, l'ordinateur, le menu de l'app posé sur sa dalle */
+.serie-last-track .demo-last-track { position: absolute; inset: 0; }
+.serie-last-track .lt { position: absolute; inset: 0; overflow: hidden; overflow: clip; --iw: max(100cqw, 172cqh); --ih: calc(var(--iw) / 1.72);
+  /* place des tubes dans l'image, en fractions depuis le centre */
+  --x0: -.4043; --pas: .1049; --bas-tube: .137; --h0: .2124; --h1: .3291; --h2: .4565; --l: min(64cqw, 106cqh); --p: 0; --chiffre: .5; }
+.serie-last-track .lt [hidden] { display: none !important; }
+.serie-last-track .lt button { font: inherit; color: inherit; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.serie-last-track .lt button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.serie-last-track .lt svg { width: 1em; height: 1em; flex: none; }
+.serie-last-track .lt-annonce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.serie-last-track .lt-mur, .serie-last-track .lt-feu { position: absolute; inset: 0; background: center / cover no-repeat; }
+.serie-last-track .lt-mur { isolation: isolate; background-image: url(../affiches/last-track/veille-large.webp); transition: filter 1.4s; }
+.serie-last-track .lt-feu { transition: opacity .5s cubic-bezier(.3, 0, .1, 1); }
+.serie-last-track .lt-feu0 { background-image: url(../affiches/last-track/veille-large-0.webp); }
+.serie-last-track .lt-feu1 { background-image: url(../affiches/last-track/veille-large-1.webp); }
+.serie-last-track .lt-feu2 { background-image: url(../affiches/last-track/veille-large-2.webp); }
+
+.serie-last-track .lt-dit { position: absolute; left: 36cqw; right: 3cqw; top: 5cqh; }
+#page .serie-last-track .lt h2 { font: 900 5.7cqw/.88 "Big Shoulders", "Secours étroit", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: -.012em; white-space: nowrap; }
+.serie-last-track .lt-dit p { font-size: clamp(16px, 1.35cqw, 21px); line-height: 1.35; font-weight: 500; margin-top: .45em; }
+
+/* Un tube, un agent : toute la hauteur du tube et son étiquette se touchent */
+.serie-last-track .lt .lt-agent { position: absolute; left: calc(50cqw + (var(--x0) + var(--i) * var(--pas)) * var(--iw)); translate: -50% 0; top: calc(50cqh + (var(--bas-tube) - var(--h)) * var(--ih)); width: calc(var(--pas) * var(--iw) * .94); padding-top: calc(var(--h) * var(--ih)); font-size: clamp(15px, 1.08cqw, 17px); line-height: 1.2; text-align: center; border-radius: 14px; }
+.serie-last-track .lt-agent0 { --i: 0; --h: var(--h0); }
+.serie-last-track .lt-agent1 { --i: 1; --h: var(--h1); }
+.serie-last-track .lt-agent2 { --i: 2; --h: var(--h2); }
+.serie-last-track .lt-agent span { display: block; }
+.serie-last-track .lt-agent .lt-nom { padding-top: .5em; font-weight: 600; text-wrap: balance; }
+.serie-last-track .lt-agent .lt-temps { height: 1.2em; font-variant-numeric: tabular-nums; color: #ccd3f5; }
+.serie-last-track .lt .lt-agent.fini { cursor: default; color: #a9b2dc; }
+@media (hover: hover) { .serie-last-track .lt-agent:not(.fini):hover .lt-nom { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; } }
+
+/* L'ordinateur */
+.serie-last-track .lt-mac, .serie-last-track .lt-projection { position: absolute; width: var(--l); aspect-ratio: 955 / 674; right: 1cqw; bottom: 2cqh; }
+.serie-last-track .lt-mac { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: filter 1.4s; }
+.serie-last-track .lt-tire .lt-mac { cursor: grabbing; }
+.serie-last-track .lt-mac::before { content: ""; position: absolute; left: -2%; right: 0; bottom: -3%; height: 34%; background: radial-gradient(closest-side, #04061499, #04061400); }
+.serie-last-track .lt-mac canvas { position: absolute; width: 100%; height: 100%; }
+.serie-last-track .lt-dalle { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.serie-last-track .lt-ecran { position: relative; overflow: hidden; overflow: clip; border-radius: 9px; color: #f5f5f7; font: 400 14px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Instrument Sans", system-ui, sans-serif; background: radial-gradient(80% 90% at 100% 110%, #b4561a 0%, #7a3a3a88 40%, #7a3a3a00 72%), linear-gradient(160deg, #4f63c8, #2b3578 48%, #1a1c48); -webkit-font-smoothing: antialiased; transition: background-color .5s; }
+.serie-last-track .lt-ecran::after { content: ""; position: absolute; inset: 0; background: #020308; opacity: 0; pointer-events: none; transition: opacity .7s; }
+.serie-last-track .lt[data-phase=eteint] .lt-ecran::after { opacity: 1; }
+.serie-last-track .lt-ecran p { font-size: 1em; }
+.serie-last-track .lt-barre { display: flex; align-items: center; gap: 12px; height: 25px; padding: 0 12px; background: #0b0f2a80; font-size: 13px; }
+.serie-last-track .lt-barre b { flex: 1; }
+.serie-last-track .lt-pastille { display: flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 6px; background: #ffffff33; font-weight: 600; }
+.serie-last-track .lt .lt-pastille svg { width: 17px; height: 17px; }
+.serie-last-track .lt-menu, .serie-last-track .lt-alerte { position: absolute; border: 1px solid #aab0ff47; background: #211c3ff0; box-shadow: 0 14px 30px -10px #0009; }
+.serie-last-track .lt-menu { right: 8px; top: 31px; width: 318px; padding: 11px 14px 10px; border-radius: 16px; transition: opacity .3s; }
+.serie-last-track .lt[data-phase=decompte] .lt-menu { opacity: .3; }
+.serie-last-track .lt-tete { display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+.serie-last-track .lt-tete b { font-weight: 600; }
+.serie-last-track .lt-niveaux { display: flex; align-items: flex-end; gap: 2.5px; height: 14px; }
+.serie-last-track .lt-niveaux i { width: 3px; height: 14px; border-radius: 2px; background: #f5f5f7; transform-origin: bottom; transition: transform .14s ease-out; }
+.serie-last-track .lt-badges { display: flex; gap: 6px; height: 22px; margin: 7px 0 6px; }
+.serie-last-track .lt-badges span { display: flex; align-items: center; gap: 5px; padding: 0 9px; border-radius: 11px; background: #ffffff1a; color: #c5c2dc; font-size: 12.5px; font-weight: 500; }
+.serie-last-track .lt-badges .lt-b-fin { color: #ffa53d; }
+.serie-last-track .lt-menu ul { list-style: none; margin: 0; padding: 0; min-height: 81px; }
+.serie-last-track .lt-menu li { display: grid; grid-template-columns: 8px 1fr auto; gap: 9px; align-items: center; height: 27px; font-weight: 500; }
+.serie-last-track .lt-menu li i { width: 8px; height: 8px; border-radius: 4px; background: #30d158; }
+.serie-last-track .lt-menu time { color: #bdb9d6; font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.serie-last-track .lt-vide { margin: -74px 0 0 !important; height: 74px; display: grid; justify-items: center; align-content: center; gap: 6px; color: #bdb9d6; font-size: 13px !important; text-align: center; }
+.serie-last-track .lt .lt-vide svg { width: 22px; height: 22px; }
+.serie-last-track .lt-reglage { display: grid; grid-template-columns: 1fr auto; align-items: center; border-top: 1px solid #ffffff24; margin-top: 7px; padding-top: 6px; }
+.serie-last-track .lt-reglage + .lt-reglage { border: 0; margin-top: 2px; padding-top: 2px; }
+.serie-last-track .lt-reglage p { font-size: 13px; color: #bdb9d6; grid-column: 1; }
+.serie-last-track .lt-reglage p.orange { color: #ffa53d; }
+.serie-last-track .lt-reglage p.vert::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 4px; background: #30d158; }
+.serie-last-track .lt [role=switch] { grid-area: 1 / 2 / 3 / 3; position: relative; width: 42px; height: 24px; border-radius: 12px; background: #ffffff2e; transition: background-color .2s; }
+.serie-last-track .lt [role=switch]::before { content: ""; position: absolute; inset: -9px -10px -9px -30px; }
+.serie-last-track .lt [role=switch] span { position: absolute; left: 2px; top: 2px; width: 25px; height: 20px; border-radius: 10px; background: #f1effb; transition: translate .25s cubic-bezier(.3, 1.3, .5, 1); }
+.serie-last-track .lt [role=switch][aria-checked=true] { background: #2f7cf6; }
+.serie-last-track .lt [role=switch][aria-checked=true] span { translate: 13px 0; }
+
+/* Capot fermé : la lumière sort encore et se projette au mur, une barre par agent, puis le compte à rebours */
+.serie-last-track .lt-projection { pointer-events: none; opacity: calc((var(--p) - .84) * 7); }
+.serie-last-track .lt-faisceau { position: absolute; left: 28.5%; width: 58%; aspect-ratio: 1; bottom: 24.5%; background: center / 100% 100% no-repeat; transition: opacity .5s cubic-bezier(.3, 0, .1, 1); }
+.serie-last-track .lt-faisceau0 { background-image: url(../affiches/last-track/faisceau-0.webp); }
+.serie-last-track .lt-faisceau1 { background-image: url(../affiches/last-track/faisceau-1.webp); }
+.serie-last-track .lt-faisceau2 { background-image: url(../affiches/last-track/faisceau-2.webp); }
+/* Le chiffre prend la matière du mur éclairé en orange */
+.serie-last-track .lt-projection b { position: absolute; left: 57.5%; bottom: 41%; translate: -50% 0; font: 900 calc(var(--l) * var(--chiffre))/.8 "Big Shoulders", "Secours étroit", "Arial Narrow", sans-serif; padding: .02em .05em; color: transparent; background: url(../affiches/last-track/faisceau-2.webp) 85% 42% / calc(var(--l) * 1.9) no-repeat; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 calc(var(--l) * .03) #ff7a0a99); opacity: 0; transition: opacity .3s; }
+.serie-last-track .lt-projection::before { content: ""; position: absolute; left: 44%; right: 29%; bottom: 25%; height: 45%; clip-path: polygon(0 0, 100% 0, 53% 100%, 47% 100%); background: linear-gradient(#ff8a1400 30%, #ff8a1480); filter: blur(calc(var(--l) * .008)); opacity: 0; transition: opacity .3s; }
+.serie-last-track .lt-seul .lt-projection b, .serie-last-track .lt-seul .lt-projection::before { opacity: 1; }
+
+/* L'alerte de l'app */
+.serie-last-track .lt-alerte { z-index: 1; left: 50%; top: 53%; translate: -50% -50%; width: min(330px, 92%); padding: 14px 18px 16px; border-radius: 24px; text-align: center; animation: lt-alerte .3s cubic-bezier(.2, .9, .3, 1.1); }
+.serie-last-track .lt-alerte .lt-objet { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; }
+.serie-last-track .lt-alerte .lt-objet svg { color: #ffa53d; }
+.serie-last-track .lt-alerte .lt-chiffre { font-size: 74px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; margin: 2px 0 8px; }
+.serie-last-track .lt-fuite { height: 4px; border-radius: 2px; background: #ffffff26; overflow: hidden; }
+.serie-last-track .lt-fuite i { display: block; height: 100%; background: #ff9f0a; transform-origin: 0 0; transition: transform 1s linear; }
+.serie-last-track .lt-alerte .lt-motif { color: #c5c2dc; margin: 8px 0 10px; }
+.serie-last-track .lt .lt-annuler { width: 100%; height: 44px; border-radius: 22px; background: #b8620e; color: #fff; font-size: 16px; font-weight: 700; }
+@keyframes lt-alerte { from { opacity: 0; scale: .9; } }
+
+.serie-last-track .lt-gestes { position: absolute; left: 3.4cqw; bottom: 5cqh; display: flex; gap: 10px; }
+.serie-last-track .lt .lt-gestes button { min-height: 48px; padding: 0 24px; border-radius: 24px; background: #fffaf2; color: #141a38; font-size: 17px; font-weight: 600; box-shadow: 0 0 34px #fffaf240; white-space: nowrap; transition: scale .12s; }
+.serie-last-track .lt .lt-gestes button:active { scale: .97; }
+/* Le bouton plein est toujours l'action utile du moment */
+.serie-last-track .lt .lt-gestes .lt-stop { background: #ff9f0a; box-shadow: 0 0 34px #ff9f0a66; }
+.serie-last-track .lt-relancer { order: -1; }
+.serie-last-track .lt .lt-gestes .lt-stop:not([hidden]) + .lt-baisser, .serie-last-track .lt:is([data-phase=eteint], [data-phase=annule], [data-phase=libre]) .lt-gestes .lt-baisser { background: none; box-shadow: inset 0 0 0 2px #fffaf2; color: #fffaf2; }
+
+/* Le Mac dort ou s'est éteint : la pièce baisse d'un cran */
+.serie-last-track .lt:is([data-phase=eteint], [data-phase=dort]) .lt-mur { filter: brightness(.55); }
+.serie-last-track .lt:is([data-phase=eteint], [data-phase=dort]) .lt-mac { filter: brightness(.8); }
+.serie-last-track .lt-ferme:is([data-phase=eteint], [data-phase=dort]) .lt-mac { filter: brightness(1.8); }
+.serie-last-track .lt.calme *, .serie-last-track .lt.calme { transition: none !important; animation: none !important; }
+
+@container (max-aspect-ratio: 1/1) {
+  .serie-last-track .lt { --iw: max(100cqw, 80cqh); --ih: calc(var(--iw) * 1.25); --x0: -.1781; --pas: .1781; --bas-tube: -.085; --h0: .095; --h1: .145; --h2: .195; }
+  .serie-last-track .lt-mur { background-image: url(../affiches/last-track/veille-haut.webp); }
+  .serie-last-track .lt-feu0 { background-image: url(../affiches/last-track/veille-haut-0.webp); }
+  .serie-last-track .lt-feu1 { background-image: url(../affiches/last-track/veille-haut-1.webp); }
+  .serie-last-track .lt-feu2 { background-image: url(../affiches/last-track/veille-haut-2.webp); }
+  .serie-last-track .lt-dit { left: 5cqw; right: 5cqw; top: calc(var(--tete) + .6cqh); }
+  #page .serie-last-track .lt h2 { font-size: min(8.7cqw, 7cqh); }
+  .serie-last-track .lt-dit p { font-size: clamp(16px, 2.35cqw, 25px); }
+  .serie-last-track .lt .lt-agent { font-size: clamp(15px, 1.9cqw, 20px); }
+  .serie-last-track .lt .lt-gestes button { font-size: clamp(17px, 2.2cqw, 24px); }
+  .serie-last-track .lt { --chiffre: .6; --l: min(140cqw, (45.5cqh - var(--bas)) * 1.417); }
+  .serie-last-track .lt-mac, .serie-last-track .lt-projection { right: auto; left: calc(50cqw - .618 * var(--l)); bottom: calc(4cqh + var(--bas)); }
+  .serie-last-track .lt-gestes { left: 5cqw; bottom: calc(1.6cqh + var(--bas)); }
+}
+/* Story : l'ordinateur descend jusqu'à la table */
+@container (max-aspect-ratio: 3/5) and (min-width: 900px) {
+  .serie-last-track .lt-mac, .serie-last-track .lt-projection { bottom: 13cqh; }
+}
+/* Téléphone : en se fermant, l'ordinateur recule et se recentre pour rester entier */
+@container (max-width: 700px) and (max-aspect-ratio: 1/1) {
+  .serie-last-track .lt-mac, .serie-last-track .lt-projection { transform-origin: 46.6% 100%; transform: translateX(calc(var(--l) * .152 * var(--p))) scale(calc(1 - .22 * var(--p))); }
+}
+/* Dalle étroite (téléphone) : le menu garde ses lignes et ses deux interrupteurs, à taille lisible */
+.serie-last-track .lt-petit .lt-barre { height: 22px; }
+.serie-last-track .lt-petit .lt-menu { left: 6px; right: 6px; top: 25px; width: auto; padding: 8px 12px 6px; border-radius: 13px; }
+.serie-last-track .lt-petit .lt-badges, .serie-last-track .lt-petit .lt-reglage p { display: none; }
+.serie-last-track .lt-petit .lt-menu ul { min-height: 66px; margin-top: 3px; }
+.serie-last-track .lt-petit .lt-menu li { height: 22px; }
+.serie-last-track .lt-petit .lt-vide { margin-top: -66px !important; }
+.serie-last-track .lt-petit .lt-reglage { height: 37px; margin-top: 3px; padding-top: 3px; }
+.serie-last-track .lt-petit .lt-reglage + .lt-reglage { height: 34px; margin: 0; padding: 0; }
+.serie-last-track .lt-petit .lt-alerte { padding: 8px 16px 12px; top: 54%; }
+.serie-last-track .lt-petit .lt-alerte .lt-chiffre { font-size: 54px; margin: 0 0 6px; }
+.serie-last-track .lt-petit .lt-alerte .lt-motif { margin: 5px 0 7px; }
+
+@media (min-width: 720px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 8/5), (min-width: 720px) and (max-height: 560px) {
+  .serie-last-track .lt-mur, .serie-last-track .lt-feu { background-position: 0 50%; }
+  .serie-last-track .lt .lt-agent { left: calc((.5 + var(--x0) + var(--i) * var(--pas)) * var(--iw)); }
+}

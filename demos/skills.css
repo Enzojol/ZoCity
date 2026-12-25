@@ -1,0 +1,28 @@
+/* Le jeu : une toile, des prises invisibles pour le clavier, une notice en bas */
+.demo-skills .sk-jeu { position: absolute; inset: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; opacity: 0; transition: opacity .4s; }
+.demo-skills.pret .sk-jeu { opacity: 1; }
+.demo-skills .sk-toile { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.demo-skills .sk-decor { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; }
+.demo-skills .sk-jeu { overflow: hidden; }
+.demo-skills .tient { cursor: grabbing !important; }
+.demo-skills .sk-prises button { position: absolute; padding: 0; border: 0; background: none; pointer-events: none; border-radius: 12px; }
+.demo-skills .sk-prises button:focus-visible { outline: 4px solid #1b1430; outline-offset: 2px; }
+.demo-skills .sk-notice { position: absolute; left: 0; right: 0; bottom: 0; min-height: 70px; padding: 14px var(--bord-sk) 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px 30px; color: #1b1430; background: linear-gradient(#ef3b1c 0 14.3%, #ff7a12 0 28.6%, #ffc21a 0 42.9%, #12a87c 0 57.2%, #2743e0 0 71.5%, #ff6fa8 0 85.7%, #1b1430 0) 0 0 / 100% 7px no-repeat #fff4d9; }
+.demo-skills .sk-dit { max-width: 46em; line-height: 1.25; font-size: 17px; }
+.demo-skills .sk-dit b { font: 400 1.12em/1 var(--gros-sk); margin-right: .4em; }
+.demo-skills .sk-gestes { display: flex; flex-wrap: wrap; gap: 0 24px; flex: none; }
+.demo-skills .sk-gestes[hidden], .demo-skills .sk-gestes [hidden] { display: none; }
+.demo-skills .sk-gestes button, .demo-skills .sk-gestes a { font: inherit; font-weight: 700; color: inherit; background: none; border: 0; padding: 0; min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; cursor: pointer; }
+.demo-skills .sk-gestes button:hover, .demo-skills .sk-gestes a:hover { text-decoration-color: #f0401f; }
+.demo-skills .sk-gestes :focus-visible { outline: 4px solid #1b1430; outline-offset: 0; }
+.demo-skills .sk-accord { display: flex; gap: 12px; }
+.demo-skills.en-panne .sk-jeu { opacity: 1; }
+.demo-skills.en-panne .sk-toile { display: none; }
+
+/* Debout, la barre attend le premier geste, puis montre les boutons ou la consigne */
+@media (max-width: 719px), (max-aspect-ratio: 4/5) {
+  .demo-skills .sk-notice { min-height: 60px; padding: 9px 10px 2px; justify-content: center; transition: translate .3s cubic-bezier(.2, .8, .2, 1); }
+  .demo-skills .intact .sk-notice { translate: 0 100%; visibility: hidden; }
+  .demo-skills .sk-jeu:not(.vide) .sk-dit { display: none; }
+  .demo-skills .sk-gestes { gap: 0 20px; flex-wrap: nowrap; white-space: nowrap; }
+}

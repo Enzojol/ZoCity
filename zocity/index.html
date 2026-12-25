@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Le portfolio précédent d’Enzo Jolivet : une ville miniature au crépuscule, où chaque bâtiment ouvre une section." />
+    <title>ZoCity, une ville miniature en 3D — Enzo Jolivet</title>
+    <!-- Le portfolio à la racine du domaine est la page à trouver ; la ville se visite depuis lui. -->
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://enzojolivet.com/zocity/" />
+    <link rel="icon" type="image/svg+xml" href="/zocity/favicon.svg" />
+    <link rel="preload" href="/zocity/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/zocity/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search),g=document.createElement('canvas').getContext('webgl2');if(g)d.classList.add('gl');if(q.has('texte'))return;if(g)d.classList.add('city')}catch(e){}})()</script>
+    <style>
+  /* Polices servies par le site : variables, latin d'abord (accents français, apostrophe typographique), latin étendu à la demande. */
+  @font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/zocity/fonts/instrument-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/zocity/fonts/instrument-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Unbounded';font-style:normal;font-weight:200 900;font-display:swap;src:url(/zocity/fonts/unbounded-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'Unbounded';font-style:normal;font-weight:200 900;font-display:swap;src:url(/zocity/fonts/unbounded-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  body{margin:0;background:#14163a;color:#fff3e6;font:16px/1.6 'Instrument Sans',ui-sans-serif,system-ui,sans-serif}
+  #static{max-width:720px;margin:0 auto;padding:48px 24px 64px}
+  #static h1{margin:0;font:800 clamp(34px,7vw,52px)/1.05 'Unbounded',ui-sans-serif,system-ui,sans-serif;letter-spacing:-.03em}
+  #static h2{margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid rgba(255,201,194,.25);font:700 20px/1.2 'Unbounded',ui-sans-serif,system-ui,sans-serif}
+  #static h3{margin:0;font-size:17px;line-height:1.35}
+  #static article{margin:0 0 24px}
+  #static p{margin:4px 0}
+  #static ul{margin:0;padding-left:20px}
+  #static li{margin:6px 0}
+  #static a{color:#ffe14d}
+  #static .s-role{font-size:18px}
+  #static .s-meta{color:#ffc9c2;font-size:14px}
+  #static .s-build{margin-top:32px;color:#ffc9c2;font-size:12px;opacity:.7}
+  #static .s-city{display:none;margin-top:48px}
+  html.gl #static .s-city{display:block}
+  #static ul.s-lines{list-style:none;margin:8px 0 0;padding:0}
+  #static .s-lines li{margin:9px 0 0;padding-left:12px;border-left:2px solid #34376f}
+  #static .s-lines li:first-child{margin-top:0}
+  #static strong{font-weight:600;color:#ffe14d}
+  html.city body{background:linear-gradient(#2a2360,#8c4a86 58%,#ff9d7e)}
+  html.city #static{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://enzojolivet.com/zocity/" />
+    <meta property="og:title" content="ZoCity, une ville miniature en 3D — Enzo Jolivet" />
+    <meta property="og:description" content="Une ville miniature au crépuscule, où chaque bâtiment ouvre une section." />
+    <meta property="og:image" content="https://enzojolivet.com/zocity/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Une ville miniature au crépuscule, flottant dans un ciel rose, avec une plage, un ponton, des voiliers et une tour aux fenêtres éclairées. Le nom Enzo Jolivet et son titre sont écrits au-dessus." />
+    <meta property="og:locale" content="fr_FR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ZoCity, une ville miniature en 3D — Enzo Jolivet" />
+    <meta name="twitter:description" content="Une ville miniature au crépuscule, où chaque bâtiment ouvre une section." />
+    <meta name="twitter:image" content="https://enzojolivet.com/zocity/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Une ville miniature au crépuscule, flottant dans un ciel rose, avec une plage, un ponton, des voiliers et une tour aux fenêtres éclairées. Le nom Enzo Jolivet et son titre sont écrits au-dessus." />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Enzo Jolivet",
+  "jobTitle": "Chef de projet technique — IA, Data & Automatisation",
+  "url": "https://enzojolivet.com/",
+  "knowsAbout": [
+    "Intelligence artificielle",
+    "Machine learning",
+    "Automatisation",
+    "Développement web",
+    "Développement mobile"
+  ],
+  "image": "https://enzojolivet.com/zocity/og-image.jpg",
+  "sameAs": [
+    "https://github.com/Enzojol",
+    "https://www.linkedin.com/in/enzojolivet"
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/zocity/assets/index-BNjhbBke.js"></script>
+    <link rel="modulepreload" crossorigin href="/zocity/assets/react-vendor-CRp5KWNX.js">
+    <link rel="stylesheet" crossorigin href="/zocity/assets/index-CRQetWXG.css">
+    <meta name="build" content="0.6.0+8e3dcee">
+  </head>
+  <body>
+    
+    <main id="static">
+      <header>
+        <h1>Enzo Jolivet</h1>
+        <p class="s-role">Chef de projet technique — IA, Data &amp; Automatisation</p>
+        <p><a href="https://enzojolivet.com/cv-enzo-jolivet.pdf">CV (PDF)</a> · <a href="mailto:enzojol@hotmail.com">enzojol@hotmail.com</a></p>
+      </header>
+      <section><h2>Expériences</h2>
+      <article>
+        <p class="s-meta">Nov. 2023 — Avr. 2026</p>
+        <h3>Chef de Projet IT</h3>
+        <p class="s-meta">Lunettes Pour Tous — Paris</p>
+        <ul class="s-lines"><li>Roadmap de l’app de gestion de stock RFID (React) du cadrage au déploiement en <strong>31 magasins</strong> — précision inventaire <strong>98 %</strong>.</li><li>Implémentation ML (Autone) : disponibilité produit de <strong>70 % à 95 %</strong>.</li><li>Scripts Python d’automatisation multi-équipes, support IT (<strong>~80 tickets/semaine</strong>) et supervision du centre logistique (<strong>16 personnes, +25 % de productivité</strong>).</li></ul>
+      </article>
+      <article>
+        <p class="s-meta">Jan. 2022 — Août 2022</p>
+        <h3>Développeur Full-Stack (alternance)</h3>
+        <p class="s-meta">Orchestra — Paris</p>
+        <ul class="s-lines"><li>App interne de data-visualisation (React / Angular), optimisation des workflows support via Jira (Java Spring), monitoring bout-en-bout Grafana : indisponibilités réduites de <strong>30 %</strong>.</li></ul>
+      </article>
+      <article>
+        <p class="s-meta">Juil. 2021 — Déc. 2021</p>
+        <h3>Développeur Full-Stack (alternance)</h3>
+        <p class="s-meta">Sikiwis Digitalizr — Paris</p>
+        <ul class="s-lines"><li>Plateforme ERP (PHP / Symfony / JS) pour les métaux précieux : architecture modulaire, validation automatique des données (saisie manuelle <strong>−40 %</strong>), modules sur mesure issus des consultations clients.</li></ul>
+      </article></section>
+      <section><h2>Projets</h2>
+      <article>
+        <h3>Gymzo</h3>
+        <p class="s-meta">App mobile</p>
+        <p>Un carnet de musculation mis en scène comme un HUD de jeu : un corps scanné s’allume muscle par muscle, avec un feed privé entre amis.</p>
+        <p class="s-meta">React Native, Expo, TypeScript, FastAPI, PostgreSQL</p>
+        
+        <p><a href="https://enzojolivet.com/#gymzo">Voir le projet</a></p>
+      </article>
+      <article>
+        <h3>ZoCity</h3>
+        <p class="s-meta">Portfolio 3D</p>
+        <p>Ce portfolio : une ville miniature en 3D où chaque bâtiment ouvre une section. Modèles Blender générés par script, lumière précalculée, et une version texte pour les navigateurs sans 3D.</p>
+        <p class="s-meta">React, Three.js, R3F, Blender, TypeScript, Zustand</p>
+        
+        <p><a href="https://github.com/Enzojol/ZoCity">GitHub</a></p>
+      </article>
+      <article>
+        <h3>Last Track</h3>
+        <p class="s-meta">App macOS</p>
+        <p>Une app de barre de menus qui montre quels agents de code travaillent sur le Mac (Claude Code, Codex et d’autres), le garde éveillé pendant ce temps, puis peut le mettre en veille ou l’éteindre quand le dernier a fini, après un compte à rebours annulable.</p>
+        <p class="s-meta">Swift 6, SwiftUI, AppKit, Swift Testing</p>
+        <p class="s-meta">Version 0.2.0 · Installation : <code>git clone https://github.com/Enzojol/LastTrack.git lasttrack</code>, puis <code>cd lasttrack &amp;&amp; scripts/install.sh</code></p>
+        <p><a href="https://github.com/Enzojol/LastTrack">GitHub</a></p>
+      </article>
+      <article>
+        <h3>fandom-kb</h3>
+        <p class="s-meta">Skill Claude Code</p>
+        <p>Télécharge un wiki Fandom ou MediaWiki dans une base SQLite locale, pour que Claude réponde aux questions de classement, de comptage et de comparaison avec du SQL plutôt qu’à partir d’extraits de recherche. Sur 3 wikis, 3 passages de 21 questions, pas un benchmark : 98 % de bonnes réponses, contre 82 % avec la recherche web seule.</p>
+        <p class="s-meta">Python, SQLite, API MediaWiki</p>
+        <p class="s-meta">Version 0.2.0 · Installation : <code>/plugin marketplace add Enzojol/WikiFandom-Skill</code>, puis <code>/plugin install fandom-kb@fandom-kb</code></p>
+        <p><a href="https://github.com/Enzojol/WikiFandom-Skill">GitHub</a> · <a href="https://github.com/Enzojol/WikiFandom-Skill/blob/main/evals/results/2026-12-17-v4/report.md">Résultats de l’évaluation</a></p>
+      </article>
+      <article>
+        <h3>homelab-ops</h3>
+        <p class="s-meta">Skills Claude Code</p>
+        <p>Des skills pour administrer un homelab sans casse : snapshot ou sauvegarde avant chaque écriture Proxmox, validation et garde-fou anti-verrouillage avant chaque changement de politique Tailscale. Du Markdown et du Bash, avec curl et jq pour seules dépendances.</p>
+        <p class="s-meta">Bash, Proxmox, Tailscale</p>
+        <p class="s-meta">Version 0.3.0 · Installation : <code>/plugin marketplace add Enzojol/claude-homelab-skills</code>, puis <code>/plugin install homelab-ops@enzojol-homelab</code></p>
+        <p><a href="https://github.com/Enzojol/claude-homelab-skills">GitHub</a></p>
+      </article></section>
+      <section><h2>Formation</h2>
+      <article>
+        <p class="s-meta">2019 — 2024</p>
+        <h3>EPITECH Paris</h3>
+        <p class="s-meta">Formation</p>
+        <p>Expert en Management des Systèmes d’Information (Bac+5, 2024) et Responsable de Projet Web &amp; Mobile (Bac+3/4, 2022).</p>
+      </article></section>
+      <section><h2>Compétences</h2><ul><li><b>IA &amp; Data</b> : Machine learning, Autone, TensorFlow, SQL, PostgreSQL, MongoDB</li><li><b>Pilotage &amp; Produit</b> : Cadrage fonctionnel, Roadmap &amp; backlog, Maquettes (Adobe XD), Jira, Linear, Notion, Klaviyo</li><li><b>Frontend</b> : React, React Native, Expo, Angular, TypeScript, HTML/CSS</li><li><b>Backend</b> : Python, FastAPI, Java (Spring Boot), PHP (Symfony), C / C++</li><li><b>Infra &amp; Ops</b> : Docker, Proxmox, Cloudflare Tunnel, GitHub Actions, Grafana, Git</li><li><b>3D &amp; Créatif</b> : Three.js, React Three Fiber, GLTF, Motion design</li></ul></section>
+      <section><h2>Centres d’intérêt</h2><ul><li><b>Homelab</b> : Serveur perso qui héberge mes projets code &amp; IA — le terrain de jeu du soir.</li><li><b>Musculation</b> : Performance physique et régularité : les mêmes principes qu’un bon sprint.</li><li><b>Pêche</b> : Patience, observation, itération. Le meilleur anti-écran.</li><li><b>Lecture</b> : De la tech au reste — toujours un livre en cours sur la table de nuit.</li></ul></section>
+      <section><h2>Contact</h2><ul><li><a href="https://github.com/Enzojol">GitHub</a> : @Enzojol</li><li><a href="https://www.linkedin.com/in/enzojolivet">LinkedIn</a> : Enzo Jolivet</li><li><a href="mailto:enzojol@hotmail.com">Email</a> : enzojol@hotmail.com</li></ul></section>
+      <footer class="s-city"><a href="/zocity/">Voir la ville en 3D</a></footer>
+      <p class="s-build">Version 0.6.0+8e3dcee</p>
+    </main>
+    <div id="root"></div>
+  </body>
+</html>

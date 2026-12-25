@@ -1,0 +1,91 @@
+/* Série d'affiches Quizzo. Toutes les mesures suivent la feuille (cqw, cqh) : la même
+   composition sert à l'écran, au téléphone, en 4:5 et en 9:16. */
+@import url(../demos/quizzo.css?v=14854154);
+
+.serie-quizzo {
+  --choco: #2a0f07; --creme: #fbe9c8; --orange: #f4761a; --terre: #a83e1a; --rouge: #d4260a;
+  --lettres: "League Spartan", "Century Gothic", sans-serif;
+  position: relative; font-family: var(--lettres);
+}
+.serie-quizzo *, .serie-quizzo *::before, .serie-quizzo *::after { box-sizing: border-box; }
+.serie-quizzo .affiche { position: sticky; top: 0; height: 100svh; color: var(--creme); background: var(--fond); }
+.serie-quizzo h2, .serie-quizzo p, .serie-quizzo ol { margin: 0; padding: 0; list-style: none; }
+#page .serie-quizzo h2 { font-weight: 400; }
+
+/* La rampe d'ampoules du plateau entre avec l'affiche suivante */
+.serie-quizzo .affiche + .affiche::before {
+  content: ""; position: absolute; z-index: 3; left: 0; right: 0; bottom: calc(100% - 1px); height: 44px; pointer-events: none;
+  background:
+    radial-gradient(circle, #fffbe8 0 4px, #ffc25c 5.5px, #ff8a1f66 9px, transparent 13px) 50% 0 / 36px 28px repeat-x,
+    linear-gradient(var(--choco) 0 28px, var(--creme) 0 32px, var(--orange) 0 38px, var(--terre) 0);
+}
+.serie-quizzo .affiche:not(.monte)::before { translate: 0 45px; }
+.serie-quizzo.anime .affiche::before { transition: translate .25s cubic-bezier(.2, .8, .2, 1); }
+
+/* 1. Arrivée : le décor et le nom sont peints par le site */
+.serie-quizzo .qz-arrivee { background: radial-gradient(ellipse 480px 190px at 60px 20px, #1c0903cc, #1c090377 50%, transparent), linear-gradient(transparent 80%, #140602d9); }
+/* le téléphone et ses cartes, posés sur le décor : mêmes repères que l'image 1920 x 1080 recadrée par le site */
+.serie-quizzo .qz-objet { --d: max(100cqw, 177.778cqh); position: absolute; width: calc(var(--d) * 260 / 1920); height: auto; left: calc(50cqw + var(--d) * (1040 / 1920 - .5)); top: calc(50cqh + var(--d) * .5625 * (440 / 1080 - .5)); }
+.serie-quizzo.anime .qz-arrivee .qz-objet { transition: opacity .5s .15s; }
+.serie-quizzo.anime .qz-arrivee:not(.vue) .qz-objet { opacity: 0; }
+/* le caisson pend au bout de longues tiges : --y place son milieu */
+.serie-quizzo .qz-antenne { --l: clamp(200px, 23cqw, 400px); --y: 9cqh; position: absolute; top: calc(var(--y) - var(--l) * 1.0625); right: 1.6cqw; width: var(--l); height: auto; transform-origin: 50% 0; filter: drop-shadow(0 18px 22px #0008) drop-shadow(0 0 16px #c0260a55); }
+.serie-quizzo .qz-accroche { position: absolute; left: 0; right: 0; bottom: 3cqh; display: flex; justify-content: center; gap: .26em; font-size: min(3.3cqw, 5.4cqh); line-height: 1; letter-spacing: -.015em; white-space: nowrap; text-shadow: 0 2px 18px #000a; }
+.serie-quizzo .qz-accroche span:last-child { color: #ff9a2e; }
+
+/* 3. La leçon : l'escalier des cinq niveaux */
+.serie-quizzo .qz-fin { --fond: #e9c090; color: var(--choco); }
+.serie-quizzo .qz-escalier img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 100%; }
+.serie-quizzo .qz-lecon { position: absolute; left: 3.4cqw; top: max(112px, 13cqh); width: 40cqw; }
+.serie-quizzo .qz-lecon h2 { font-size: min(6.6cqw, 11.2cqh); line-height: .88; letter-spacing: -.018em; }
+.serie-quizzo .qz-lecon h2 span { display: block; white-space: nowrap; }
+.serie-quizzo .qz-lecon h2 span + span { color: var(--terre); }
+.serie-quizzo .qz-lecon p { margin-top: 1em; max-width: 19em; font-size: clamp(16px, 1.45cqw, 23px); font-weight: 600; line-height: 1.28; text-wrap: pretty; }
+.serie-quizzo .qz-lecon p.qz-contenu { margin-top: .6em; color: var(--terre); font-weight: 800; }
+.serie-quizzo .qz-fin .cartel { --cartel: var(--choco); position: absolute; left: 3.4cqw; bottom: 3.4cqh; width: max(250px, 20.5cqw); padding: 14px 18px 16px; background: #fdf0d4; box-shadow: 0 0 0 4px #fdf0d4, 0 0 0 6px var(--terre), 0 18px 34px #3a150955; font-size: 15px; }
+.serie-quizzo .qz-fin .cartel-nom { font-size: 16px; }
+
+/* Fenêtre large et basse : la phrase se tasse sous le nom, l'escalier garde sa dernière carte */
+@container (min-aspect-ratio: 7/4) {
+  .serie-quizzo .qz-accroche { bottom: 2.6cqh; font-size: 4.6cqh; }
+  /* l'escalier garde sa dernière carte et un peu de sol sous « jour » */
+  .serie-quizzo .qz-escalier img { left: 4%; width: 96%; object-position: 100% 8%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 90px); mask-image: linear-gradient(90deg, transparent, #000 90px); }
+  .serie-quizzo .qz-fin .cartel { width: max(292px, 22cqw); }
+}
+
+/* Formats debout : téléphone, 4:5, 9:16 */
+@container (max-aspect-ratio: 1/1) {
+  .serie-quizzo .qz-antenne { --l: max(176px, 42cqw); --y: max(48px, 6cqh); right: -1cqw; }
+  /* la phrase tient dans la cuvette du grand Q du décor (y = 285 sur 1080), loin du nom */
+  .serie-quizzo .qz-accroche { --d: max(100cqw, 177.778cqh); bottom: auto; top: calc(50cqh + var(--d) * .5625 * (285 / 1080 - .5)); translate: 0 -50%; flex-direction: column; align-items: center; gap: .06em; font-size: min(7.4cqw, 4cqh); text-shadow: 0 2px 4px #3a1002, 0 0 26px #3a1002, 0 0 8px #3a1002; }
+  .serie-quizzo .qz-accroche span:last-child { color: #ffd08a; }
+
+  .serie-quizzo .qz-escalier img { object-position: 50% 100%; }
+  .serie-quizzo .qz-lecon { left: 6cqw; right: 6cqw; width: auto; top: max(90px, 10cqh); }
+  .serie-quizzo .qz-lecon h2 { font-size: min(14.6cqw, 7.6cqh); }
+  .serie-quizzo .qz-lecon p { font-size: clamp(16px, 3cqw, 30px); max-width: 20em; margin-top: .7em; }
+  .serie-quizzo .qz-fin .cartel { left: 6cqw; right: 6cqw; width: auto; bottom: 2.6cqh; font-size: clamp(15px, 2.4cqw, 26px); padding: .8em 1em .9em; }
+  .serie-quizzo .qz-fin .cartel-nom { font-size: 1.15em; }
+  .serie-quizzo .qz-fin .cartel-nom b { font-size: 1.3em; }
+}
+/* 4:5 : moins de hauteur, le titre tient à côté de l'escalier */
+@container (min-aspect-ratio: 7/10) and (max-aspect-ratio: 1/1) {
+  .serie-quizzo .qz-lecon { top: 5cqh; }
+  .serie-quizzo .qz-lecon h2 { font-size: 11.2cqw; }
+  .serie-quizzo .qz-lecon p { font-size: 2.6cqw; max-width: 18em; }
+  /* 4:5 : le Q reste entier, la phrase passe sous le nom sur une ligne */
+  .serie-quizzo .qz-accroche { top: auto; bottom: 3.6cqh; translate: none; flex-direction: row; justify-content: center; gap: .26em; font-size: 4.7cqw; }
+}
+/* Story : 250 px sans texte en haut et en bas */
+@container (min-width: 900px) and (max-aspect-ratio: 3/5) {
+  .serie-quizzo .qz-antenne { --l: 27cqw; --y: 14.9cqh; right: -.2cqw; }
+  .serie-quizzo .qz-accroche { font-size: 6cqw; }
+  .serie-quizzo .qz-lecon { top: 14cqh; }
+  .serie-quizzo .qz-fin .cartel { bottom: 13.6cqh; }
+}
+
+/* Arrivée : le caisson tombe au bout de ses tiges, le titre monte */
+.serie-quizzo.anime .qz-arrivee.vue .qz-antenne { animation: qz-tombe 1.3s cubic-bezier(.3, .7, .3, 1) both; }
+@keyframes qz-tombe { 0% { translate: 0 -100%; rotate: 0deg; } 45% { translate: 0 0; rotate: 2.6deg; } 68% { rotate: -1.6deg; } 85% { rotate: .7deg; } 100% { translate: 0 0; rotate: 0deg; } }
+.serie-quizzo.anime .qz-lecon { transition: translate .7s cubic-bezier(.2, .8, .2, 1), opacity .5s; }
+.serie-quizzo.anime .affiche:not(.vue) .qz-lecon { translate: 0 30px; opacity: 0; }
