@@ -42,3 +42,9 @@ describe('Hivezo sur une tablette tenue debout', () => {
     expect(masque('.hv-geste', l, h)).toBe(true)
   })
 })
+
+describe('Hivezo sur l’image fixe', () => {
+  it('cache le canevas, qu’un contexte WebGL perdu laisserait blanc par-dessus', () => {
+    expect(feuilles).toMatch(/\.hv-fixe canvas\s*\{[^}]*visibility:\s*hidden/)
+  })
+})
