@@ -361,6 +361,7 @@ export function monter(el, { calme = false } = {}) {
   /* la lampe vit dans le cadre de l'album, de 0 à 1, pour survivre au changement de taille */
   const vise = { u: .52, v: .46 }, vraie = { ...vise };
   let touchee = false; /* tant qu'on n'y a pas touché, la lampe part posée sur un tirage */
+  let enSerie = false; /* pendant les trois prises d'un coup, la lampe n'obéit qu'à la série */
   /* Grand portrait à la souris : c'est le format d'une image fixe. Les prises y sont déjà faites, le premier geste les efface. */
   const pose = matchMedia('(min-width: 900px) and (max-aspect-ratio: 4/5) and (hover: hover)').matches;
   const reglages = { fusion: -1e5, carte: 0, fantome: 0, alerte: 0, coupe: 0, droit: 0 };
@@ -474,7 +475,7 @@ export function monter(el, { calme = false } = {}) {
 
   function recommencer() {
     minuteries.forEach(clearTimeout); minuteries = []; suite = [];
-    etat = 'jeu'; prises = []; attendues = 3; el.classList.remove('pose');
+    etat = 'jeu'; prises = []; attendues = 3; enSerie = false; el.classList.remove('pose');
     Object.assign(reglages, { fusion: -1e5, carte: 0, fantome: 0, alerte: 0, coupe: 0, droit: 0 });
     titre.textContent = 'Une prise ne suffit pas.';
     cases();
@@ -494,16 +495,17 @@ export function monter(el, { calme = false } = {}) {
   }
 
   function auto() {
-    recommencer(); touchee = true;
+    recommencer(); touchee = true; enSerie = true;
     dire('Trois prises, le reflet à trois places.', ['encore']);
     places().forEach(([u, v], i) => {
       plusTard(120 + i * 540, () => { Object.assign(vise, { u, v }); relancer(); });
-      plusTard(520 + i * 540, prendre);
+      plusTard(520 + i * 540, () => { prendre(); enSerie = i < 2; });
     });
     if (calme) peindre();
   }
 
   const placer = (x, y) => {
+    if (enSerie) return;
     if (etat === 'pose') recommencer();
     if (etat !== 'jeu') return;
     touchee = true;
@@ -522,7 +524,7 @@ export function monter(el, { calme = false } = {}) {
   toile.addEventListener('pointerup', ev => {
     if (!appui) return;
     const court = Math.hypot(ev.clientX - appui[0], ev.clientY - appui[1]) < 10; appui = null;
-    if (!court || !dansLeCadre(ici(ev))) return;
+    if (!court || enSerie || !dansLeCadre(ici(ev))) return;
     placer(...ici(ev));
     if (ev.pointerType === 'mouse') prendre();
   });
@@ -534,7 +536,7 @@ export function monter(el, { calme = false } = {}) {
     if (glisse) placer(...ici(ev));
   });
   for (const n of ['pointerup', 'pointercancel']) bouton.addEventListener(n, () => { tenue = null; });
-  bouton.addEventListener('click', () => { if (!glisse) prendre(); glisse = false; });
+  bouton.addEventListener('click', () => { if (!glisse && !enSerie) prendre(); glisse = false; });
   bouton.addEventListener('keydown', ev => {
     const d = { ArrowLeft: [-.07, 0], ArrowRight: [.07, 0], ArrowUp: [0, -.09], ArrowDown: [0, .09] }[ev.key];
     if (!d) return;
