@@ -103,7 +103,7 @@ Tant que les deux images manquent, l'accueil tire un relief provisoire de la lum
 
 - Sans WebGL 2 ou sans rendu en demi-flottants : les mêmes dalles en images à plat, plâtre au repos et couleur au survol, avec les mêmes liens. Les démonstrations en 3D disent qu'elles ont besoin de WebGL 2.
 - Contexte WebGL perdu : même repli, puis la page se recharge quand le contexte revient.
-- La démonstration Hivezo sans WebGL, ou qui le perd : une image fixe du couloir, et les gestes aboutissent aussitôt.
+- La démonstration Hivezo sans WebGL, qui le perd, ou à qui une image manque : une image fixe du couloir, et les gestes aboutissent aussitôt.
 - Image de la pièce absente : une version calculée sur place la remplace. Bas-relief absent : la dalle reste un bloc de plâtre lisse, sa couleur vient quand même.
 - Animations réduites : ni dérive ni parallaxe, la couleur arrive en fondu court et la page s'ouvre sans trajet.
 - Un projet ouvert garde ses couleurs dans la salle, le temps de la visite (`ouverts` dans `js/site.js`, retenu par l'onglet). Il éclaire alors la pièce moins fort que la dalle que l'on regarde.

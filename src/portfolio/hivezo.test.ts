@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Noeud, contexte, horloge, module_, navigateur } from './faux-dom'
 
-async function monter({ webgl = true } = {}) {
+async function monter({ webgl = true, manque = '' } = {}) {
   navigateur()
   const temps = horloge()
   vi.stubGlobal('getComputedStyle', () => ({ getPropertyValue: () => '4' }))
@@ -11,7 +11,7 @@ async function monter({ webgl = true } = {}) {
     class {
       src = ''
       decode() {
-        return Promise.resolve()
+        return manque && this.src.includes(manque) ? Promise.reject(new Error('image absente')) : Promise.resolve()
       }
     },
   )
@@ -69,6 +69,15 @@ describe('démonstration Hivezo', () => {
     h.avancer()
     await h.derouler(200)
     expect(h.cases[2].dataset.etat).toBe('fait')
+  })
+
+  it('passe à l’image fixe quand une image du couloir manque', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const h = await monter({ manque: 'heros' })
+    expect(h.el.classList.contains('hv-fixe')).toBe(true)
+    h.avancer()
+    await h.derouler(200)
+    expect(h.cases[1].dataset.etat).toBe('fait')
   })
 
   it('termine la marche en cours quand WebGL est perdu', async () => {

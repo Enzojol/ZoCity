@@ -212,7 +212,7 @@ export function monter(el, { calme = false } = {}) {
   const reveil = new MutationObserver(veille); reveil.observe(el.closest('.affiche') || el, { attributes: true, attributeFilter: ['class'] });
   if (gl) try {
     atelier(); ecoute(toile, 'webglcontextlost', e => { e.preventDefault(); figer(); });
-    Promise.all(['couloir1-nuit', 'couloir1-feu', 'couloir2-nuit', 'couloir2-feu', 'heros', 'flamme', ...Object.keys(TYPES).flatMap(k => [`bete-${k}`, `encre-${k}`])].map(charger)).then(() => { if (fin.signal.aborted || fixe) return; prets = true; G.t = 0; mesurer(); el.classList.add('hv-pret'); });
+    Promise.all(['couloir1-nuit', 'couloir1-feu', 'couloir2-nuit', 'couloir2-feu', 'heros', 'flamme', ...Object.keys(TYPES).flatMap(k => [`bete-${k}`, `encre-${k}`])].map(charger)).then(() => { if (fin.signal.aborted || fixe) return; prets = true; G.t = 0; mesurer(); el.classList.add('hv-pret'); }, e => { if (fin.signal.aborted) return; console.error(e); figer(); });
   } catch (e) { console.error(e); figer(); } else figer();
 
   return { detruire() { fin.abort(); cancelAnimationFrame(boucle); tailles.disconnect(); reveil.disconnect(); anims.clear(); gl?.getExtension('WEBGL_lose_context')?.loseContext(); el.replaceChildren(); } };
