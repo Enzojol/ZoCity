@@ -1,0 +1,254 @@
+/* Série d'affiches Gymzo. Toutes les mesures suivent la feuille (cqw, cqh) : la même
+   composition sert à l'écran, au téléphone, en 4:5 et en 9:16. */
+@import url(../demos/gymzo.css?v=38f847f5);
+
+.serie-gymzo {
+  --encre: #0b0a08; --os: #e9e2d2; --orange: #ff5a1f; --rouge: #ff1f5a; --rose: #ff2e7e; --violet: #2a1f66;
+  --large: "Unbounded", "Arial Black", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --tete: 88px; /* hauteur gardée calme pour l'en-tête du site */
+  --bas: 0px;   /* hauteur gardée sans texte en bas (story) */
+  --lignes: repeating-linear-gradient(#0b0a0817 0 1.5px, transparent 1.5px 5px);
+  font-family: var(--mono);
+}
+.serie-gymzo *, .serie-gymzo *::before, .serie-gymzo *::after { box-sizing: border-box; }
+.serie-gymzo .affiche { color: var(--encre); background: var(--fond); }
+.serie-gymzo h2, .serie-gymzo dt { font-family: var(--large); font-weight: 800; }
+.serie-gymzo h2 span { display: block; }
+.serie-gymzo .gm-t { font-size: var(--t); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+.serie-gymzo .gm-texte { font-size: clamp(15px, 1.16cqw, 20px); line-height: 1.45; font-weight: 500; text-wrap: pretty; }
+.serie-gymzo .gm-papier { position: absolute; inset: 0; background: url(gymzo/papier.webp) 50% 50% / cover; opacity: .62; pointer-events: none; }
+/* Une même feuille de papier, retournée ou recadrée : les plis changent d'une affiche à l'autre */
+.serie-gymzo .gm-jour1 .gm-papier { scale: -1 1; opacity: .75; }
+.serie-gymzo .gm-note .gm-papier { rotate: 180deg; background-size: auto 150%; background-position: 20% 80%; opacity: .5; }
+.serie-gymzo .gm-retour .gm-papier { scale: 1 -1; background-size: auto 135%; background-position: 90% 10%; opacity: .55; }
+.serie-gymzo .gm-fin .gm-papier { scale: -1 -1; background-size: auto 160%; background-position: 60% 30%; opacity: .45; }
+.serie-gymzo .gm-coche { width: 1em; height: .83em; fill: none; stroke: currentColor; stroke-width: 5; vertical-align: -.02em; }
+
+/* Le corps de verre : une image de couleur, sa transparence dans un masque */
+.serie-gymzo .gm-corps { position: absolute; display: block; pointer-events: none; }
+.serie-gymzo .proche .gm-lundi { background: url(gymzo/lundi.webp) 0 0 / 100% 100%; mask: url(gymzo/lundi-m.webp) 0 0 / 100% 100% luminance; }
+.serie-gymzo .proche .gm-bras { background: url(gymzo/note.webp) 0 0 / 100% 100%; mask: url(gymzo/note-m.webp) 0 0 / 100% 100% luminance; }
+.serie-gymzo .proche .gm-fait { background: url(gymzo/fait.webp) 0 0 / 100% 100%; mask: url(gymzo/fait-m.webp) 0 0 / 100% 100% luminance; }
+.serie-gymzo .proche .gm-dos { background: url(gymzo/fin.webp) 0 0 / 100% 100%; mask: url(gymzo/fin-m.webp) 0 0 / 100% 100% luminance; }
+.serie-gymzo .proche .gm-nu, .serie-gymzo .proche .gm-encre { background: url(gymzo/jours.webp) var(--x, 0) 0 / 700% 100%; mask: url(gymzo/jours-m.webp) var(--x, 0) 0 / 700% 100% luminance; }
+.serie-gymzo .proche div:nth-child(7) > .gm-encre { background: url(gymzo/dimanche.webp) 0 0 / 100% 100%; mask: url(gymzo/dimanche-m.webp) 0 0 / 100% 100% luminance; }
+@supports not (mask-mode: luminance) { .serie-gymzo .gm-corps { display: none; } }
+
+/* Le mot géant se tient derrière le corps ; la ligne du sol le coupe et l'encre s'inverse dessous.
+   La capitale d'Unbounded fait .72 em : --pied est la part du mot qui passe sous le sol. */
+.serie-gymzo .gm-geant { --pied: .16em; display: block; font-family: var(--large); font-weight: 900; line-height: .72; height: .72em; letter-spacing: -.05em; text-indent: -.05em; text-transform: uppercase; white-space: nowrap; color: var(--dessus); }
+.serie-gymzo .gm-geant { background: linear-gradient(var(--dessus) calc(100% - var(--pied)), var(--dessous) 0) 0 0 / 100% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* Bord déchiré : il dépasse au-dessus de la feuille et disparaît quand elle est en place */
+.serie-gymzo .affiche + .affiche::before, .serie-gymzo .affiche + .affiche::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 48px; pointer-events: none;
+  -webkit-mask: url(gymzo/bord.webp) 0 0 / 1600px 48px repeat-x; mask: url(gymzo/bord.webp) 0 0 / 1600px 48px repeat-x;
+  background: var(--haut, var(--fond));
+}
+.serie-gymzo .affiche + .affiche::before { background: #fbf6ea; -webkit-mask-image: url(gymzo/fibre.webp); mask-image: url(gymzo/fibre.webp); }
+.serie-gymzo .affiche:not(.monte)::before, .serie-gymzo .affiche:not(.monte)::after { translate: 0 49px; }
+.serie-gymzo.anime .affiche::before, .serie-gymzo.anime .affiche::after { transition: translate .25s cubic-bezier(.2, .8, .2, 1); }
+
+/* 1. Arrivée */
+.serie-gymzo .gm-arrivee { color: #f9efdb; background: radial-gradient(ellipse 480px 200px at 60px 20px, #0b0a08e6, #0b0a0899 45%, #0b0a0800), linear-gradient(#0b0a0800 78%, #0b0a08c9); }
+.serie-gymzo .gm-bande { position: absolute; left: -2cqw; right: -2cqw; bottom: 34cqh; display: flex; justify-content: center; align-items: flex-start; }
+.serie-gymzo .gm-bande span { white-space: nowrap; font-size: 3.15cqw; line-height: 1; letter-spacing: -.04em; padding: .5em .6em .58em; flex: 1; }
+.serie-gymzo .gm-bande span:first-child { background: var(--encre); color: var(--os); text-align: right; padding-right: .95em; rotate: -1.6deg; }
+.serie-gymzo .gm-bande span:last-child { background: var(--orange); color: var(--encre); margin: 1.5cqw 0 0 -1.4cqw; rotate: .7deg; }
+.serie-gymzo .gm-generique { position: absolute; left: 3.4cqw; right: 130px; bottom: 3cqh; font-weight: 500; font-size: clamp(15px, 1.2cqw, 21px); line-height: 1.4; }
+.serie-gymzo .gm-generique span { white-space: nowrap; margin-right: 1.4em; }
+.serie-gymzo .gm-generique b { font-weight: 700; }
+
+/* 2. La semaine : le même corps sept fois, un jour de plus à chaque lame, l'initiale derrière lui */
+.serie-gymzo .gm-semaine { --fond: var(--orange); --t: 3.7cqw; }
+.serie-gymzo .gm-semaine .feuille { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.serie-gymzo .gm-semaine .gm-dit { grid-row: 1; position: relative; padding: 4.8cqh 3.4cqw 4cqh 23cqw; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3.4cqw; align-items: end; }
+.serie-gymzo .gm-semaine .gm-t { max-width: 13em; }
+.serie-gymzo .gm-lames { --sol: 8.5cqh; --mot: 11.7cqw; grid-row: 2; background: var(--encre); display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.serie-gymzo .gm-lames div { --dessus: var(--encre); --dessous: var(--os); position: relative; min-height: 0; overflow: hidden; overflow: clip; background: var(--lignes), linear-gradient(var(--os) calc(100% - var(--sol)), var(--encre) 0); }
+.serie-gymzo .gm-lames div:nth-child(even) { background: var(--lignes), linear-gradient(#dcd2bc calc(100% - var(--sol)), var(--encre) 0); }
+.serie-gymzo .gm-lames div:nth-child(7) { --dessus: #6a3cff; background: var(--lignes), linear-gradient(var(--violet) calc(100% - var(--sol)), #0d0a1c 0); }
+.serie-gymzo .gm-lames .gm-geant { position: absolute; left: 0; right: 0; bottom: calc(var(--sol) - var(--pied)); font-size: var(--mot); text-align: center; letter-spacing: 0; text-indent: 0; }
+.serie-gymzo .gm-lames .gm-corps { --x: calc((var(--i) + 1) * 100% / 6); bottom: calc(var(--sol) - 3.2cqh); left: 50%; translate: -50% 0; height: min(100% - var(--sol) - 0cqh, 42cqw); aspect-ratio: 400 / 1000; }
+.serie-gymzo .gm-lames .gm-nu { --x: 0; }
+
+/* 3. Lundi */
+.serie-gymzo .gm-jour1 { --fond: var(--violet); --sol: 15cqh; color: #efe9dc; }
+.serie-gymzo .gm-jour1 .feuille { background: repeating-linear-gradient(#0b0a0826 0 1.5px, transparent 1.5px 5px), linear-gradient(transparent 85%, #0d0a1c 0); }
+.serie-gymzo .gm-disque { --d: min(96cqh, 62cqw); position: absolute; left: 50cqw; top: 44cqh; width: var(--d); aspect-ratio: 1; margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: 50%; background: repeating-linear-gradient(#4630a8 0 2.2cqh, transparent 2.2cqh 3.1cqh); }
+.serie-gymzo .gm-jour1 .gm-geant { --dessus: #7447ff; --dessous: #efe9dc; position: absolute; left: 0; right: 0; bottom: calc(var(--sol) - var(--pied)); font-size: 26.6cqw; text-align: center; }
+.serie-gymzo .gm-lundi { left: 50cqw; bottom: 0; height: 97cqh; aspect-ratio: 1; translate: -50% 0; }
+.serie-gymzo .gm-tampon { position: absolute; z-index: 1; right: 4.5cqw; top: 32cqh; font-size: 3.5cqw; line-height: 1; letter-spacing: -.03em; padding: .4em .5em .46em; background: var(--rouge); color: var(--encre); rotate: -4deg; white-space: nowrap; }
+.serie-gymzo .gm-jour1 .gm-texte { position: absolute; left: 74cqw; right: 3.4cqw; top: 6cqh; }
+
+/* 4. L'affiche jouable occupe toute la feuille */
+.serie-gymzo .gm-jouer { --fond: var(--encre); --t: 43px; color: var(--os); }
+.serie-gymzo .gm-jouer h2 { position: absolute; z-index: 1; left: max(26px, 3.4cqw); top: 112px; width: 350px; }
+.serie-gymzo .gm-jouer .demo-gymzo { height: 100%; }
+
+/* 5. La série notée */
+.serie-gymzo .gm-note { --fond: var(--orange); --t: clamp(28px, 3.5cqw, 72px); }
+.serie-gymzo .gm-nombre { position: absolute; left: 1.4cqw; top: 13cqh; font-family: var(--large); font-size: min(44cqw, 69cqh); line-height: .72; font-weight: 900; letter-spacing: -.07em; white-space: nowrap; }
+.serie-gymzo .gm-nombre span { display: block; padding-right: .1em; }
+.serie-gymzo .gm-fantome { position: absolute; left: .04em; top: .045em; color: transparent; background: repeating-linear-gradient(135deg, #7d3a22 0 .008em, transparent .008em .02em); -webkit-background-clip: text; background-clip: text; }
+.serie-gymzo .gm-pose { position: relative; }
+.serie-gymzo .gm-bras { left: 43cqw; bottom: 0; height: 108cqh; aspect-ratio: 1288 / 1398; }
+.serie-gymzo .gm-unite { position: absolute; left: 3.4cqw; top: calc(15.5cqh + min(31.7cqw, 49.7cqh)); display: flex; gap: .4em; font: 800 min(3.7cqw, 6.2cqh)/1 var(--large); letter-spacing: -.04em; text-transform: uppercase; }
+.serie-gymzo .gm-unite b { font-weight: inherit; background: var(--os); padding: .24em .35em .28em; rotate: -2deg; }
+.serie-gymzo .gm-unite b + b { background: var(--encre); color: var(--orange); rotate: 1deg; }
+.serie-gymzo .gm-note .gm-dit { position: absolute; left: 3.4cqw; width: 45cqw; bottom: 4.6cqh; }
+.serie-gymzo .gm-note .gm-texte { margin-top: .6em; max-width: 36em; font-weight: 700; }
+
+/* 6. Le retour de séance */
+.serie-gymzo .gm-retour { --fond: var(--rose); --sol: 23cqh; }
+.serie-gymzo .gm-retour .feuille { background: repeating-linear-gradient(#0b0a081c 0 1.5px, transparent 1.5px 5px), linear-gradient(transparent 77%, var(--encre) 0); }
+.serie-gymzo .gm-retour .gm-geant { --dessus: var(--encre); --dessous: var(--os); position: absolute; left: 0; right: 0; bottom: calc(var(--sol) - var(--pied)); font-size: min(34.6cqw, 74cqh); text-align: center; }
+/* --c, --y et --h : milieu, haut et hauteur du corps. Le point du record s'en déduit et reste sur le triceps */
+.serie-gymzo .gm-retour .feuille > * { --c: 49cqw; --y: 1cqh; --h: 99cqh; --p: 9cqh; }
+.serie-gymzo .gm-fait { left: var(--c); top: var(--y); height: var(--h); aspect-ratio: 936 / 1620; translate: -50% 0; }
+/* Le record : l'étiquette, son fil et le point posé sur le triceps */
+.serie-gymzo .gm-record { position: absolute; left: calc(var(--c) + var(--h) * .178); right: 4.5cqw; top: var(--p); height: calc(var(--y) + var(--h) * .369 - var(--p)); }
+.serie-gymzo .gm-record p { position: absolute; z-index: 1; right: 0; top: 0; width: max-content; padding: .8em 1em .85em; background: var(--encre); color: var(--os); font-size: clamp(15px, 1.35cqw, 24px); line-height: 1.35; font-weight: 500; }
+.serie-gymzo .gm-record p b { display: block; font: 800 2.5em/1 var(--large); letter-spacing: -.04em; color: var(--rose); margin-bottom: .18em; }
+.serie-gymzo .gm-record p span { display: block; }
+.serie-gymzo .gm-record svg { position: absolute; left: 0; top: 9cqh; width: 60%; height: calc(100% - 9cqh); overflow: visible; }
+.serie-gymzo .gm-record path { fill: none; stroke: var(--encre); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.serie-gymzo .gm-record i { position: absolute; left: -6px; bottom: -6px; width: 12px; height: 12px; background: var(--encre); }
+.serie-gymzo .gm-retour .gm-dit { position: absolute; left: 3.4cqw; right: 3.4cqw; bottom: 4cqh; color: var(--os); display: flex; justify-content: space-between; align-items: end; gap: 3cqw; }
+.serie-gymzo .gm-sous { font: 800 clamp(20px, 2.1cqw, 40px)/1.05 var(--large); letter-spacing: -.03em; white-space: nowrap; }
+.serie-gymzo .gm-retour .gm-texte { max-width: 34em; }
+
+/* 7. Douze semaines */
+.serie-gymzo .gm-fin { --fond: var(--encre); --t: 6.4cqw; color: var(--os); }
+.serie-gymzo .gm-dos { left: 68cqw; top: .5cqh; height: 86cqh; aspect-ratio: 1; translate: -50% 0; }
+.serie-gymzo .gm-relief { position: absolute; left: 0; top: 38cqh; width: 100%; height: 38cqh; overflow: visible; }
+.serie-gymzo .gm-plein { fill: var(--encre); }
+.serie-gymzo .gm-crete { fill: none; stroke: var(--os); stroke-width: 1.8; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.serie-gymzo .gm-relief g:last-child .gm-crete { stroke: var(--rouge); stroke-width: 4; }
+.serie-gymzo .gm-fin .gm-dit { position: absolute; left: 3.4cqw; top: 14cqh; width: 42cqw; }
+.serie-gymzo .gm-fin .gm-dit .gm-texte { margin-top: 1.1em; max-width: 31em; }
+.serie-gymzo .gm-bas { --cartel: var(--os); position: absolute; left: 0; right: 0; bottom: 0; min-height: 24cqh; padding: 2.4cqh 3.4cqw 3cqh; background: var(--encre); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5cqw; align-items: end; }
+.serie-gymzo .gm-fin .cartel { max-width: 40em; }
+.serie-gymzo .gm-fin dl { display: flex; gap: 2.6cqw; }
+.serie-gymzo .gm-fin dt { font-size: 3.6cqw; line-height: 1; letter-spacing: -.05em; white-space: nowrap; color: var(--orange); }
+.serie-gymzo .gm-fin dd { font-size: clamp(15px, 1.05cqw, 17px); font-weight: 500; line-height: 1.35; max-width: 14em; margin-top: .5em; }
+
+/* Formats debout : téléphone, 4:5, 9:16 */
+@container (max-aspect-ratio: 1/1) {
+  .serie-gymzo .gm-texte { font-size: clamp(15px, 2.6cqw, 27px); line-height: 1.38; }
+  .serie-gymzo .gm-generique { font-size: clamp(15px, 2.6cqw, 27px); left: 5cqw; right: 96px; bottom: calc(1.8cqh + var(--bas)); }
+  .serie-gymzo .gm-bande { bottom: 32.5cqh; display: grid; }
+  .serie-gymzo .gm-bande span { font-size: 6.7cqw; padding: .38em .9em .46em; }
+  .serie-gymzo .gm-bande span:first-child { text-align: left; margin-right: 18cqw; }
+  .serie-gymzo .gm-bande span:last-child { text-align: right; margin: -1cqw 0 0 9cqw; }
+
+  /* quatre jours, puis trois : dimanche prend la largeur de deux lames */
+  .serie-gymzo .gm-semaine .feuille > * { --t: min(8cqw, 5.4cqh); }
+  .serie-gymzo .gm-semaine .gm-t { max-width: none; }
+  .serie-gymzo .gm-semaine .gm-dit { display: block; padding: calc(var(--tete) + 4px) 5cqw 2.2cqh; }
+  .serie-gymzo .gm-semaine .gm-texte { margin-top: .5em; }
+  .serie-gymzo .gm-lames { --sol: 3.2cqh; --mot: 19cqw; grid-template-columns: repeat(4, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, calc(50% + var(--bas) / 2)); }
+  .serie-gymzo .gm-lames .gm-corps { height: calc(100% - var(--sol) + 1cqh); bottom: calc(var(--sol) - 1.8cqh); }
+  .serie-gymzo .gm-lames div:nth-child(n+5) { --sol: calc(3.2cqh + var(--bas)); }
+  .serie-gymzo .gm-lames div:nth-child(5) { background: var(--lignes), linear-gradient(#dcd2bc calc(100% - var(--sol)), var(--encre) 0); }
+  .serie-gymzo .gm-lames div:nth-child(6) { background: var(--lignes), linear-gradient(var(--os) calc(100% - var(--sol)), var(--encre) 0); }
+  .serie-gymzo .gm-lames div:nth-child(7) { --mot: 34cqw; grid-column: span 2; }
+
+  .serie-gymzo .gm-jour1 .feuille > * { --sol: calc(21cqh + var(--bas)); }
+  .serie-gymzo .gm-jour1 .gm-geant { font-size: 25.6cqw; }
+  .serie-gymzo .gm-disque { left: 50cqw; top: calc(var(--tete) + 40cqw); width: 112cqw; margin: -56cqw 0 0 -56cqw; background: repeating-linear-gradient(#4630a8 0 1.7cqh, transparent 1.7cqh 2.4cqh); }
+  .serie-gymzo .gm-lundi { bottom: calc(11cqh + var(--bas)); height: calc(88cqh - var(--tete) - var(--bas)); }
+  .serie-gymzo .gm-tampon { right: 4cqw; top: auto; bottom: calc(var(--sol) + 23cqw); font-size: 6.6cqw; }
+  .serie-gymzo .gm-jour1 .gm-texte { left: 0; right: 0; top: auto; bottom: 0; min-height: calc(15cqh + var(--bas)); padding: 1.4cqh 60px calc(1.8cqh + var(--bas)) 5cqw; background: #0d0a1c; }
+
+  .serie-gymzo .gm-note .feuille > * { --t: min(7.4cqw, 5.4cqh); --n: min(58cqw, 39cqh); }
+  .serie-gymzo .gm-nombre { left: 3cqw; top: calc(var(--tete) + 6px); font-size: var(--n); }
+  .serie-gymzo .gm-unite { left: 5cqw; top: calc(var(--tete) + 6px + var(--n) * .77); font-size: min(6.4cqw, 4.2cqh); }
+  .serie-gymzo .gm-bras { --l: min(130cqw, (100cqh - var(--tete) - var(--bas)) * .86); left: auto; right: calc(var(--l) * -.13); bottom: calc(11cqh + var(--bas)); height: auto; width: var(--l); }
+  .serie-gymzo .proche .gm-bras { mask: linear-gradient(transparent, #000 14%), url(gymzo/note-m.webp) 0 0 / 100% 100% luminance; mask-composite: intersect; }
+  .serie-gymzo .gm-note .gm-dit { left: 0; right: 0; width: auto; bottom: 0; padding: 2.2cqh 60px calc(2.4cqh + var(--bas)) 5cqw; background: var(--encre); color: var(--os); }
+  .serie-gymzo .gm-note .gm-t { color: var(--orange); }
+  .serie-gymzo .gm-note .gm-texte { font-weight: 500; }
+
+  .serie-gymzo .gm-retour .feuille > * { --sol: calc(24cqh + var(--bas)); --c: 37cqw; --h: calc(86cqh - var(--tete) - var(--bas)); --y: calc(var(--tete) + 1cqh); --p: calc(var(--tete) + 1cqh); }
+  .serie-gymzo .gm-retour .gm-dit { left: 0; right: 0; bottom: 0; display: block; padding: 1.6cqh 60px calc(2.2cqh + var(--bas)) 5cqw; background: var(--encre); }
+  .serie-gymzo .gm-sous { font-size: min(6.6cqw, 4cqh); margin-bottom: .3em; }
+  .serie-gymzo .gm-record p { font-size: clamp(15px, 2.3cqw, 24px); padding: .6em .7em .7em; }
+  .serie-gymzo .gm-record svg { top: 12px; width: 100%; height: calc(100% - 12px); }
+
+  .serie-gymzo .gm-fin .feuille > * { --t: 8.9cqw; }
+  .serie-gymzo .gm-fin .gm-corps, .serie-gymzo .gm-relief { grid-area: 2 / 1 / 3 / 2; }
+  .serie-gymzo .gm-fin .gm-dit { grid-area: 1 / 1; position: relative; left: 0; top: 0; width: auto; padding: calc(var(--tete) + 4px) 5cqw 1.6cqh; }
+  .serie-gymzo .gm-fin .gm-dit .gm-texte { margin-top: .5em; max-width: 30em; }
+  .serie-gymzo .gm-crete { stroke-width: max(1.3px, .2cqw); }
+  .serie-gymzo .gm-relief g:last-child .gm-crete { stroke-width: max(3px, .45cqw); }
+  .serie-gymzo .gm-dos { left: 56cqw; top: 0; height: 128%; }
+  .serie-gymzo .gm-relief { left: -40cqw; width: 150cqw; top: auto; bottom: 0; height: 56%; }
+  .serie-gymzo .gm-bas { grid-area: 3 / 1; position: relative; min-height: 0; padding: 2cqh 5cqw calc(2cqh + var(--bas)); grid-template-columns: minmax(0, 1fr); gap: 1.8cqh; }
+  .serie-gymzo .gm-fin dl { order: -1; gap: 5cqw; }
+  .serie-gymzo .gm-fin dl > div { flex: 1; }
+  .serie-gymzo .gm-fin dt { font-size: min(9.4cqw, 5cqh); }
+  .serie-gymzo .gm-fin dd { max-width: none; margin-top: .25em; font-size: clamp(15px, 2.2cqw, 24px); line-height: 1.25; }
+}
+
+/* La feuille est le conteneur mesuré plus haut : ses propres règles passent par la fenêtre.
+   L'affiche jouable montre le titre, le corps, puis les exercices, et sa hauteur suit son contenu */
+@media (max-width: 719px), (max-aspect-ratio: 1/1) {
+  .serie-gymzo .gm-jour1 .feuille { background: repeating-linear-gradient(#0b0a0826 0 1.5px, transparent 1.5px 5px), linear-gradient(transparent calc(79% - var(--bas)), #0d0a1c 0); }
+  .serie-gymzo .gm-retour .feuille { background: repeating-linear-gradient(#0b0a081c 0 1.5px, transparent 1.5px 5px), linear-gradient(transparent calc(76% - var(--bas)), var(--encre) 0); }
+  .serie-gymzo .gm-fin .feuille { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+  .serie-gymzo .affiche.gm-jouer { height: auto; min-height: 100svh; }
+  .serie-gymzo .gm-jouer .feuille { height: auto; container-type: inline-size; }
+  .serie-gymzo .gm-jouer h2 { position: static; width: auto; padding: var(--tete) 5cqw 14px; font-size: 6.7cqw; white-space: nowrap; }
+  .serie-gymzo .gm-jouer .demo-gymzo { height: auto; }
+}
+/* Les autres gardent les proportions pour lesquelles elles sont composées, barres du navigateur comprises */
+@media (max-width: 719px) { .serie-gymzo .affiche + .affiche:not(.gm-jouer) { height: max(100svh, 844px, 216vw); } }
+@media (min-width: 720px) and (max-aspect-ratio: 4/5) { .serie-gymzo .cartel { font-size: 2.1cqw; } .serie-gymzo .cartel-nom { font-size: 2.4cqw; } .serie-gymzo .cartel-nom b { font-size: 3cqw; } }
+/* Story : rien d'écrit dans les 250 pixels du haut et du bas */
+@media (min-width: 720px) and (max-aspect-ratio: 3/5) {
+  .serie-gymzo { --tete: 250px; --bas: 250px; }
+  .serie-gymzo .gm-generique { bottom: var(--bas); font-size: 2.3cqw; }
+}
+
+/* Fenêtre large et basse */
+@media (min-width: 720px) and (max-height: 740px) {
+  .serie-gymzo .gm-jouer { --t: 36px; }
+  .serie-gymzo .gm-jouer h2 { top: 106px; }
+  .serie-gymzo .gm-nombre { top: 98px; font-size: min(44cqw, 62cqh); }
+  .serie-gymzo .gm-unite { top: calc(98px + min(31.7cqw, 44.6cqh) + 1.6cqh); font-size: 5.6cqh; }
+  .serie-gymzo .gm-fin .gm-dit { top: 100px; }
+  .serie-gymzo .gm-fin .gm-dit .gm-texte { margin-top: .8em; }
+  .serie-gymzo .gm-fin .gm-t { font-size: 5cqw; }
+}
+/* Téléphone couché */
+@media (min-width: 720px) and (max-height: 560px) {
+  .serie-gymzo .affiche + .affiche { height: 620px; }
+  .serie-gymzo .affiche + .gm-fin { height: 800px; }
+  .serie-gymzo .gm-relief { top: 30cqh; }
+  .serie-gymzo .gm-generique { width: 24cqw; right: auto; }
+  .serie-gymzo .gm-generique span { display: block; white-space: normal; margin: 0; }
+}
+
+/* Arrivée : l'encre et les trames prennent leur place, les textes ne bougent pas */
+.serie-gymzo.anime .gm-encre { transition: clip-path .7s cubic-bezier(.3, .7, .2, 1) calc(.25s + var(--i) * .13s); clip-path: inset(0); }
+.serie-gymzo.anime .affiche:not(.vue) .gm-encre { clip-path: inset(100% 0 0); }
+.serie-gymzo.anime .gm-bande span { transition: translate .7s cubic-bezier(.2, .8, .2, 1); }
+.serie-gymzo.anime .affiche:not(.vue) .gm-bande span:first-child { translate: -12cqw 0; }
+.serie-gymzo.anime .affiche:not(.vue) .gm-bande span:last-child { translate: 12cqw 0; }
+.serie-gymzo.anime .gm-disque { transition: translate 1.2s cubic-bezier(.2, .8, .2, 1); }
+.serie-gymzo.anime .affiche:not(.vue) .gm-disque { translate: 0 26cqh; }
+.serie-gymzo.anime .gm-tampon { transition: scale .28s cubic-bezier(.3, 1.4, .5, 1) .55s; }
+.serie-gymzo.anime .affiche:not(.vue) .gm-tampon { scale: 1.35; }
+.serie-gymzo.anime .gm-pose { transition: clip-path .8s cubic-bezier(.5, 0, .2, 1) .3s; clip-path: inset(-5%); }
+.serie-gymzo.anime .affiche:not(.vue) .gm-pose { clip-path: inset(105% -5% -5% -5%); }
+.serie-gymzo.anime .gm-bras { transition: transform 1s cubic-bezier(.2, .8, .2, 1); }
+.serie-gymzo.anime .affiche:not(.vue) .gm-bras { transform: translateX(7cqw); }
+.serie-gymzo.anime .gm-record svg { transition: clip-path .6s cubic-bezier(.4, 0, .2, 1) .6s; clip-path: inset(-5%); }
+.serie-gymzo.anime .affiche:not(.vue) .gm-record svg { clip-path: inset(105% -5% -5% -5%); }
+.serie-gymzo.anime .gm-record i { transition: scale .3s cubic-bezier(.3, 1.4, .5, 1) .5s; }
+.serie-gymzo.anime .affiche:not(.vue) .gm-record i { scale: 0; }
+/* Les semaines se soulèvent l'une après l'autre, de la plus ancienne à celle en cours */
+.serie-gymzo.anime .gm-relief g { transform-origin: 0 var(--b); transition: transform 1s cubic-bezier(.2, .8, .2, 1) calc(.2s + var(--s) * .07s); }
+.serie-gymzo.anime .affiche:not(.vue) .gm-relief g { transform: scaleY(.04); }

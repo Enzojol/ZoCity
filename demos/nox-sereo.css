@@ -1,0 +1,91 @@
+/* La nuit à traverser : ciel, pays, lit et parchemin superposés. */
+.nx { overflow: hidden; overflow: clip; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; --parchemin: max(26cqh, 206px); --nuit: 1; --feu: 0; }
+.nx.nx-pris { cursor: grabbing; }
+.nx-ciel { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nx-scene { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.nx-soleil { --s: min(98cqh, 74cqw); position: absolute; left: 60%; top: 34%; width: var(--s); aspect-ratio: 1; }
+.nx-calque { position: absolute; isolation: isolate; }
+.nx-calque img { width: 100%; height: auto; }
+/* Le jour est peint une fois ; la nuit et le feu du couchant sont deux glacis par-dessus */
+.nx-calque i { position: absolute; inset: 0; mix-blend-mode: multiply; -webkit-mask: var(--image) 0 0 / 100% 100%; mask: var(--image) 0 0 / 100% 100%; }
+.nx-nuit { background: linear-gradient(#3e52a8, #2b3a86); opacity: calc(var(--nuit) * .94); }
+.nx-feu { background: #e58a56; opacity: var(--feu); }
+.nx-lit .nx-nuit { background: radial-gradient(circle at 13.6% 52%, #ffd98c 4%, #a98fae 12%, #6673bb 24%, #56649f 60%); opacity: calc(var(--nuit) * .9); }
+.nx-pays { left: 50%; width: max(100cqw, 128cqh); bottom: calc(var(--parchemin) - max(9cqh, 36.1cqw - 52cqh)); translate: -50% 0; }
+.nx-lit { left: 1cqw; width: min(97cqw, 124cqh); bottom: calc(var(--parchemin) - 2.4cqh); }
+.nx-devant { z-index: 4; }
+.nx-lueur { --d: 34cqh; position: absolute; left: calc(1cqw + min(97cqw, 124cqh) * .136); bottom: calc(var(--parchemin) - 2.4cqh + min(97cqw, 124cqh) * .46 * .48); width: var(--d); aspect-ratio: 1; margin: 0 0 calc(var(--d) / -2) calc(var(--d) / -2); background: radial-gradient(circle, #ffc65c22 22%, #ffc65c70 30%, #ffb0402e 46%, #ffb04000 70%); mix-blend-mode: screen; opacity: var(--nuit); }
+.nx-vol { position: absolute; inset: 0; }
+.nx-vol img { position: absolute; left: 0; top: 0; object-fit: contain; filter: drop-shadow(0 6px 0 #17100f80); }
+
+.nx-lune { position: absolute; z-index: 3; left: 0; top: 0; width: 23cqh; aspect-ratio: 1; outline: none; }
+.nx-lune .astre { opacity: var(--pale, 1); filter: drop-shadow(0 0 2.2cqh #f1e4c84d); transition: scale .25s; }
+.nx-lune:hover .astre, .nx-pris .nx-lune .astre { scale: 1.04; }
+.nx-lune:focus-visible { outline: 3px solid #e2ae3f; outline-offset: 4px; border-radius: 50%; }
+.nx-lune span { position: absolute; left: 56%; top: 40%; white-space: nowrap; font: 400 clamp(22px, 4.2cqh, 60px)/1 "IM Fell English", Georgia, serif; color: #f1e4c8; -webkit-text-stroke: .016em currentColor; text-shadow: 0 0 10px #0e1540, 0 0 4px #0e1540; }
+/* L'heure, puis la consigne : elle s'efface au premier geste, comme la course en pointillé */
+.nx-lune b { font-weight: 400; }
+.nx-lune small { display: block; font: 700 clamp(17px, 1.4cqw, 22px)/1.1 "Alegreya Sans", sans-serif; margin-top: .3em; -webkit-text-stroke: 0; }
+.nx-course { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.nx-course > path { fill: none; stroke: #f1e4c8; stroke-opacity: .75; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1 11; }
+.nx-course g { stroke: #17100f; stroke-width: 2.6; stroke-linejoin: round; paint-order: stroke; }
+.nx-course, .nx-lune small { transition: opacity .3s; }
+.nx-touche :is(.nx-course, .nx-lune small) { opacity: 0; }
+.nx-matin .nx-lune span { color: #17100f; text-shadow: 0 0 12px #f6d28c, 0 0 5px #f6d28c; }
+.ns-jouer .ns-titre { transition: opacity .4s; }
+.ns-jouer:has(.nx-matin) .ns-titre { opacity: 0; }
+
+.nx-parchemin { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; height: var(--parchemin); color: #17100f; cursor: auto; border-top: 3px solid #17100f; background: radial-gradient(90% 160% at 40% 0, #f6ecd3, #ead9b3 75%, #dcc797); display: grid; grid-template: 1fr auto / auto minmax(0, 19em) minmax(0, 1fr); column-gap: 1.6cqw; padding: 34px var(--marge) 14px; align-items: center; font-size: clamp(16px, 1.25cqw, 21px); }
+.nx-rinceau { position: absolute; left: 0; right: 0; top: 0; height: 30px; border-bottom: 1.5px solid #a8322d; overflow: hidden; }
+.nx-rinceau i { position: absolute; inset: 1px 0; background: url(../affiches/nox-sereo/rinceau.svg) 0 50% / auto 100% repeat-x; clip-path: inset(0 var(--fait, 100%) 0 0); }
+.nx-lettrine { grid-row: 1 / 3; position: relative; height: calc(var(--parchemin) - 58px); aspect-ratio: 1; background: #2b4a9c; border: 5px solid #e2ae3f; outline: 2.5px solid #17100f; box-shadow: inset 0 0 0 2.5px #17100f; overflow: hidden; margin: 3px; }
+.nx-lettrine img, .serie-nox-sereo .nx-lettrine .astre { position: absolute; inset: 3%; width: 94%; height: 94%; }
+.nx-phrase { grid-row: 1 / 3; display: grid; line-height: 1.2; }
+.nx-phrase b { font-weight: 700; } .nx-phrase i { font-style: normal; white-space: nowrap; } .nx-phrase small, .nx-actions small, .nx-actions span { font-size: 1em; font-weight: 500; }
+.nx-gros { font: 400 2.9em/1 "IM Fell English", Georgia, serif; letter-spacing: -.02em; -webkit-text-stroke: .014em currentColor; margin: .04em 0 .16em; }
+.nx-gros strong { display: inline-block; color: #a8322d; font: 800 1.15em/.8 "Alegreya Sans", sans-serif; font-variant-numeric: lining-nums; -webkit-text-stroke: 0; } .nx-gros em { font: 500 .42em/1 "Alegreya Sans", sans-serif; letter-spacing: 0; -webkit-text-stroke: 0; white-space: nowrap; }
+.nx-matin .nx-phrase b { display: none; } .nx-matin .nx-gros { font-size: 2.1em; text-wrap: balance; }
+.nx-actions { grid-area: 2 / 3; display: flex; align-items: center; justify-content: flex-end; gap: 0 18px; }
+.nx-actions button { font: 700 1em/1 "Alegreya Sans", sans-serif; color: inherit; background: none; border: 0; min-height: 44px; min-width: 44px; padding: 0 2px; text-decoration: underline 2px; text-underline-offset: 6px; cursor: pointer; }
+.nx-actions button:hover { color: #a8322d; }
+.nx-actions .nx-suite { margin-left: auto; }
+.nx-actions [aria-pressed=true] { color: #a8322d; text-decoration-thickness: 4px; }
+.nx-parchemin button:focus-visible { outline: 3px solid #2b4a9c; outline-offset: 2px; border-radius: 4px; }
+.nx-frise { --sc: calc(var(--parchemin) * .40); grid-area: 1 / 3; position: relative; height: calc(var(--sc) * .62); margin: 0 calc(var(--sc) * .55); align-self: start; border-bottom: 2px dotted #17100f8c; }
+.nx-fil { position: absolute; left: 0; right: 0; bottom: -3.5px; height: 5px; background: #e2ae3f; border-block: 1px solid #17100f; transform-origin: 0 50%; }
+.nx-heures span { position: absolute; top: calc(100% + var(--sc) * .32); translate: -50% 0; font-size: 15px; font-weight: 700; white-space: nowrap; }
+.nx-sceau { position: absolute; bottom: 0; width: max(44px, var(--sc)); aspect-ratio: 1; padding: 0; border: 0; background: none; translate: -50% 38%; cursor: pointer; }
+.nx-sceau img { width: 100%; height: 100%; opacity: 0; pointer-events: none; scale: 1.9; rotate: -14deg; transition: opacity .12s, scale .3s cubic-bezier(.3, .7, .3, 1), rotate .3s; }
+.nx-sceau::before { content: ""; position: absolute; inset: 32%; border-radius: 50%; border: 2px dotted #17100f99; }
+.nx-pose img { opacity: 1; scale: 1; rotate: 0deg; }
+.nx-pose:hover img { scale: 1.08; }
+
+.nx-etroit { --parchemin: 35cqh; }
+.nx-etroit .nx-soleil { --s: min(100cqw, 50cqh); left: 68%; top: 31%; }
+.nx-etroit.nx-matin .nx-lune :is(span, .astre) { opacity: 0; }
+.nx-etroit .nx-pays { width: 215cqw; translate: -47% 0; bottom: calc(var(--parchemin) - 4cqh); }
+.nx-etroit .nx-lit { --l: min(170cqw, 105cqh); left: -4cqw; width: var(--l); bottom: calc(var(--parchemin) - 1.5cqh); }
+.nx-etroit .nx-lueur { --d: 60cqw; --l: min(170cqw, 105cqh); left: calc(-4cqw + var(--l) * .136); bottom: calc(var(--parchemin) - 1.5cqh + var(--l) * .22); }
+.nx-etroit .nx-lune { width: min(33cqw, 19cqh); }
+.nx-etroit .nx-lune span { font-size: clamp(24px, 6.4cqw, 70px); }
+.nx-etroit .nx-lune span { top: 28%; }
+.nx-etroit .nx-lune small { font-size: clamp(17px, 4.2cqw, 40px); width: 6.4em; margin-left: .35em; white-space: normal; }
+.nx-etroit .nx-parchemin { grid-template: auto minmax(0, 1fr) auto / auto minmax(0, 1fr); padding: 42px var(--marge) calc(8px + var(--bas)); gap: 0 4cqw; font-size: clamp(16px, 3.1cqw, 32px); }
+.nx-etroit .nx-lettrine { grid-area: 1 / 1; height: 24cqw; }
+.nx-etroit .nx-phrase { grid-area: 1 / 2; min-height: 26cqw; align-content: center; }
+.nx-etroit .nx-gros { font-size: 2em; } .nx-etroit.nx-matin .nx-gros { font-size: 1.8em; }
+.nx-etroit .nx-frise { --sc: min(13cqw, 8cqh); grid-area: 2 / 1 / auto / 3; align-self: center; }
+.nx-etroit .nx-heures span { font-size: max(15px, .85em); }
+.nx-etroit .nx-actions { grid-area: 3 / 1 / auto / 3; gap: 0 14px; }
+/* 9:16 et 4:5 : images fixes, tout grandit avec la feuille et rien n'y invite à cliquer */
+@media (min-width: 720px) and (max-aspect-ratio: 4/5) {
+  .nx-etroit { --parchemin: 39cqh; } .nx-etroit .nx-lit, .nx-etroit .nx-lueur { --l: 106cqw; } .nx-etroit .nx-lune { width: 23.5cqw; } .nx-etroit .nx-frise { align-self: start; margin-top: .6cqh; }
+}
+@media (min-width: 720px) and (max-aspect-ratio: 3/5), (min-width: 720px) and (aspect-ratio: 4/5) { .nx-etroit .nx-actions { height: 1.6em; justify-content: center; } .nx-etroit .nx-actions button, .nx-etroit .nx-lune small, .nx-etroit .nx-course { display: none; } }
+@media (min-width: 720px) and (aspect-ratio: 4/5) { .nx-etroit .nx-lettrine { height: 22cqw; } .nx-etroit .nx-phrase { min-height: 22cqw; font-size: 3.6cqw; } .nx-etroit .nx-frise { --sc: 11cqw; } }
+@media (min-width: 720px) and (max-aspect-ratio: 3/5) {
+  .nx-etroit { --parchemin: 48cqh; }
+  .nx-etroit .nx-parchemin { padding-top: 78px; font-size: 3.6cqw; } .nx-rinceau { height: 54px; }
+  .nx-etroit .nx-lettrine { height: 28cqw; } .nx-etroit .nx-phrase { min-height: 29cqw; font-size: 4.3cqw; }
+  .nx-etroit .nx-frise { --sc: 13.5cqw; margin-top: 0; }
+}

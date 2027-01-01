@@ -1,0 +1,193 @@
+/* Série Hivezo : le donjon de figurines. Mesures en cqw et cqh, la même composition sert à l'écran, au téléphone, en 4:5 et en 9:16. */
+@import url(../demos/hivezo.css?v=6f022d81);
+
+.serie-hivezo {
+  --noir: #07080c; --os: #f2e4c4; --encre: #1d120c; --sang: #8d1a14; --or: #f0b24a; --bleu: #8fd0ff;
+  --tete: 92px; /* hauteur calme pour l'en-tête du site */
+  --bas: 0px;   /* hauteur sans texte en bas, en story */
+  font-family: "Grenze", Georgia, serif; font-weight: 600;
+}
+.serie-hivezo *, .serie-hivezo *::before, .serie-hivezo *::after { box-sizing: border-box; }
+.serie-hivezo .affiche { --fond: var(--noir); color: var(--os); background: var(--fond); }
+.serie-hivezo .affiche:first-child { background: none; }
+#page .serie-hivezo .hv-titre { font: 800 var(--t)/.88 "Grenze Gotisch", "Secours étroit", "Grenze", serif; letter-spacing: -.01em; text-wrap: balance; }
+.serie-hivezo .hv-texte { font-size: clamp(18px, 1.5cqw, 25px); line-height: 1.26; }
+#page .serie-hivezo .hv-texte { text-wrap: balance; }
+.serie-hivezo .hv-fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Bord de braise : chaque feuille monte en brûlant la précédente */
+.serie-hivezo .affiche + .affiche::before, .serie-hivezo .affiche + .affiche::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(100% - 1px); height: 72px; pointer-events: none; transition: opacity .3s; }
+.serie-hivezo .affiche + .affiche::before { background: var(--fond); -webkit-mask: url(hivezo/bord.webp) 0 0 / 1600px 72px repeat-x; mask: url(hivezo/bord.webp) 0 0 / 1600px 72px repeat-x; }
+.serie-hivezo .affiche + .affiche::after { background: url(hivezo/braise.webp) 0 0 / 1600px 72px repeat-x; }
+.serie-hivezo .affiche:nth-child(odd)::before, .serie-hivezo .affiche:nth-child(odd)::after { scale: -1 1; }
+.serie-hivezo .affiche:not(.monte)::before, .serie-hivezo .affiche:not(.monte)::after { opacity: 0; }
+
+/* 1. Arrivée. --e suit le cadrage du décor (image de 1920 × 1080 qui couvre la feuille) : les billets restent sur leurs créatures */
+.serie-hivezo .hv-arrivee { --t: 5.2cqw; --e: max(100cqw / 1920, 100cqh / 1080); }
+.serie-hivezo .hv-arrivee .feuille { background: radial-gradient(ellipse 480px 200px at 60px 20px, #04060ce0, #04060c00), linear-gradient(#04060c00 66%, #04060cd0 90%); }
+.serie-hivezo .hv-arrivee .hv-pied { position: absolute; left: 3.4cqw; right: 3.4cqw; bottom: 3.8cqh; }
+.serie-hivezo .hv-arrivee .hv-titre { white-space: nowrap; text-shadow: 0 .02em .2em #04060c, 0 0 .5em #04060c; }
+.serie-hivezo .hv-arrivee .hv-texte { margin-top: .5em; text-shadow: 0 0 .5em #04060c; }
+/* billets de parchemin déchiré, plantés près de chaque bête */
+.serie-hivezo .hv-billet { --b: 74; position: absolute; left: calc(50cqw + (var(--x) - 960) * var(--e)); top: calc(50cqh + (var(--y) - 540) * var(--e)); translate: -50% -50%; rotate: var(--r); padding: .12em .62em .2em .5em; white-space: nowrap; color: var(--encre);
+  font: 700 calc(var(--b) * var(--e) * .56)/1 "Grenze Gotisch", "Secours étroit", serif; width: max-content; display: flex; align-items: baseline; gap: .34em; background: url(hivezo/velin.webp) var(--p, 30% 40%) / 900px auto; filter: drop-shadow(0 6px 10px #000a);
+  clip-path: polygon(0 9%, 7% 2%, 21% 6%, 38% 0, 55% 5%, 71% 1%, 88% 6%, 99% 0, 97% 28%, 100% 47%, 96% 71%, 99% 96%, 84% 92%, 66% 100%, 47% 94%, 29% 99%, 13% 93%, 2% 98%, 4% 66%, 0 41%); }
+.serie-hivezo .hv-billet b { white-space: nowrap; font-size: 1.75em; font-weight: 900; color: var(--sang); }
+.serie-hivezo .hv-b1 { --x: 1560; --y: 690; --r: 2.5deg; --b: 96; }
+.serie-hivezo .hv-b2 { --x: 420; --y: 590; --r: -3deg; --b: 84; --p: 60% 60%; }
+.serie-hivezo .hv-b3 { --x: 1345; --y: 402; --r: 1.5deg; --b: 66; --p: 45% 30%; }
+
+/* 2. La planche */
+.serie-hivezo .hv-planche { --sang: #74100e; --t: 5.3cqw; --fond: #a8814f; color: var(--encre); }
+.serie-hivezo .hv-planche .feuille { background: url(hivezo/velin.webp) 50% / 100% 100%; }
+.serie-hivezo .hv-planche .hv-titre { position: absolute; left: 22cqw; right: 3.4cqw; top: 4.4cqh; text-align: center; white-space: nowrap; }
+.serie-hivezo .hv-planche ul { list-style: none; margin: 0; padding: 0; }
+.serie-hivezo .hv-planche ul { --v: 1cqh; --o: 0cqh; }
+.serie-hivezo .hv-planche li { position: absolute; left: calc(var(--x) * 1cqw); top: calc(var(--y) * var(--v) + var(--o)); height: calc(var(--h) * var(--v)); translate: -50% 0; }
+.serie-hivezo .hv-planche img { display: block; height: 100%; width: auto; max-width: none; }
+.serie-hivezo .hv-planche b { position: absolute; left: 50%; top: 100%; translate: calc(-50% + var(--dx, 0cqw)) var(--dy, 0em); white-space: nowrap; font: 800 var(--l, clamp(18px, 2.3cqw, 42px))/1 "Grenze Gotisch", "Secours étroit", serif; color: var(--sang); }
+.serie-hivezo .hv-planche .hv-reunion { --x: 50; --y: 17; --h: 70; z-index: 2; }
+.serie-hivezo .hv-reunion b { --l: clamp(30px, 4.6cqw, 90px); }
+.serie-hivezo .hv-planche .hv-appel { --x: 9.5; --y: 18; --h: 26; }
+.serie-hivezo .hv-planche .hv-concentration { --x: 26.5; --y: 19; --h: 25; }
+.serie-hivezo .hv-planche .hv-demarche { --x: 11; --y: 49; --h: 18; }
+.serie-hivezo .hv-planche .hv-formation { --x: 27; --y: 49; --h: 18; }
+.serie-hivezo .hv-planche .hv-repas { --x: 17; --y: 73.5; --h: 17; }
+.serie-hivezo .hv-planche .hv-medical { --x: 70; --y: 18; --h: 26; }
+.serie-hivezo .hv-planche .hv-important { --x: 86.5; --y: 17; --h: 27; }
+.serie-hivezo .hv-planche .hv-trajet { --x: 74; --y: 50; --h: 17; }
+.serie-hivezo .hv-planche .hv-sortie { --x: 91; --y: 49; --h: 18; }
+.serie-hivezo .hv-planche .hv-sport { --x: 83; --y: 73.5; --h: 17; }
+
+/* 3. La journée à remplir */
+.serie-hivezo .hv-jouer { --t: min(5cqw, 9cqh); --haut: max(12.4cqh, 104px); }
+.serie-hivezo .hv-mots { position: absolute; z-index: 2; left: 23cqw; right: 3.4cqw; top: 0; height: var(--haut); display: flex; align-items: center; justify-content: space-between; gap: 3cqw; }
+.serie-hivezo .hv-mots .hv-titre { white-space: nowrap; }
+.serie-hivezo .hv-mots .hv-texte { max-width: 21em; }
+.serie-hivezo .demo-hivezo { position: absolute; inset: var(--haut) 0 0; }
+
+/* 4. La semaine */
+.serie-hivezo .hv-semaine { --t: min(8.6cqw, 15cqh); }
+.serie-hivezo .hv-semaine .hv-titre { position: absolute; left: 23cqw; right: 3.4cqw; top: 4cqh; white-space: nowrap; }
+.serie-hivezo .hv-semaine .hv-texte { position: absolute; left: 3.4cqw; bottom: 4.6cqh; }
+
+/* 5. La herse */
+.serie-hivezo .hv-herse .feuille::after, .serie-hivezo .hv-camp .feuille::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#04060c00 72%, #04060cd9 92%); }
+.serie-hivezo .hv-herse .hv-pied { position: absolute; z-index: 1; left: 3.4cqw; right: 3.4cqw; bottom: 4.2cqh; display: grid; grid-template-columns: 1fr 1fr; gap: 18cqw; }
+
+/* 6. Le camp */
+.serie-hivezo .hv-camp { --t: min(17cqw, 31cqh); --cartel: #f6ead2; }
+.serie-hivezo .hv-camp .hv-fond { translate: 0 -9cqh; }
+.serie-hivezo .hv-camp .feuille::after { background: linear-gradient(#04060c00 62%, #04060cf2 82%, #04060c 91%); }
+.serie-hivezo .hv-camp .hv-titre { position: absolute; right: 3.4cqw; top: 5cqh; text-align: right; line-height: .74; }
+.serie-hivezo .hv-camp .hv-titre span { display: block; }
+.serie-hivezo .hv-camp .hv-pied { position: absolute; z-index: 1; left: 3.4cqw; right: 3.4cqw; bottom: 3.6cqh; display: grid; grid-template-columns: 1fr 1fr; gap: 6cqw; align-items: end; }
+#page .serie-hivezo .cartel p { text-wrap: balance; }
+
+/* Entrées courtes : l'encre sèche, les billets se posent, les titres montent de l'ombre */
+@media (prefers-reduced-motion: no-preference) {
+  .serie-hivezo.anime .affiche :is(.hv-titre, .hv-billet) { transition: opacity .7s, transform .7s cubic-bezier(.2, .8, .2, 1); }
+  .serie-hivezo.anime .affiche:not(.vue) .hv-titre { opacity: 0; transform: translateY(.14em); }
+  .serie-hivezo.anime .affiche:not(.vue) .hv-billet { opacity: 0; transform: translateY(-14px) rotate(-5deg); }
+  .serie-hivezo.anime .hv-planche li { transition: opacity .5s calc(var(--i) * 45ms), filter .7s calc(var(--i) * 45ms); }
+  .serie-hivezo.anime .hv-planche:not(.vue) li { opacity: 0; filter: contrast(.4) blur(3px); }
+}
+
+/* Debout : téléphone, 4:5 et 9:16 */
+@media (max-width: 719px), (max-aspect-ratio: 4/5) {
+  .serie-hivezo .hv-texte { font-size: clamp(18px, 3.3cqw, 38px); }
+  #page .serie-hivezo .hv-arrivee .hv-titre { white-space: normal; }
+  .serie-hivezo .hv-arrivee { --t: 12.4cqw; }
+  .serie-hivezo .hv-arrivee .feuille { background: radial-gradient(ellipse 480px 200px at 60px 20px, #04060ce0, #04060c00), linear-gradient(#04060c00 58%, #04060ce8 80%); }
+  .serie-hivezo .hv-arrivee .hv-pied { left: 5.4cqw; right: 5.4cqw; bottom: calc(var(--bas) + 3.4cqh); }
+  .serie-hivezo .hv-b1 { --x: 1092; --y: 684; --b: 60; } .serie-hivezo .hv-b2 { --x: 838; --y: 640; --b: 62; --r: -2deg; } .serie-hivezo .hv-b3 { --x: 1084; --y: 392; --b: 50; }
+
+  .serie-hivezo .hv-planche { --t: 10.9cqw; }
+  .serie-hivezo .hv-planche .hv-titre span { white-space: nowrap; }
+  .serie-hivezo .hv-planche .feuille { background-size: 150% 112%; }
+  .serie-hivezo .hv-planche .hv-titre { left: 5cqw; right: 5cqw; top: calc(var(--tete) + 1cqh); white-space: normal; }
+  .serie-hivezo .hv-planche b { --l: clamp(18px, 4.2cqw, 46px); }
+  .serie-hivezo .hv-reunion b { --l: 10cqw; }
+  .serie-hivezo .hv-planche .hv-appel { --x: 17; --y: 25; --h: 12; }
+  .serie-hivezo .hv-planche .hv-medical { --x: 43; --y: 25; --h: 12; }
+  .serie-hivezo .hv-planche .hv-important { --x: 77; --y: 24.5; --h: 14; }
+  .serie-hivezo .hv-planche .hv-concentration { --x: 18; --y: 41; --h: 10; }
+  .serie-hivezo .hv-planche .hv-formation { --x: 14; --y: 56; --h: 11; }
+  .serie-hivezo .hv-planche .hv-reunion { --x: 62; --y: 42; --h: 29; }
+  .serie-hivezo .hv-reunion b { --dx: -8cqw; --dy: -.12em; }
+  .serie-hivezo .hv-planche .hv-sport { --x: 18; --y: 71; --h: 9.4; }
+  .serie-hivezo .hv-planche .hv-demarche { --x: 47; --y: 77.5; --h: 9; }
+  .serie-hivezo .hv-planche .hv-trajet { --x: 85; --y: 75.5; --h: 9; }
+  .serie-hivezo .hv-planche .hv-repas { --x: 21; --y: 85.5; --h: 10; }
+  .serie-hivezo .hv-planche .hv-sortie { --x: 76; --y: 87; --h: 9; }
+
+  .serie-hivezo .hv-jouer { --t: 11.5cqw; --haut: calc(var(--tete) + 11.5cqw + 38px); }
+  .serie-hivezo .hv-mots { left: 5.4cqw; right: 5.4cqw; top: var(--tete); height: auto; display: block; }
+  .serie-hivezo .hv-mots .hv-texte { font-size: 18px; max-width: none; margin-top: .15em; }
+  .serie-hivezo .hv-sens { display: none; }
+
+  /* le titre occupe la huitième case, au-dessus du chevalier */
+  .serie-hivezo .hv-semaine { --t: 10.5cqw; }
+  .serie-hivezo .hv-semaine .hv-titre { left: 52cqw; right: 0; top: 70.4cqh; white-space: pre-line; }
+  .serie-hivezo .hv-semaine .hv-texte { left: 5.4cqw; right: 34cqw; bottom: 2cqh; }
+
+  .serie-hivezo .hv-herse .feuille::after { background: linear-gradient(#04060c 2%, #04060c00 13%, #04060c00 62%, #04060ce0 83%); }
+  .serie-hivezo .hv-herse .hv-pied { z-index: 1; left: 5.4cqw; right: 5.4cqw; bottom: calc(var(--bas) + 3.4cqh); grid-template-columns: 1fr; gap: .7em; }
+
+  .serie-hivezo .hv-camp { --t: 28.5cqw; }
+  .serie-hivezo .hv-camp .feuille::after { background: none; }
+  .serie-hivezo .hv-camp .hv-fond { translate: none; height: auto; top: var(--monte, 12cqh); -webkit-mask: linear-gradient(#000 76%, transparent 98%); mask: linear-gradient(#000 76%, transparent 98%); }
+  .serie-hivezo .hv-camp .hv-titre { left: 5.4cqw; right: auto; top: calc(var(--tete) + 1cqh); text-align: left; }
+  .serie-hivezo .hv-camp .hv-pied { left: 5.4cqw; right: 5.4cqw; bottom: calc(var(--bas) + 3.4cqh); grid-template-columns: 1fr; gap: 1.6em; }
+}
+/* 9:16 : rien d'écrit dans les bandes hautes et basses */
+@media (min-width: 720px) and (max-aspect-ratio: 3/5) {
+  .serie-hivezo { --tete: 256px; --bas: 220px; }
+  .serie-hivezo .hv-arrivee { --t: 11cqw; }
+  .serie-hivezo .hv-b1 { --x: 1052; --y: 640; } .serie-hivezo .hv-b2 { --x: 800; --y: 596; } .serie-hivezo .hv-b3 { --y: 408; }
+  .serie-hivezo .hv-planche { --t: 10.9cqw; }
+  .serie-hivezo .hv-jouer { --t: 19cqw; --haut: 760px; }
+  .serie-hivezo .hv-camp { --monte: 14cqh; }
+  .serie-hivezo .hv-herse .hv-fond { translate: 0 -10cqh; }
+  .serie-hivezo .hv-herse .feuille::after { background: linear-gradient(#04060c00 57%, #04060ce6 74%); }
+  .serie-hivezo .hv-semaine .hv-titre { top: 72.6cqh; }
+  .serie-hivezo .hv-semaine .hv-texte { display: none; }
+}
+/* 4:5 */
+@media (min-width: 720px) and (max-aspect-ratio: 4/5) and (min-aspect-ratio: 3/5) {
+  .serie-hivezo { --tete: 60px; }
+  .serie-hivezo .hv-arrivee { --t: 9.4cqw; }
+  .serie-hivezo .hv-b1 { --x: 1232; --y: 694; --b: 64; } .serie-hivezo .hv-b2 { --x: 690; --y: 650; --b: 74; } .serie-hivezo .hv-b3 { --x: 1210; --y: 412; --b: 60; }
+  .serie-hivezo .hv-planche { --t: 6.7cqw; }
+  .serie-hivezo .hv-jouer { --t: 16cqw; --haut: 446px; }
+  .serie-hivezo .hv-semaine { --t: 19cqw; }
+  .serie-hivezo .hv-semaine .hv-titre { left: 5.4cqw; right: auto; top: 3cqh; white-space: pre-line; }
+  .serie-hivezo .hv-semaine .hv-texte { right: 34cqw; bottom: 3.4cqh; }
+  .serie-hivezo .hv-herse .hv-fond { object-position: 50% 78%; }
+  .serie-hivezo .hv-camp { --t: 26cqw; --monte: 0cqh; }
+  #page .serie-hivezo .hv-planche .hv-titre { white-space: nowrap; }
+}
+/* Planche des deux formats à publier : l'hydre au centre, cinq bêtes de chaque côté */
+@media (min-width: 720px) and (max-aspect-ratio: 4/5) {
+  .serie-hivezo .hv-planche b { --l: 4cqw; }
+  .serie-hivezo .hv-mots .hv-titre { white-space: normal; }
+  .serie-hivezo .hv-mots .hv-texte { font-size: 36px; margin-top: .5em; }
+  .serie-hivezo .hv-camp .feuille::after { background: linear-gradient(#04060c00 58%, #04060ce6 76%); }
+  .serie-hivezo .cartel { font-size: 26px; max-width: none; } .serie-hivezo .cartel-nom { font-size: 30px; } .serie-hivezo .cartel-nom b { font-size: 38px; }
+  .serie-hivezo .hv-planche ul { --v: .98cqh; --o: 1cqh; }
+  .serie-hivezo .hv-planche .hv-reunion { --x: 50; --y: 28.5; --h: 44; } .serie-hivezo .hv-reunion b { --dx: 0cqw; --l: 10cqw; }
+  .serie-hivezo .hv-planche .hv-appel { --x: 15; --y: 13; --h: 15; } .serie-hivezo .hv-planche .hv-medical { --x: 46; --y: 11.5; --h: 12; } .serie-hivezo .hv-planche .hv-important { --x: 80; --y: 13; --h: 16; }
+  .serie-hivezo .hv-planche .hv-concentration { --x: 16; --y: 33; --h: 13; } .serie-hivezo .hv-planche .hv-demarche { --x: 85; --y: 34; --h: 13; }
+  .serie-hivezo .hv-planche .hv-formation { --x: 13; --y: 50; --h: 14; } .serie-hivezo .hv-planche .hv-trajet { --x: 86; --y: 51; --h: 13; }
+  .serie-hivezo .hv-planche .hv-sport { --x: 16; --y: 68; --h: 12; } .serie-hivezo .hv-planche .hv-sortie { --x: 85; --y: 68; --h: 12; } .serie-hivezo .hv-planche .hv-repas { --x: 50; --y: 81; --h: 13; }
+}
+@media (min-width: 720px) and (max-aspect-ratio: 3/5) { .serie-hivezo .hv-planche ul { --v: .73cqh; --o: 18cqh; } }
+/* Image à publier : la consigne du jeu cède la place à la légende des torches. Une tablette garde la consigne */
+@media (min-width: 1060px) and (max-aspect-ratio: 4/5) {
+  .serie-hivezo .hv-geste { display: none; } .serie-hivezo .hv-sens { display: inline; }
+}
+/* Tablette et téléphone couchés */
+@media (min-width: 720px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2), (min-width: 720px) and (max-height: 560px) {
+  .serie-hivezo .hv-planche .hv-reunion { --y: 27; --h: 54; }
+  .serie-hivezo .hv-b1 { --x: 1440; }
+}

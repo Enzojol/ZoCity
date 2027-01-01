@@ -1,0 +1,134 @@
+/* Le plateau jouable. Tout se place à partir du grand Q : sa taille (--q) et son centre (--qx, --qy). */
+.serie-quizzo .qz-jouer { --fond: #170703; }
+.serie-quizzo .demo-quizzo { position: absolute; inset: 0; }
+
+.serie-quizzo .qz-jeu {
+  --q: min(86cqh, 50cqw); --qx: 39cqw; --qy: 47cqh; --b: calc(var(--q) * .4);
+  --cote: calc(var(--qx) + var(--q) * .5);
+  position: absolute; inset: 0; overflow: hidden; overflow: clip;
+}
+.serie-quizzo .qz-jeu button { appearance: none; border: 0; padding: 0; margin: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.serie-quizzo .qz-jeu button:focus-visible { outline: 3px solid #fff6dc; outline-offset: 4px; }
+.serie-quizzo .qz-jeu img { display: block; pointer-events: none; user-select: none; }
+
+/* Les arches, éteintes tant que personne n'a buzzé */
+.serie-quizzo .qz-mur img { position: absolute; width: calc(var(--q) * 3.167); max-width: none; height: auto; left: calc(var(--qx) - var(--q) * 1.583); top: calc(var(--qy) - var(--q) * 1.342); filter: brightness(.62) saturate(1.06); transition: filter .5s; }
+.serie-quizzo .qz-jeu:not([data-etat="repos"]) .qz-mur img { filter: brightness(.92); }
+.serie-quizzo .qz-jeu[data-etat="faux"] .qz-mur img { filter: brightness(.42) saturate(1.3) hue-rotate(-12deg); }
+/* le coin de l'en-tête reste sombre, même arches allumées */
+.serie-quizzo .qz-mur { position: absolute; inset: 0; }
+.serie-quizzo .qz-mur::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 480px 190px at 60px 20px, #1c0903e6, #1c0903b3 55%, transparent); }
+.serie-quizzo .qz-jeu::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 100% at 45% 42%, transparent 52%, #0e0401cc); }
+
+/* Le Q : les ampoules allumées sont découvertes une à une par un masque (voir AMPOULES) */
+.serie-quizzo .qz-lettre { position: absolute; width: var(--q); height: var(--q); left: calc(var(--qx) - var(--q) / 2); top: calc(var(--qy) - var(--q) / 2); filter: drop-shadow(0 calc(var(--q) * .03) calc(var(--q) * .04) #0009); }
+.serie-quizzo .qz-lettre img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.serie-quizzo .qz-lettre .qz-feux { filter: drop-shadow(0 0 calc(var(--q) * .012) #ffab4daa); }
+.serie-quizzo .qz-lettre img[hidden] { display: none; }
+/* à chaque question le tour s’allume ; bonne réponse, une ampoule sur deux court ; mauvaise, elles lâchent */
+.serie-quizzo.anime [data-etat="question"] .qz-feux { animation: qz-allume .45s steps(3); }
+@keyframes qz-allume { from { opacity: 0; } }
+.serie-quizzo.anime .en-scene :is([data-etat="juste"], [data-etat="fin"]) .qz-feux { animation: qz-court .44s steps(1) infinite; }
+.serie-quizzo.anime .en-scene :is([data-etat="juste"], [data-etat="fin"]) .qz-impairs { animation-delay: -.22s; }
+.serie-quizzo [data-etat="faux"] .qz-feux { opacity: .08; transition: opacity .12s; }
+.serie-quizzo.anime [data-etat="faux"] .qz-feux { animation: qz-lache .5s steps(2, jump-none) 2; }
+@keyframes qz-court { 50% { opacity: .12; } }
+@keyframes qz-lache { 50% { opacity: .9; } }
+
+/* La question, dans la cuvette du Q */
+.serie-quizzo .qz-ecran { position: absolute; z-index: 1; left: calc(var(--qx) - var(--q) * .29); width: calc(var(--q) * .58); top: calc(var(--qy) - var(--q) * .3); height: calc(var(--q) * .5); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: calc(var(--q) * .018); text-align: center; line-height: 1.05; text-wrap: balance; pointer-events: none; }
+.serie-quizzo .qz-question { font-size: max(19px, calc(var(--q) * .058)); font-weight: 800; letter-spacing: -.01em; max-width: 9.6em; }
+.serie-quizzo .qz-grand { font-size: calc(var(--q) * .086); font-weight: 900; line-height: .94; letter-spacing: -.03em; max-width: 5.6em; }
+.serie-quizzo .qz-suite { font-size: max(15px, calc(var(--q) * .027)); font-weight: 600; color: #ffb45c; max-width: 16em; }
+/* la queue du Q entre en bas à droite de la cuvette : les lignes du bas restent courtes */
+.serie-quizzo :is([data-etat="juste"], [data-etat="faux"]) .qz-suite { max-width: 11em; }
+.serie-quizzo .qz-dit { font-size: max(15px, calc(var(--q) * .03)); font-weight: 600; line-height: 1.18; max-width: 14em; }
+.serie-quizzo .qz-verdict { font-size: calc(var(--q) * .14); font-weight: 900; line-height: .84; letter-spacing: -.02em; white-space: nowrap; text-transform: uppercase; color: #ffd66b; text-shadow: 0 0 calc(var(--q) * .05) #ff9a1f99; }
+.serie-quizzo .qz-verdict.qz-long { font-size: calc(var(--q) * .1); }
+.serie-quizzo [data-etat="faux"] .qz-verdict { color: #ff6a45; text-shadow: none; }
+.serie-quizzo .qz-reponse { font-size: max(18px, calc(var(--q) * .052)); font-weight: 900; padding: .16em .5em .06em; background: var(--creme); color: var(--choco); }
+.serie-quizzo .qz-mot { font-size: calc(var(--q) * .07); font-weight: 900; line-height: .8; text-transform: uppercase; }
+.serie-quizzo .qz-note { font-size: calc(var(--q) * .26); font-weight: 900; line-height: .74; color: #ffd66b; text-shadow: 0 0 calc(var(--q) * .06) #ff9a1f; padding-top: .06em; }
+.serie-quizzo.anime .qz-ecran > * { animation: qz-monte .35s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes qz-monte { from { opacity: 0; translate: 0 14px; } }
+.serie-quizzo .qz-chrono { position: absolute; z-index: 1; left: calc(var(--qx) - 3em); width: 6em; text-align: center; top: calc(var(--qy) - var(--q) * .285); font-size: max(17px, calc(var(--q) * .034)); font-weight: 900; color: #ffb45c; font-variant-numeric: tabular-nums; }
+.serie-quizzo .qz-presse .qz-chrono { color: #ff5a3a; }
+
+/* Le buzzer */
+.serie-quizzo .qz-jeu .qz-buzzer { position: absolute; z-index: 2; left: calc(var(--qx) - var(--b) / 2); top: calc(var(--qy) + var(--q) * .2); width: var(--b); height: calc(var(--b) * .79); border-radius: 46%; }
+.serie-quizzo .qz-buzzer img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 calc(var(--b) * .06) calc(var(--b) * .07) #000a); }
+.serie-quizzo .qz-buzzer .qz-enfonce, .serie-quizzo .qz-buzzer.qz-bas img { opacity: 0; }
+.serie-quizzo .qz-buzzer.qz-bas .qz-enfonce { opacity: 1; filter: drop-shadow(0 0 calc(var(--b) * .14) #ff3a0a99); }
+.serie-quizzo .qz-buzzer.qz-bas { translate: 0 3px; }
+.serie-quizzo .qz-jeu[data-etat="question"] .qz-buzzer img { filter: brightness(.55) saturate(.8); }
+.serie-quizzo .qz-ordre { position: absolute; left: -20%; right: -20%; top: 97%; font-size: max(16px, calc(var(--q) * .032)); font-weight: 900; text-align: center; text-shadow: 0 2px 8px #000, 0 0 3px #000; white-space: nowrap; }
+
+/* Le pupitre : quatre touches lumineuses */
+.serie-quizzo .qz-titre { position: absolute; z-index: 1; left: var(--cote); right: 3cqw; top: 13cqh; font-size: min(4cqw, 6.6cqh); font-weight: 900; line-height: 1; letter-spacing: -.025em; text-align: center; }
+.serie-quizzo .qz-pupitre { --h: clamp(56px, 13.6cqh, 128px); position: absolute; z-index: 1; left: calc(var(--cote) - 1cqw); right: 2.4cqw; top: 25cqh; display: grid; grid-auto-rows: var(--h); gap: 2.2cqh; }
+.serie-quizzo .qz-jeu .qz-touche {
+  position: relative; display: flex; align-items: center; gap: calc(var(--h) * .1); min-width: 0; padding: 0 calc(var(--h) * .12) 0 0; color: var(--choco); text-align: left; border-radius: 99px;
+  border-style: solid; border-width: 0 calc(var(--h) * .69); border-image: url(../affiches/quizzo/touche-eteinte.webp) 0 150 fill / 0 calc(var(--h) * .69) stretch;
+  filter: brightness(1.1) sepia(.16) saturate(1.25) drop-shadow(0 calc(var(--h) * .08) calc(var(--h) * .09) #000a); transition: translate .1s, filter .2s;
+}
+.serie-quizzo .qz-touche b { position: absolute; right: 100%; margin-right: calc(var(--h) * -.45); width: calc(var(--h) * .52); height: calc(var(--h) * .52); border-radius: 50%; display: grid; place-items: center; padding-top: .1em; background: var(--choco); color: var(--creme); font-size: calc(var(--h) * .3); font-weight: 900; line-height: 1; }
+.serie-quizzo .qz-touche span { flex: 1; margin: 0 calc(var(--h) * -.34) 0 calc(var(--h) * .5); padding-top: .12em; text-align: center; font-size: max(16px, min(calc(var(--h) * .31), 2.3cqw)); font-weight: 900; line-height: 1; text-wrap: balance; }
+/* au doigt, le survol resterait collé à la touche déjà tapée */
+@media (hover: hover) {
+  .serie-quizzo .qz-jeu:is([data-etat="repos"], [data-etat="question"]) .qz-touche:hover { border-image-source: url(../affiches/quizzo/touche-choisie.webp); filter: drop-shadow(0 0 calc(var(--h) * .18) #ff8a1f88); }
+}
+.serie-quizzo .qz-jeu .qz-touche:active { translate: 0 3px; }
+.serie-quizzo .qz-jeu .qz-touche.qz-bonne { border-image-source: url(../affiches/quizzo/touche-juste.webp); filter: sepia(.3) saturate(2) drop-shadow(0 0 calc(var(--h) * .3) #ffc14d); }
+.serie-quizzo .qz-jeu .qz-touche.qz-mauvaise { border-image-source: url(../affiches/quizzo/touche-fausse.webp); color: #fff2da; filter: drop-shadow(0 0 calc(var(--h) * .22) #e8260a99); }
+.serie-quizzo .qz-jeu .qz-touche.qz-ecartee { filter: brightness(.44) saturate(.7); }
+.serie-quizzo .qz-jeu .qz-touche[aria-disabled] { cursor: default; }
+.serie-quizzo.anime .qz-appel .qz-pupitre { animation: qz-appel .5s; }
+@keyframes qz-appel { 25% { translate: -12px 0; } 55% { translate: 8px 0; } 80% { translate: -4px 0; } }
+
+/* L'échelle des cinq niveaux, et la carte qui la monte */
+.serie-quizzo .qz-niveaux { --m: 8.2cqh; position: absolute; z-index: 1; left: 2.6cqw; bottom: 5cqh; width: max(150px, 11.6cqw); }
+.serie-quizzo .qz-niveaux p { font-size: 15px; font-weight: 800; line-height: 1.05; margin-bottom: 1.6cqh; max-width: 7em; text-shadow: 0 1px 6px #000; }
+.serie-quizzo .qz-niveaux ol { display: flex; flex-direction: column-reverse; gap: 1cqh; }
+.serie-quizzo .qz-niveaux li { height: var(--m); display: grid; grid-template-columns: auto 1fr; gap: .4em; align-items: center; padding: 0 .7em; background: linear-gradient(#ffffff1c, #fff0 46%) #3b160a; box-shadow: inset 0 0 0 3px #7a3416, inset 0 2px 9px #0009, 0 4px 10px #0006; border-radius: var(--m); color: #f2cf9d; transition: background-color .3s .15s, color .3s .15s, box-shadow .3s .15s; }
+.serie-quizzo .qz-niveaux li b { font-size: calc(var(--m) * .56); font-weight: 900; line-height: 1; padding-top: .1em; }
+.serie-quizzo .qz-niveaux li span { font-size: clamp(15px, 1.25cqw, 19px); font-weight: 700; white-space: nowrap; padding-top: .14em; }
+.serie-quizzo .qz-niveaux li.qz-atteint { background: linear-gradient(#fff6, #fff0 46%) #ffcb6b; color: var(--choco); box-shadow: inset 0 0 0 3px #fff0c4, inset 0 -6px 12px #e8791a, 0 0 22px #ff9a1f88; }
+.serie-quizzo .qz-carte { --cl: calc(var(--m) * .84); position: absolute; left: calc(100% - var(--cl) * .42); bottom: calc(var(--niveau) * (var(--m) + 1cqh) - var(--m) * .06); width: var(--cl); height: calc(var(--cl) * 1.34); display: grid; place-items: center; padding-top: .14em; background: #fdf0d4; color: var(--terre); box-shadow: inset 0 0 0 3px #fdf0d4, inset 0 0 0 4px var(--terre), 0 8px 14px #000a; border-radius: 4px; font-style: normal; font-weight: 900; font-size: calc(var(--cl) * .66); line-height: 1; rotate: 7deg; }
+.serie-quizzo.anime .qz-carte { transition: bottom .55s cubic-bezier(.3, 1.5, .5, 1) .12s, rotate .55s .12s; }
+.serie-quizzo [data-etat="faux"] .qz-carte { rotate: -13deg; }
+
+/* Debout : le Q en haut, le pupitre en dessous, l'échelle couchée en bas */
+@container (max-aspect-ratio: 1/1) {
+  .serie-quizzo .qz-jeu { --haut: max(82px, 11.6cqh); --q: min(108cqw, 55cqh); --qx: 50cqw; --qy: calc(var(--haut) + var(--q) * .45); --b: calc(var(--q) * .38); }
+  .serie-quizzo .qz-titre { display: none; }
+  .serie-quizzo .qz-mur::after { background: radial-gradient(ellipse 330px 140px at 60px 20px, #1c0903e6, #1c0903b3 55%, transparent); }
+  /* sans titre à côté, le rang de la question s'écrit avec le chrono */
+  .serie-quizzo .qz-chrono { left: calc(var(--qx) - 7em); width: 14em; }
+  .serie-quizzo .qz-chrono[data-rang]:not([data-rang=""])::before { content: attr(data-rang) "\2003"; color: var(--creme); }
+  .serie-quizzo .qz-ordre { top: 98%; }
+  .serie-quizzo .qz-pupitre { --h: clamp(60px, 9cqh, 150px); left: 2.6cqw; right: 2.6cqw; top: calc(var(--qy) + var(--q) * .6); grid-template-columns: 1fr 1fr; gap: 1.3cqh 2cqw; }
+  .serie-quizzo .qz-jeu .qz-touche { border-width: 0 calc(var(--h) * .42); border-image-width: 0 calc(var(--h) * .42); }
+  .serie-quizzo .qz-touche b { margin-right: calc(var(--h) * -.3); width: calc(var(--h) * .42); height: calc(var(--h) * .42); font-size: calc(var(--h) * .24); }
+  .serie-quizzo .qz-touche span { margin: 0 calc(var(--h) * -.22) 0 calc(var(--h) * .36); font-size: max(16px, min(calc(var(--h) * .28), 3.8cqw)); }
+  .serie-quizzo .qz-niveaux { --m: max(40px, 5cqh); left: 4cqw; right: 4cqw; width: auto; bottom: 1.6cqh; }
+  .serie-quizzo .qz-niveaux p { max-width: none; margin: 0 0 calc(var(--m) * .62); font-size: max(15px, 2.4cqw); text-align: left; }
+  .serie-quizzo .qz-niveaux ol { flex-direction: row; gap: 1.4cqw; }
+  .serie-quizzo .qz-niveaux li { flex: 1; min-width: 0; grid-template-columns: auto; justify-content: center; padding: 0; }
+  .serie-quizzo .qz-niveaux li b { display: none; }
+  .serie-quizzo .qz-niveaux li span { font-size: max(15px, 2.6cqw); }
+  .serie-quizzo .qz-carte { --cl: calc(var(--m) * .6); left: calc((100% + 1.4cqw) / 5 * var(--niveau) + (100% - 5.6cqw) / 10 - var(--cl) / 2); bottom: calc(var(--m) * .82); }
+  .serie-quizzo.anime .qz-carte { transition: left .55s cubic-bezier(.3, 1.4, .5, 1) .12s, rotate .55s .12s; }
+}
+/* 4:5 : un peu d'air entre le pupitre et l'échelle */
+@container (min-aspect-ratio: 7/10) and (max-aspect-ratio: 1/1) {
+  .serie-quizzo .qz-pupitre { --h: clamp(60px, 8cqh, 140px); }
+}
+/* formats de publication (image fixe) : les consignes ne servent à rien */
+@container (min-width: 1050px) and (max-aspect-ratio: 1/1) {
+  .serie-quizzo .qz-jeu[data-etat="repos"] :is(.qz-suite, .qz-ordre) { visibility: hidden; }
+}
+@container (min-width: 900px) and (max-aspect-ratio: 3/5) {
+  .serie-quizzo .qz-jeu { --haut: 13cqh; --q: min(108cqw, 46cqh); }
+  .serie-quizzo .qz-pupitre { --h: 7.4cqh; }
+  .serie-quizzo .qz-niveaux { bottom: 13.4cqh; }
+}

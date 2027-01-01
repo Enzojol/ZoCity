@@ -1,0 +1,96 @@
+/* La démonstration PhotoZo : la page d'album, la lampe et la planche des prises */
+.serie-photozo .demo-photozo { position: absolute; inset: 0; background: var(--violet); font-family: inherit; }
+.serie-photozo .demo-photozo > canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; }
+.serie-photozo .ph-titre { position: absolute; z-index: 1; left: 290px; right: 21cqw; top: 20px; margin: 0; font-size: min(5.6cqw, 10cqh, (79cqw - 290px) / 10.7); line-height: 1; white-space: nowrap; text-align: right; pointer-events: none; text-shadow: 0 4px 22px #0d0520cc; }
+
+.serie-photozo .ph-lampe { position: absolute; z-index: 1; left: -28px; top: -28px; width: 56px; height: 56px; padding: 0; border: 2px solid var(--creme); border-radius: 50%; background: #180c3173; box-shadow: 0 0 0 2px var(--encre), 0 4px 16px #0006; cursor: grab; touch-action: none; }
+.serie-photozo .ph-lampe::after { content: ""; position: absolute; inset: 17px; border-radius: 50%; background: var(--creme); box-shadow: 0 0 14px 5px #ffd68a; }
+.serie-photozo .ph-lampe:active { cursor: grabbing; }
+.serie-photozo .demo-photozo button:focus-visible { outline: 3px solid #4fe3cf; outline-offset: 4px; }
+.serie-photozo .demo-photozo:not(.prete) .ph-lampe, .serie-photozo .demo-photozo:not(.prete) .ph-bas, .serie-photozo .demo-photozo:not(.prete) .ph-film { visibility: hidden; }
+.serie-photozo .ph-jouer:has(.ph-gestes .ph-prendre[hidden]) .ph-lampe { visibility: hidden; }
+
+/* Le film : une bande de négatif posée sur l'album, debout à l'écran, couchée en portrait */
+.serie-photozo .ph-film { list-style: none; margin: 0; position: absolute; z-index: 1; right: 2.6cqw; top: -5cqh; bottom: -5cqh; width: 16.4cqw; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 9px; rotate: 1.6deg; pointer-events: none; overflow: hidden;
+  background: linear-gradient(100deg, #0000 30%, #ffd9b01c 44%, #ffd9b005 52%, #0000 70%), #0d0616; box-shadow: 14px 20px 34px #05010e99, 3px 4px 0 #05010e66; }
+.serie-photozo .ph-film::before, .serie-photozo .ph-film::after { content: ""; position: absolute; top: 0; bottom: 0; width: 8px; background: repeating-linear-gradient(#5b3a93 0 11px, #0000 11px 20px); }
+.serie-photozo .ph-film::before { left: 5px; }
+.serie-photozo .ph-film::after { right: 5px; }
+.serie-photozo .ph-film li { position: relative; flex: none; width: calc(100% - 40px); aspect-ratio: 8 / 5; background: linear-gradient(120deg, #2c1a3d, #221233 60%, #2a1838); }
+.serie-photozo .ph-film li:first-child { margin-top: calc(5cqh + 4.4cqh); }
+.serie-photozo .ph-film li.prise { box-shadow: 0 0 0 3px var(--c); }
+.serie-photozo .ph-film canvas { display: block; width: 100%; height: 100%; }
+.serie-photozo .ph-film b { position: absolute; left: 0; bottom: 0; padding: 0 .42em .1em .3em; font: italic 700 24px/1.2 var(--titre); color: var(--creme); background: #0d0616d9; }
+.serie-photozo .ph-film .prise b { background: var(--c); color: var(--encre); }
+
+/* Ce qui se dit et ce qui se fait, écrit à même la toile */
+.serie-photozo .ph-bas { position: absolute; z-index: 1; left: 3cqw; right: 21cqw; bottom: 2.4cqh; min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 8px 2.4cqw; }
+.serie-photozo .ph-dit { margin: 0; flex: 1; max-width: 25em; font: 600 clamp(17px, 1.6cqw, 25px)/1.24 var(--titre); text-wrap: balance; text-shadow: 0 2px 12px #180c31; }
+.serie-photozo .ph-gestes { display: flex; gap: 4px 22px; align-items: center; }
+.serie-photozo .ph-gestes button { min-height: 48px; padding: 0 2px; border: 0; background: none; color: var(--creme); font: 600 16px/1.2 "Instrument Sans", system-ui, sans-serif; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; white-space: nowrap; cursor: pointer; text-shadow: 0 2px 10px #180c31; }
+.serie-photozo .ph-gestes .ph-prendre, .serie-photozo .ph-gestes .ph-plus { display: flex; align-items: center; gap: 12px; text-decoration: none; font: italic 700 25px/1 var(--titre); }
+.serie-photozo .ph-gestes button[hidden] { display: none; }
+/* un vrai déclencheur : bague claire, bouton rouge */
+.serie-photozo .ph-prendre::before, .serie-photozo .ph-plus::before { content: ""; width: 58px; height: 58px; border-radius: 50%; flex: none; background: radial-gradient(circle at 36% 28%, #ffb394, #0000 26%), radial-gradient(circle, #e8401c 34%, #b3260c 53%, #0000 54.5%), linear-gradient(140deg, #fff6e0, #b99f78 55%, #f4ead2); box-shadow: 0 6px 14px #05010eb3; transition: scale .12s; }
+.serie-photozo .ph-prendre:active::before, .serie-photozo .ph-plus:active::before { scale: .92; }
+.serie-photozo .ph-eclair { position: absolute; inset: 0; z-index: 2; background: #fffaf0; opacity: 0; pointer-events: none; }
+.serie-photozo .ph-flash .ph-eclair { animation: ph-eclair .42s ease-out; }
+@keyframes ph-eclair { 0% { opacity: .85; } 100% { opacity: 0; } }
+.serie-photozo .en-panne .ph-titre { white-space: normal; }
+
+
+@media (max-width: 719px), (max-aspect-ratio: 4/5) {
+  .serie-photozo .ph-titre { left: 5cqw; right: 5cqw; top: calc(var(--haut) + 12px); white-space: normal; text-align: left; font-size: min(10.6cqw, 6.2cqh); line-height: 1.04; text-wrap: balance; }
+  .serie-photozo .ph-film { --n4: max(4, var(--n, 3)); flex-direction: row; left: -4cqw; right: -4cqw; top: auto; bottom: 156px; width: auto; padding: 19px 6cqw; gap: 6px; rotate: -1.4deg; }
+  .serie-photozo .ph-film::before, .serie-photozo .ph-film::after { left: 0; right: 0; top: 5px; bottom: auto; width: auto; height: 8px; background: repeating-linear-gradient(90deg, #5b3a93 0 10px, #0000 10px 18px); }
+  .serie-photozo .ph-film::after { top: auto; bottom: 5px; }
+  .serie-photozo .ph-film li { width: calc((96cqw - 6px * var(--n4)) / var(--n4)); aspect-ratio: 6 / 5; }
+  .serie-photozo .ph-film li:first-child { margin-top: 0; }
+  .serie-photozo .ph-bas { left: 5cqw; right: 5cqw; bottom: 8px; height: 134px; flex-direction: column; align-items: stretch; justify-content: flex-start; }
+  .serie-photozo .ph-dit { flex: none; max-width: none; font-size: clamp(16px, 4.5cqw, 28px); }
+  .serie-photozo .ph-gestes { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: center; gap: 0 12px; margin-top: auto; }
+  .serie-photozo .ph-gestes .ph-prendre, .serie-photozo .ph-gestes .ph-plus { grid-row: span 2; white-space: normal; text-align: left; }
+  .serie-photozo .ph-plus { max-width: 158px; }
+  .serie-photozo .ph-garder, .serie-photozo .ph-plus ~ .ph-encore { justify-self: end; }
+  .serie-photozo .ph-gestes button { font-size: 15px; min-height: 44px; }
+  .serie-photozo .ph-gestes .ph-prendre, .serie-photozo .ph-gestes .ph-plus { font-size: 21px; gap: 9px; }
+  .serie-photozo .ph-prendre::before, .serie-photozo .ph-plus::before { width: 50px; height: 50px; }
+}
+/* Tablette : couchée, la phrase prend sa ligne ; debout, les gestes tiennent sur une seule */
+@media (min-aspect-ratio: 4/5) and (min-width: 720px) and (max-width: 1100px) {
+  .serie-photozo .ph-bas { flex-wrap: wrap; }
+  .serie-photozo .ph-dit { flex-basis: 100%; max-width: none; }
+}
+@media (min-width: 600px) and (max-aspect-ratio: 4/5) {
+  .serie-photozo .ph-dit { font-size: 28px; }
+  .serie-photozo .ph-gestes { display: flex; }
+  .serie-photozo .ph-plus { max-width: none; }
+}
+/* Grand portrait : tout grandit */
+@media (min-width: 900px) and (max-aspect-ratio: 4/5) {
+  .serie-photozo .ph-titre { font-size: min(8.4cqw, 9cqh); }
+  .serie-photozo .ph-film { padding-block: 34px; bottom: 190px; gap: 12px; }
+  .serie-photozo .ph-film::before, .serie-photozo .ph-film::after { top: 9px; height: 15px; background: repeating-linear-gradient(90deg, #5b3a93 0 20px, #0000 20px 36px); }
+  .serie-photozo .ph-film::after { top: auto; bottom: 9px; }
+  .serie-photozo .ph-film b { font-size: 46px; }
+  .serie-photozo .ph-film li.prise { box-shadow: 0 0 0 6px var(--c); }
+  .serie-photozo .ph-bas { height: 160px; bottom: 20px; }
+  .serie-photozo .ph-gestes button { font-size: 25px; min-height: 66px; }
+  .serie-photozo .ph-gestes .ph-prendre, .serie-photozo .ph-gestes .ph-plus { font-size: 38px; }
+  .serie-photozo .ph-dit { font-size: 34px; }
+  .serie-photozo .pose .ph-film { --n4: 3; bottom: 128px; }
+  .serie-photozo .pose .ph-bas { height: 92px; }
+}
+/* Story : la phrase au-dessus du film, le film dans le bas sans texte */
+@media (min-width: 900px) and (max-aspect-ratio: 3/5) {
+  .serie-photozo .ph-titre { font-size: 12.4cqw; }
+  .serie-photozo .ph-bas { bottom: 440px; }
+  .serie-photozo .pose .ph-bas { bottom: 404px; }
+  .serie-photozo .ph-film, .serie-photozo .pose .ph-film { bottom: 40px; }
+  .serie-photozo .pose .ph-film b { display: none; }
+}
+
+@media (max-width: 380px) {
+  .serie-photozo .ph-gestes .ph-prendre, .serie-photozo .ph-gestes .ph-plus { font-size: 17px; gap: 8px; }
+  .serie-photozo .ph-prendre::before, .serie-photozo .ph-plus::before { width: 44px; height: 44px; }
+}

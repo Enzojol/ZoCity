@@ -1,0 +1,95 @@
+/* Série PhotoZo. Mesures en cqw et cqh : la même composition sert à l'écran, au téléphone, en 4:5 et en 9:16. */
+@import url(../demos/photozo.css?v=9ad22a1a);
+
+.serie-photozo {
+  --violet: #3a2363; --nuit: #180c31; --creme: #ffe9c4; --papier: #f4ead2; --encre: #1b0f36;
+  --titre: "Bodoni Moda", "Didot", serif;
+  --haut: 88px; /* sous l'en-tête du site */
+  --pied: 0px;  /* marge sans texte en bas, pour la story */
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+.serie-photozo *, .serie-photozo *::before, .serie-photozo *::after { box-sizing: border-box; }
+.serie-photozo h2 { font-family: var(--titre); font-weight: 800; font-optical-sizing: auto; letter-spacing: -.028em; line-height: .96; }
+.serie-photozo .affiche { color: var(--creme); }
+.serie-photozo .affiche + .affiche { background: var(--violet); }
+
+/* D'une affiche à l'autre : le bord dentelé d'un vieux tirage */
+.serie-photozo .affiche + .affiche::before, .serie-photozo .affiche + .affiche::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 26px; pointer-events: none;
+  background: var(--papier);
+  --dent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26'%3E%3Cpath d='M0 26V8Q11 -5 22 8V26Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--dent) 0 0 / 22px 26px repeat-x; mask: var(--dent) 0 0 / 22px 26px repeat-x;
+}
+.serie-photozo .affiche + .affiche::after { background: #0d052066; z-index: -1; translate: 0 -7px; }
+.serie-photozo .affiche:not(.monte)::before, .serie-photozo .affiche:not(.monte)::after { visibility: hidden; }
+
+/* 1. Arrivée : la phrase à gauche du nom, la suite à sa droite */
+.serie-photozo .ph-arrivee .feuille { background: radial-gradient(ellipse 540px 250px at 60px 30px, #180c31f2, #180c31d0 48%, #180c3100), radial-gradient(ellipse 40cqw 48cqh at 0 100%, #180c31f2, #180c31b3 55%, #180c3100), radial-gradient(ellipse 48cqw 34cqh at 100% 100%, #180c31f7, #180c31c9 50%, #180c3100); }
+.serie-photozo .ph-phrase { position: absolute; left: 3cqw; bottom: calc(4.6cqh + var(--pied)); font-size: min(3.1cqw, 5.4cqh); }
+.serie-photozo .ph-phrase span { display: block; }
+.serie-photozo .ph-phrase em { display: block; margin-top: .12em; font-weight: 600; font-size: 1.04em; color: #fff6e3; }
+.serie-photozo .ph-ensuite { position: absolute; right: 3cqw; bottom: calc(4.6cqh + var(--pied)); max-width: 15em; text-align: right; text-shadow: 0 1px 10px #180c31, 0 0 26px #180c31; font: italic 600 min(1.75cqw, 3.1cqh)/1.25 var(--titre); }
+
+/* 3. La fin : la page en très grand, coupée en deux */
+.serie-photozo .fin-photozo { position: absolute; inset: 0; background: var(--violet); }
+.serie-photozo .fin-photozo canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.serie-photozo .ph-fin .feuille::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 540px 250px at 60px 20px, #180c31f7, #180c31c4 52%, #180c3100), radial-gradient(ellipse 24cqw 24cqh at 0 68%, #180c31c4, #180c3100), linear-gradient(#180c3100 46%, #180c31a6 62%, #180c31eb 80%, #180c31); pointer-events: none; }
+.serie-photozo .ph-avec, .serie-photozo .ph-sans { position: absolute; top: 4cqh; z-index: 1; font: italic 600 clamp(17px, 2cqw, 30px)/1 var(--titre); color: var(--encre); background: var(--papier); padding: .42em .8em .5em; box-shadow: 0 6px 14px #0d052055; pointer-events: none; transition: opacity .3s; }
+.serie-photozo .ph-avec { left: max(300px, 27cqw); rotate: -2.5deg; }
+.serie-photozo .ph-sans { right: 3cqw; rotate: 2deg; }
+.serie-photozo .ph-mot { position: absolute; z-index: 1; left: 3cqw; right: 3cqw; bottom: calc(3.6cqh + var(--pied)); display: grid; grid-template-columns: minmax(0, 1fr) min(410px, 34cqw); gap: 1.4cqh 3cqw; align-items: end; pointer-events: none; }
+.serie-photozo .ph-mot h2 { grid-column: 1 / -1; margin-bottom: 4.4cqh; font-size: min(13.4cqw, 22cqh); line-height: .86; white-space: nowrap; letter-spacing: -.038em; text-shadow: 0 8px 30px #0d0520aa; }
+.serie-photozo .ph-preuve { grid-column: 1; max-width: 29em; font: 500 clamp(16px, 1.55cqw, 23px)/1.34 var(--titre); text-wrap: balance; }
+.serie-photozo .ph-mesure { grid-column: 1; max-width: 29em; font-size: clamp(15px, 1.05cqw, 17px); line-height: 1.35; opacity: .86; }
+.serie-photozo .ph-mesure b { font: 800 1.5em/1 var(--titre); }
+/* Le cartel : une étiquette de tirage tenue par deux coins */
+.serie-photozo .cartel { --cartel: var(--encre); position: absolute; z-index: 1; right: 3cqw; bottom: calc(3.4cqh + var(--pied)); width: min(410px, 34cqw); padding: 16px 20px 12px; background: var(--papier); rotate: 1.2deg; box-shadow: 0 14px 30px #08031499; }
+.serie-photozo .cartel::before, .serie-photozo .cartel::after { content: ""; position: absolute; width: 34px; height: 34px; background: linear-gradient(225deg, #e4bd78, #b98d4f); }
+.serie-photozo .cartel::before { top: -6px; right: -6px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.serie-photozo .cartel::after { bottom: -6px; left: -6px; clip-path: polygon(0 0, 0 100%, 100% 100%); }
+
+/* Portrait */
+@media (max-width: 719px), (max-aspect-ratio: 4/5) {
+  .serie-photozo .ph-arrivee .feuille { background: radial-gradient(ellipse 480px 240px at 60px 30px, #180c31f5, #180c31d9 50%, #180c3100), linear-gradient(#180c3100 85%, #180c31d9 90%, #180c31f5); }
+  .serie-photozo .ph-phrase { left: 4cqw; right: 4cqw; bottom: calc(2.2cqh + var(--pied)); font-size: min(5.9cqw, 2.9cqh); line-height: 1.08; text-align: center; }
+  .serie-photozo .ph-phrase span { display: inline; }
+  .serie-photozo .ph-ensuite { display: none; }
+  .serie-photozo .ph-fin .feuille::after { background: radial-gradient(ellipse 460px 200px at 30px 10px, #180c31f5, #180c31b3 55%, #180c3100), linear-gradient(#180c3100 34%, #180c3199 45%, #180c31f2 60%, #180c31); }
+  .serie-photozo .ph-avec, .serie-photozo .ph-sans { top: 12.5cqh; font-size: clamp(16px, 4cqw, 34px); }
+  .serie-photozo .ph-avec { left: 5cqw; }
+  .serie-photozo .ph-sans { right: 5cqw; }
+  .serie-photozo .ph-mot { left: 6cqw; right: 6cqw; bottom: auto; top: 44cqh; display: block; text-align: center; }
+  .serie-photozo .ph-mot h2 { margin: 0; font-size: 19.2cqw; white-space: normal; line-height: .84; }
+  .serie-photozo .ph-preuve { margin: 2cqh auto 0; font-size: clamp(16px, 4.3cqw, 28px); }
+  .serie-photozo .ph-mesure { margin: 1.2cqh auto 0; font-size: clamp(15px, 3cqw, 20px); }
+  .serie-photozo .cartel { left: 5cqw; right: 5cqw; width: auto; bottom: calc(2.2cqh + var(--pied)); rotate: .5deg; padding: 12px 18px 8px; }
+}
+/* Story : rien à lire dans les 250 px du haut et du bas */
+@media (min-width: 900px) and (max-aspect-ratio: 3/5) {
+  .serie-photozo { --haut: 250px; --pied: 250px; }
+  .serie-photozo .ph-phrase { left: 50%; right: auto; bottom: 556px; translate: -50%; rotate: -1.4deg; white-space: nowrap; padding: .5em .9em .6em; font-size: 50px; color: var(--encre); background: var(--papier); box-shadow: 0 16px 30px #08031480; }
+  .serie-photozo .ph-phrase em { color: inherit; }
+  .serie-photozo .ph-arrivee .feuille { background: linear-gradient(#180c31f0, #180c31c4 90px, #180c3100 330px); }
+  .serie-photozo .ph-mot { top: 45cqh; }
+  .serie-photozo .ph-avec, .serie-photozo .ph-sans { top: 14cqh; }
+}
+/* Grand portrait (publication, tablette debout) : les prises plus grandes, la lettre aussi */
+@media (min-width: 900px) and (max-aspect-ratio: 4/5) {
+  .serie-photozo .cartel { zoom: 1.5; bottom: calc(var(--pied) / 1.5 + .9cqh); }
+}
+@media (min-width: 900px) and (max-aspect-ratio: 4/5) and (min-aspect-ratio: 3/5) {
+  .serie-photozo .ph-mot { top: 47cqh; }
+  .serie-photozo .ph-fin .feuille::after { background: radial-gradient(ellipse 460px 200px at 30px 10px, #180c31f5, #180c31b3 55%, #180c3100), linear-gradient(#180c3100 37%, #180c3199 49%, #180c31f2 65%, #180c31); }
+  .serie-photozo .ph-preuve { margin-top: 1cqh; }
+  .serie-photozo .ph-mesure { margin-top: .6cqh; }
+}
+/* Tablette couchée et écrans bas */
+@media (min-aspect-ratio: 4/5) and (max-height: 700px) {
+  .serie-photozo .ph-arrivee .feuille::after { content: ""; position: absolute; z-index: -1; inset: auto auto 0 0; width: 40cqw; height: 44cqh; background: radial-gradient(ellipse at 0 100%, #180c31cc 40%, #180c3100 72%); }
+  .serie-photozo .ph-mot h2 { font-size: min(11.4cqw, 18cqh); margin-bottom: 8.5cqh; }
+  .serie-photozo .ph-preuve { font-size: 15.5px; }
+  .serie-photozo .cartel { padding: 10px 16px 6px; }
+}
+
+@media (min-width: 720px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2), (min-width: 720px) and (max-height: 560px) { .serie-photozo .ph-mot h2 { margin-bottom: 14cqh; } }
+@media (min-width: 720px) and (max-height: 560px) { .serie-photozo .ph-mot h2 { margin-bottom: 25cqh; } }

@@ -1,0 +1,56 @@
+/* Le téléphone du contact. --objet : largeur de l'objet au repos ; --marge, --bas : place laissée à droite et dessous */
+.telephone{--objet:210px;--marge:clamp(18px,3.4vw,64px);--bas:32px;position:fixed;inset:0;z-index:6;padding:0 var(--marge) var(--bas) 0;overflow:hidden;pointer-events:none;color:#111;transition:transform .55s cubic-bezier(.5,0,.2,1),visibility 0s}
+.telephone.range{transform:translateY(calc(var(--objet)*1.4));visibility:hidden;transition:transform .45s cubic-bezier(.5,0,.8,.4),visibility 0s .45s}
+.telephone canvas{position:absolute;right:0;bottom:0;pointer-events:none}
+.telephone .appel{position:absolute;right:var(--marge);bottom:26px;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:#111;color:#fff;font:600 16px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;pointer-events:auto}
+.telephone .appel:focus-visible{outline:3px solid #111;outline-offset:4px}
+.telephone .socle,.telephone .cerne{display:none}
+.telephone.en3d .socle,.telephone.en3d .appel{display:block;position:absolute;inset:0;width:100%;height:100%;padding:0;border-radius:0;background:none;outline:0;pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.telephone.en3d .socle{cursor:pointer}
+.telephone.en3d.tenu .appel,.telephone.en3d.tenu .socle{cursor:grabbing}
+.telephone.en3d .appel span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.telephone .cerne{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:9;stroke-linejoin:round}
+.telephone .cerne path+path{stroke:#111;stroke-width:3}
+.telephone.en3d .appel:focus-visible~.cerne{display:block}
+
+/* Le mot reste lisible à côté de l'objet, et s'efface quand la bulle parle */
+.telephone .mot{display:none;position:absolute;right:calc(var(--marge) + var(--objet)*1.18);bottom:calc(var(--bas) - 14px);padding:14px 10px;font:600 16px/1.2 "Instrument Sans",system-ui,sans-serif;cursor:pointer;pointer-events:auto;transition:opacity .15s}
+.telephone.en3d .mot{display:block}
+.telephone.decroche .mot,.telephone.tenu .mot{opacity:0;pointer-events:none}
+
+/* La bulle : encre noire sur blanc, trait épais. .bulle est placée par le script, .corps grandit. */
+.telephone .bulle{position:absolute;right:0;bottom:0;width:max-content;max-width:calc(100vw - 28px);visibility:hidden;pointer-events:auto}
+.telephone .corps{position:relative;padding:14px 26px;background:#fff;border:3px solid #111;border-radius:30px;transform-origin:100% 100%}
+.telephone .queue{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;fill:#fff}
+.telephone .queue path+path{fill:none;stroke:#111;stroke-width:3;stroke-linejoin:round}
+.telephone .bulle,.telephone .queue{transition:visibility 0s .12s}
+.telephone .corps,.telephone .queue{opacity:0;scale:.85}
+.telephone .corps{transition:scale .12s ease-in,opacity .12s}
+.telephone .queue{transition:scale .12s ease-in,opacity .12s,visibility 0s .12s}
+.telephone.decroche .bulle,.telephone.decroche .queue{visibility:visible}
+.telephone.decroche .corps,.telephone.decroche .queue{opacity:1;scale:1;transition:scale .22s cubic-bezier(.3,1.6,.5,1),opacity .1s,visibility 0s}
+.telephone.decroche .bulle{transition:none}
+.telephone .bulle ul{list-style:none;margin:0;padding:0}
+.telephone .bulle a{display:flex;flex-direction:column;justify-content:center;min-height:48px;margin:0 -10px;padding:0 10px;border-radius:12px;color:#111;font:400 25px/1.1 var(--gros,"Dela Gothic One","Arial Black",sans-serif);text-decoration:none}
+.telephone .bulle small{margin:4px 0 6px;font:500 16px/1.2 "Instrument Sans",system-ui,sans-serif}
+@media(hover:hover){.telephone .bulle a:hover span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}}
+.telephone.neuve .bulle a{pointer-events:none}
+.telephone .bulle a:focus-visible{outline:3px solid #111;outline-offset:-1px}
+.telephone .bulle p{position:absolute;right:26px;top:24px;margin:0;color:#111;font:600 16px/1.2 "Instrument Sans",system-ui,sans-serif;pointer-events:none}
+.telephone:not(.en3d) .bulle{transform:translate(calc(var(--marge)*-1),-96px)}
+.telephone:not(.en3d) .queue{display:none}
+
+@media(max-width:719px),(max-aspect-ratio:4/5){
+ .telephone{--objet:130px;--marge:14px;--bas:26px}
+ .telephone .appel{bottom:22px}
+ .telephone .mot{right:var(--marge);bottom:calc(var(--bas) + var(--objet)*.8)}
+ .telephone .corps{padding:8px 20px;border-radius:26px}
+ .telephone .bulle a{min-height:44px;font-size:22px}
+ .telephone .bulle p{right:20px;top:16px}
+}
+@media(max-height:560px) and (min-width:720px){.telephone{--objet:130px;--bas:14px}}
+@media(prefers-reduced-motion:reduce){.telephone,.telephone *,.telephone.range{transition:none!important}}
+
+@media(max-width:1180px) and (min-aspect-ratio:4/5){body:not(.ouvert) .telephone .mot{visibility:hidden}}
+@media(min-width:720px) and (max-width:820px) and (min-aspect-ratio:4/5) and (min-height:561px){.telephone{--objet:130px}}
+@media(max-width:719px) and (max-height:720px){.telephone .mot{visibility:hidden}}

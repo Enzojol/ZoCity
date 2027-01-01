@@ -1,0 +1,162 @@
+/* Série ZoCity : affiches de voyage et cartes postales. Mesures en cqw et cqh, comme les autres séries. */
+@import url(../demos/zocity.css?v=aa5ebd5e);
+
+.serie-zocity {
+  --nuit: #2b0f3a; --creme: #fff4e2; --corail: #ff6a4a; --soleil: #ffd166;
+  --tete: 88px; /* hauteur gardée calme pour l'en-tête du site */
+  --bas: 0px;   /* hauteur gardée sans texte en bas (story) */
+  font-family: "Jost", sans-serif; color: var(--nuit);
+}
+.serie-zocity .affiche { position: sticky; top: 0; height: 100svh; background: var(--fond); }
+.serie-zocity :is(h2, p) { margin: 0; }
+.serie-zocity .zo-titre { font: 400 var(--t)/.94 "Shrikhand", serif; letter-spacing: -.01em; }
+.serie-zocity .zo-titre span { white-space: nowrap; }
+.serie-zocity .zo-texte { font-size: clamp(17px, 1.55cqw, 24px); line-height: 1.3; font-weight: 600; text-wrap: pretty; }
+.serie-zocity .zo-fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Bord dentelé de carte postale : il dépasse au-dessus de la feuille et rentre quand elle est en place */
+.serie-zocity .affiche + .affiche::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 22px; background: var(--creme);
+  -webkit-mask: radial-gradient(circle at 50% 0, #0000 7px, #000 7.6px) 50% 0 / 24px 100%; mask: radial-gradient(circle at 50% 0, #0000 7px, #000 7.6px) 50% 0 / 24px 100%; }
+.serie-zocity .affiche:not(.monte)::before { translate: 0 23px; }
+.serie-zocity.anime .affiche::before { transition: translate .25s cubic-bezier(.2, .8, .2, 1); }
+
+/* Un nuage clair sous l'en-tête et sous la phrase */
+.serie-zocity .zo-arrivee .feuille::before { content: ""; position: absolute; inset: 0; background: radial-gradient(34cqw 26cqh at 6% 4%, #ffdcd2b3, #ffdcd200), radial-gradient(30cqw 34cqh at 84% 20%, #ffdcd2a6, #ffdcd200); }
+/* 1. Arrivée : un drapeau par section. --u vaut un pixel du décor, que le site peint en « cover » */
+.serie-zocity .zo-drapeaux { --u: max(100cqw / 1920, 100cqh / 1080); }
+.serie-zocity .zo-drapeaux i { position: absolute; left: calc(50cqw + var(--x) * var(--u)); top: calc(50cqh + var(--y) * var(--u)); width: 0; font-style: normal; }
+.serie-zocity .zo-drapeaux i::before { content: ""; position: absolute; left: -1.5px; bottom: 0; width: 3px; height: calc(var(--h) * var(--u)); background: var(--creme); box-shadow: 1px 0 0 #2b0f3a80; }
+.serie-zocity .zo-drapeaux b { position: absolute; left: 1px; bottom: calc(var(--h) * var(--u) - 1.5em); white-space: nowrap; font: 700 clamp(15px, 1.35cqw, 21px)/1.5 "Jost", sans-serif; padding: 0 1.05em 0 .55em; background: var(--c); color: #fff; clip-path: polygon(0 0, 100% 0, calc(100% - .55em) 50%, 100% 100%, 0 100%); }
+.serie-zocity .zo-drapeaux .zo-gauche b { left: auto; right: 1px; padding: 0 .55em 0 1.05em; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, .55em 50%); }
+.serie-zocity .zo-drapeaux .zo-clair b { color: var(--nuit); }
+.serie-zocity.anime .zo-drapeaux i { transform-origin: 50% 0; animation: zo-planter .55s cubic-bezier(.3, 1.5, .5, 1) calc(.5s + var(--i) * .09s) both; }
+@keyframes zo-planter { from { transform: translateY(-70px) scaleY(.3); opacity: 0; } }
+.serie-zocity .zo-bloc { position: absolute; left: 67.5cqw; top: 7cqh; }
+.serie-zocity .zo-arrivee .zo-titre { --t: min(4.7cqw, 8.6cqh); }
+.serie-zocity .zo-arrivee .zo-titre span { display: block; }
+.serie-zocity .zo-arrivee .zo-texte { margin-top: .7em; width: 11em; font-size: clamp(18px, 1.75cqw, 27px); }
+
+/* 2. Affiche de voyage : le mot passe derrière la poste et les palmiers */
+.serie-zocity .zo-poste { --fond: linear-gradient(#ff7a55, #ff9a68 34%, #ffc98a 62%, #ffe3b0 76%); }
+.serie-zocity .zo-poste .feuille > * { --iw: max(100cqw, 153cqh); }
+.serie-zocity .zo-poste img { position: absolute; left: 50%; bottom: 0; width: var(--iw); height: auto; max-width: none; translate: -50% 0; }
+.serie-zocity .zo-soleil { position: absolute; left: 50%; bottom: calc(var(--iw) * .165); width: calc(var(--iw) * .46); aspect-ratio: 1; translate: -56% 0; border-radius: 50%; background: linear-gradient(#fff3c4 20%, #ffe08a 70%, #ffc27a); }
+.serie-zocity .zo-poste .zo-titre { --t: 23.4cqw; position: absolute; left: 50%; bottom: calc(var(--iw) * .283); translate: -52% 0; line-height: .8; }
+.serie-zocity .zo-poste .zo-texte { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.4cqh 3cqw 2.8cqh; background: var(--nuit); color: var(--creme); text-align: center; }
+.serie-zocity .zo-poste .feuille::after { content: ""; position: absolute; left: 0; top: 0; width: 330px; height: 130px; background: radial-gradient(ellipse at 0 0, #ff8159 40%, #ff815900 72%); }
+
+/* 3. La maquette dans la main */
+.serie-zocity .zo-main { --fond: linear-gradient(#24176b, #6b2a93 34%, #d8488f 66%, #ff8f6b 92%); }
+.serie-zocity .zo-main .demo { position: absolute; inset: 0; }
+.serie-zocity .zo-main .zo-titre { --t: min(6.4cqw, 12.5cqh); color: var(--creme); position: absolute; left: 0; right: 3cqw; top: 5cqh; text-align: right; transition: opacity .3s, translate .5s cubic-bezier(.2, .8, .2, 1); }
+.serie-zocity .zd-ouvert .zo-titre { opacity: 0; translate: 0 -4cqh; }
+
+/* 4. La lumière est peinte */
+.serie-zocity .zo-peinte { --fond: #ece5dc; }
+/* Le plâtre pâlit sous le titre */
+.serie-zocity .zo-peinte .feuille::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; width: 56cqw; height: 52cqh; background: radial-gradient(ellipse 40cqw 34cqh at 13cqw 22cqh, #ece5dcf2 40%, #ece5dc00 100%); }
+.serie-zocity .zo-peinte .feuille > :is(h2, p) { z-index: 2; }
+.serie-zocity .zo-peinte .zo-titre { --t: min(7.3cqw, 13cqh); position: absolute; left: 3cqw; top: max(14cqh, 108px); }
+.serie-zocity .zo-peinte .zo-titre span { display: block; color: #d8385e; }
+.serie-zocity .zo-peinte .zo-texte { position: absolute; right: 0; bottom: 0; width: 24em; padding: 1em 1.4em 1.1em; background: #ece5dc; }
+
+/* 5. Trois essais */
+.serie-zocity .zo-essais { --fond: linear-gradient(#ee8d95 40%, #f78683 70%); }
+.serie-zocity .zo-essais .zo-fond { object-position: 50% 18%; }
+.serie-zocity .zo-essais .zo-titre { --t: min(9.8cqw, 15cqh); position: absolute; left: 2.6cqw; bottom: 2.6cqh; }
+.serie-zocity .zo-essais .zo-texte { position: absolute; right: 3cqw; bottom: 5cqh; width: 17em; }
+/* Feuille basse : le titre se range à droite de la première date */
+@container (min-aspect-ratio: 1.8) {
+  .serie-zocity .zo-essais .zo-titre { --t: min(6.1cqw, 13.6cqh); left: 22.6cqw; }
+  .serie-zocity .zo-essais .zo-texte { width: 20.4em; bottom: 3.6cqh; }
+}
+
+/* 6. La baie, la nuit. Debout, une autre image se coupe en neuf cases égales : « port » puis « folio » */
+.serie-zocity .zo-fin { --fond: #0c0320; --cartel: var(--creme); }
+.serie-zocity .zo-baie { position: absolute; left: 0; width: 100cqw; aspect-ratio: 1.6; top: min(0px, 57cqh - 37.2cqw); background: url(zocity/baie.webp) 0 0 / 100% 100%; -webkit-mask: linear-gradient(#000 84%, #0000); mask: linear-gradient(#000 84%, #0000); }
+.serie-zocity .zo-fin .feuille::after { content: ""; position: absolute; inset: 66% 0 0; background: linear-gradient(#0c032000, #0c0320d9 60%); }
+.serie-zocity .zo-rue { display: none; }
+.serie-zocity .zo-bas { position: absolute; left: 3cqw; right: 3cqw; bottom: 3cqh; z-index: 1; color: var(--creme); display: flex; justify-content: space-between; align-items: end; gap: 4cqw; }
+.serie-zocity .zo-poids b { display: block; font: 400 min(7cqw, 12cqh)/.86 "Shrikhand", serif; color: var(--soleil); white-space: nowrap; }
+.serie-zocity .zo-poids span { display: block; font-size: clamp(17px, 1.45cqw, 22px); line-height: 1.3; font-weight: 600; max-width: 25em; margin-top: .7em; }
+
+/* Feuilles debout : téléphone, 4:5, 9:16 */
+@container (max-aspect-ratio: 1/1) {
+  .serie-zocity .zo-texte { font-size: clamp(17px, 2.9cqw, 32px); }
+  .serie-zocity .zo-arrivee .zo-drapeaux b { font-size: clamp(16px, 2.6cqw, 28px); }
+  .serie-zocity .zo-drapeaux i:is(:nth-child(1), :nth-child(4), :nth-child(5)) { display: none; }
+  /* Gymzo flotte à gauche, Centres d'intérêt à droite : les noms restent dans la feuille */
+  .serie-zocity .zo-drapeaux i:nth-child(7) b { left: auto; right: 1px; padding: 0 .55em 0 1.05em; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, .55em 50%); }
+  .serie-zocity .zo-drapeaux i:nth-child(6) b { right: auto; left: 1px; padding: 0 1.05em 0 .55em; clip-path: polygon(0 0, 100% 0, calc(100% - .55em) 50%, 100% 100%, 0 100%); }
+  .serie-zocity .zo-arrivee .feuille::before { inset: 70% 0 0; background: linear-gradient(#2b0f3a00, #2b0f3ae6 46%); }
+  .serie-zocity .zo-bloc { left: 5cqw; right: 5cqw; top: auto; bottom: calc(2cqh + var(--bas)); color: var(--creme); }
+  .serie-zocity .zo-arrivee .zo-titre { --t: min(8.9cqw, 8cqh); }
+  .serie-zocity .zo-arrivee .zo-titre span { display: inline; }
+  .serie-zocity .zo-arrivee .zo-titre span:first-child::after { content: "\a"; white-space: pre; }
+  .serie-zocity .zo-arrivee .zo-texte { width: auto; font-size: clamp(17px, 3.1cqw, 34px); }
+
+  .serie-zocity .zo-poste .feuille > * { --iw: max(212cqw, 120cqh); --sol: 9cqh; }
+  .serie-zocity .zo-poste .zo-texte { padding: 2cqh 5cqw calc(2.4cqh + var(--bas)); text-align: left; }
+  .serie-zocity .zo-poste img { bottom: var(--sol); translate: -49.2% 0; }
+  .serie-zocity .zo-poste .feuille::after { display: none; }
+  .serie-zocity .zo-poste .zo-titre { bottom: calc(var(--sol) + var(--iw) * .312); }
+  .serie-zocity .zo-poste .zo-soleil { bottom: calc(var(--sol) + var(--iw) * .165); }
+
+  .serie-zocity .zo-peinte .zo-fond { object-position: 20% 50%; }
+  .serie-zocity .zo-peinte .feuille::before { display: none; }
+  .serie-zocity .zo-peinte .zo-titre { --t: min(11.6cqw, 8.4cqh); left: 5cqw; top: calc(var(--tete) + 1.4cqh); }
+  .serie-zocity .zo-peinte .zo-texte { left: 0; right: 0; bottom: 0; width: auto; padding: 2.2cqh 5cqw calc(2.4cqh + var(--bas)); background: #ece5dc; }
+
+  .serie-zocity .zo-essais .zo-titre { --t: min(14.6cqw, 7.6cqh); left: 5cqw; top: calc(var(--tete) + 1.4cqh); bottom: auto; width: 3.2em; }
+  .serie-zocity .zo-essais .zo-texte { left: 5cqw; right: 5cqw; bottom: calc(2.4cqh + var(--bas)); width: auto; }
+
+
+  .serie-zocity .zo-baie { display: none; }
+  .serie-zocity .zo-rue { display: grid; position: absolute; left: 0; right: 0; --w: 25cqw; top: calc(var(--tete) + 1cqh); grid-template-columns: repeat(20, 1fr); grid-template-rows: 46cqw calc(32cqw + var(--ecart, 0cqh)); }
+  .serie-zocity .zo-rue::before { content: ""; position: absolute; left: 13cqw; top: -7cqw; width: 58cqw; height: 58cqw; border-radius: 50%; background: linear-gradient(#ff7a4a, #c2267a 88%); }
+  .serie-zocity .zo-rue i { position: relative; height: calc(var(--w) * 3.15); background: url(zocity/quai.webp) calc(var(--i) * 12.5%) 0 / 900% 100%; -webkit-mask: linear-gradient(#000 84%, #0000); mask: linear-gradient(#000 84%, #0000); grid-column: span 5; align-self: end; margin-bottom: calc(var(--w) * -.85); }
+  .serie-zocity .zo-rue i:nth-child(n + 5) { --w: 20cqw; grid-column: span 4; }
+  .serie-zocity .zo-bas { left: 5cqw; right: 5cqw; bottom: calc(1.4cqh + var(--bas)); flex-direction: column; align-items: start; gap: 1.6cqh; }
+  .serie-zocity .zo-poids b { font-size: min(21cqw, 9cqh); }
+  .serie-zocity .zo-poids span { font-size: clamp(16px, 2.7cqw, 29px); margin-top: .4em; }
+
+  .serie-zocity .zo-main .zo-titre { --t: min(13.4cqw, 9cqh); left: 5cqw; right: auto; top: calc(var(--tete) + 1cqh); text-align: left; }
+}
+@container (max-aspect-ratio: 1/2) { .serie-zocity .zo-drapeaux i:nth-child(2) { display: none; } }
+/* Le fond est hors du conteneur : il se règle sur la fenêtre */
+@media (max-aspect-ratio: 1/1) { .serie-zocity .zo-fin { --quai: calc(88px + 8svh + 77vw); --fond: linear-gradient(#17104f, #4a1f86 calc(var(--quai) * .62), #a8388c var(--quai), #32104a var(--quai), #190b2c 88%); } }
+@media (max-aspect-ratio: 4/5) and (min-width: 900px) { .serie-zocity .zo-fin { --quai: calc(1.4svh + 76vw); } }
+@media (max-aspect-ratio: 3/5) and (min-width: 900px) { .serie-zocity .zo-fin { --quai: calc(11.6svh + 76vw); } }
+/* 4:5 et story : ni en-tête, ni petites tailles */
+@container (max-aspect-ratio: 1/1) and (min-width: 900px) { .serie-zocity .feuille > * { --tete: 3cqh; } }
+@container (max-aspect-ratio: 3/5) and (min-width: 900px) { .serie-zocity .feuille > * { --tete: 13.2cqh; --bas: 13.2cqh; } }
+@container (max-aspect-ratio: 1/1) and (min-width: 900px) {
+  .serie-zocity .zo-texte, .serie-zocity .zo-arrivee .zo-texte { font-size: 3.4cqw; }
+  .serie-zocity .zo-poids span { font-size: 3.1cqw; }
+  .serie-zocity .zo-poids b { font-size: 11.5cqw; }
+  .serie-zocity .zo-rue { top: calc(var(--tete) - 1.6cqh); grid-template-rows: 45cqw 31cqw; }
+  .serie-zocity .zo-main .zo-titre { --t: 9.6cqw; opacity: 1; translate: none; }
+  .serie-zocity .zd-ouvert .zd::after { opacity: 0; }
+  .serie-zocity .zd-plan:not(:focus-within) { opacity: 0; pointer-events: none; }
+  .serie-zocity .zo-peinte .zo-titre { --t: 9.4cqw; }
+  .serie-zocity .zo-essais .zo-titre { --t: 13cqw; }
+  .serie-zocity .zo-essais .zo-fond { object-position: 50% 16%; }
+  .serie-zocity .zo-essais .zo-texte { font-size: 3cqw; }
+  .serie-zocity .zo-fin .cartel { zoom: 1.75; }
+}
+/* En story, les images remontent pour laisser le texte seul */
+@container (max-aspect-ratio: 3/5) and (min-width: 900px) {
+  .serie-zocity .zo-arrivee .feuille::before { inset: 57% 0 0; }
+  .serie-zocity .zo-peinte .zo-fond { height: 83cqh; }
+  .serie-zocity .zo-essais .zo-fond { top: 5.6cqh; height: 86cqh; -webkit-mask: linear-gradient(#0000, #000 6%, #000 86%, #0000); mask: linear-gradient(#0000, #000 6%, #000 86%, #0000); }
+  .serie-zocity .zo-essais .zo-titre { --t: 11.4cqw; top: var(--tete); }
+  .serie-zocity .zo-poste .feuille > * { --sol: 17cqh; }
+  .serie-zocity .zo-poids b { font-size: 16cqw; }
+}
+/* Au téléphone, la ville descend sous l'en-tête */
+@container (max-width: 719px) {
+  .serie-zocity .zo-rue { --ecart: 7cqh; }
+  .serie-zocity .zo-rue::before { top: 0; width: 51cqw; height: 51cqw; }
+  .serie-zocity .zo-essais .zo-fond { top: 5cqh; height: 95cqh; -webkit-mask: linear-gradient(#0000, #000 3cqh); mask: linear-gradient(#0000, #000 3cqh); }
+}
+@media (min-width: 720px) and (max-height: 560px) { .serie-zocity .zo-essais .zo-titre { --t: 7.6cqw; } }

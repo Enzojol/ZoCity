@@ -1,0 +1,29 @@
+/* Les deux démonstrations Canstack : la chambre et les sons */
+.serie-canstack :is(.demo-canstack, .demo-canstack-sons) { position: absolute; inset: 0; }
+.serie-canstack :is(.demo-canstack, .demo-canstack-sons) canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .4s; touch-action: pan-y; }
+.serie-canstack .prete canvas { opacity: 1; }
+.serie-canstack .tient { cursor: grabbing; }
+.serie-canstack .cs-tableau { position: absolute; right: 3.4cqw; bottom: 4cqh; display: grid; grid-template: 1fr auto auto / auto auto min(17cqw, 29cqh); gap: 10px; }
+.serie-canstack .cs-plus { position: relative; grid-area: 1 / 3 / 4; width: 100%; aspect-ratio: 1; margin-left: 6px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; }
+.serie-canstack .cs-plus img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.serie-canstack .cs-plus img + img, .serie-canstack .cs-plus.enfonce img { opacity: 0; }
+.serie-canstack .cs-plus.enfonce img + img { opacity: 1; }
+/* L'afficheur du distributeur : la case, puis la boisson qui vient de tomber */
+.serie-canstack .cs-plaque { grid-area: 2 / 1 / 3 / 3; display: flex; min-height: 50px; background: #12183a; color: #fff1d8; font: 500 18px/1.1 var(--texte); box-shadow: 0 0 0 3px #1b1016; }
+.serie-canstack .cs-plaque b { display: grid; place-items: center; background: #ffc53d; color: #1b1016; font: 800 32px/1 var(--haut); width: 56px; flex: none; }
+.serie-canstack .cs-plaque span { padding: 6px 12px; align-self: center; }
+.serie-canstack .cs-plaque strong { font: 800 24px/1 var(--haut); text-transform: uppercase; display: block; }
+.serie-canstack .cs-touche { grid-row: 3; min-height: 46px; padding: 0 18px; border: 0; background: linear-gradient(#fff3df, #dcc7a6); color: #1b1016; font: 700 17px/1 var(--texte); cursor: pointer; touch-action: manipulation; clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px); }
+.serie-canstack .cs-touche:active { background: #c9b28e; }
+.serie-canstack .cs-mots button { position: absolute; background: none; border: 0; padding: 0; cursor: pointer; }
+.serie-canstack .cs-plus:focus-visible { outline: 4px solid #fff; outline-offset: 2px; }
+.serie-canstack .cs-touche:focus-visible { background: #ffc53d; outline: 4px solid #1b1016; outline-offset: -7px; }
+.serie-canstack .cs-mots button:focus-visible { outline: 5px solid #fff; outline-offset: -5px; }
+@media (max-width: 719px), (max-aspect-ratio: 4/5) {
+  .serie-canstack .cs-tableau { left: 5cqw; right: 5cqw; bottom: 2.4cqh; grid-template-columns: auto minmax(0, 1fr) min(31cqw, 19cqh); }
+  .serie-canstack .cs-touche { padding: 0 11px; font-size: 16px; }
+}
+@media (min-width: 1060px) and (max-aspect-ratio: 4/5) {
+  .serie-canstack .cs-tableau { --z: 1.9; zoom: var(--z); left: calc(5cqw / var(--z)); right: calc(3cqw / var(--z)); bottom: calc((3.4cqh + var(--bas)) / var(--z)); grid-template-columns: 1fr 0 14cqw; }
+  .serie-canstack :is(.cs-plaque, .cs-touche) { display: none; }
+}
