@@ -60,6 +60,22 @@ describe('démonstration Hivezo', () => {
     expect(h.cases[2].dataset.etat).toBe('fait')
   })
 
+  it('ne laisse rien poser sur le chemin du chevalier en marche', async () => {
+    const h = await monter()
+    h.avancer()
+    await h.derouler(4000)
+    h.avancer()
+    await h.derouler(4000)
+    h.avancer()
+    await h.derouler(120)
+    const visee = h.cases.findIndex((c, i) => i > 2 && c.dataset.etat === 'pose')
+    expect(visee).toBeGreaterThan(3)
+    for (let i = 3; i < visee; i++) expect(h.cases[i].disabled).toBe(true)
+    expect(h.cases[visee + 1].disabled).toBe(false)
+    await h.derouler(4000)
+    expect(h.cases[visee].dataset.etat).toBe('fait')
+  })
+
   it('avance sur l’image fixe quand le navigateur n’a pas WebGL', async () => {
     const h = await monter({ webgl: false })
     expect(h.el.classList.contains('hv-fixe')).toBe(true)

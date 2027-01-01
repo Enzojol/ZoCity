@@ -75,7 +75,7 @@ export function monter(el, { calme = false } = {}) {
     boutons.forEach((b, i) => {
       const c = cases[i], h = `${HEURES[i]} h`;
       b.lastElementChild.textContent = c.t ? TYPES[c.t] : ''; b.dataset.etat = c.fait ? 'fait' : c.t ? 'pose' : i <= ou ? 'passe' : 'libre';
-      b.disabled = i <= ou || i === cible; b.setAttribute('aria-label', c.fait ? `${h}, ${TYPES[c.t]}, c’est fait` : c.t ? `${h}, ${TYPES[c.t]}. Retirer` : `${h}, libre. Poser : ${TYPES[type]}`);
+      b.disabled = i <= Math.max(ou, cible); b.setAttribute('aria-label', c.fait ? `${h}, ${TYPES[c.t]}, c’est fait` : c.t ? `${h}, ${TYPES[c.t]}. Retirer` : `${h}, libre. Poser : ${TYPES[type]}`);
     });
     choix.forEach(b => b.setAttribute('aria-pressed', b.dataset.t === type));
     const s = suivant(); fini = s < 0 && cases.some(c => c.fait);
@@ -105,7 +105,7 @@ export function monter(el, { calme = false } = {}) {
     if (occupe) { file = Math.min(file + 1, 3); return; }
     const but = suivant(); if (but < 0) return recommencer();
     occupe = true; const c = cases[but], p = place(but);
-    cible = but; maj(); /* la case visée reste telle quelle jusqu'au coup */
+    cible = but; maj(); /* la case visée et celles du chemin restent telles quelles jusqu'au coup */
     const marcher = async (x, v = 7.5) => { const x0 = heros.x, l = Math.abs(x - x0); if (l < .02) return; await anime(Math.min(900, l / v * 1000), u => { const e = u < .5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2; heros.x = x0 + (x - x0) * e; heros.pose = 'marche'; heros.f = Math.floor(Math.abs(heros.x - x0) * 3.4) % 6; if (u === 1) heros.f = 0; }); };
     while (heros.rang < p.rang) { await marcher(cols() * CASE + .4, 11); heros.rang++; heros.x = -1.6; }
     await marcher(p.x + .42); ou = but - 1;
@@ -125,7 +125,7 @@ export function monter(el, { calme = false } = {}) {
   let geste = null, muet = 0;
   const lever = () => { if (geste.leve) return; geste.leve = true; if (fini) neuf(); type = geste.t; if (geste.de >= 0) retirer(geste.de); maj(); geste.ombre = Object.assign(new Image(), { src: img(`bete-${geste.t}`), className: 'hv-prise', alt: '' }); el.append(geste.ombre); el.classList.add('hv-tient'); bouger(geste.x, geste.y); };
   const bouger = (x, y) => { const r = el.getBoundingClientRect(); geste.ombre.style.transform = `translate(${x - r.left}px,${y - r.top}px)`; const v = viser(x, y); if (v !== apercu) { apercu = v; veille(); } };
-  const lacher = annule => { if (!geste) return; clearTimeout(geste.attente); if (geste.leve) { muet = performance.now(); if (!annule && apercu >= 0) poser(apercu, geste.t); geste.ombre.remove(); el.classList.remove('hv-tient'); apercu = -1; veille(); } geste = null; };
+  const lacher = annule => { if (!geste) return; clearTimeout(geste.attente); if (geste.leve) { muet = performance.now(); if (!annule && apercu >= 0 && !boutons[apercu].disabled) poser(apercu, geste.t); geste.ombre.remove(); el.classList.remove('hv-tient'); apercu = -1; veille(); } geste = null; };
   ecoute(el, 'pointerdown', e => {
     if (e.button || geste) return; const b = e.target.closest('.hv-choix button, .hv-cases button'); if (!b) return;
     const i = b.dataset.i === undefined ? -1 : +b.dataset.i, t = i < 0 ? b.dataset.t : cases[i].t; if (!t || (i >= 0 && b.disabled)) return;
