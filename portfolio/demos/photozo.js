@@ -439,7 +439,7 @@ export function monter(el, { calme = false } = {}) {
     feuille.classList.remove('ph-flash'); void el.offsetWidth; if (!calme) feuille.classList.add('ph-flash');
     peindre();
     const n = prises.length;
-    if (n < attendues) dire(n === 1 ? 'Le pointillé garde la place du reflet. Déplacez la lampe, puis reprenez.' : 'Encore une prise, avec le reflet ailleurs.', ['prendre', 'encore']);
+    if (n < attendues) dire(n === 1 ? 'Le pointillé garde la place du reflet. Déplacez la lampe, puis reprenez.' : 'Encore une prise, avec le reflet ailleurs.', enSerie ? ['encore'] : ['prendre', 'encore']);
     else fusionner();
   }
 
@@ -543,7 +543,7 @@ export function monter(el, { calme = false } = {}) {
     ev.preventDefault();
     placer(...point({ u: vise.u + d[0], v: vise.v + d[1] }));
   });
-  gestes.prendre.addEventListener('click', prendre);
+  gestes.prendre.addEventListener('click', () => { if (!enSerie) prendre(); });
   gestes.auto.addEventListener('click', auto);
   gestes.encore.addEventListener('click', () => { recommencer(); bouton.focus({ preventScroll: true }); });
   gestes.garder.addEventListener('click', decouper);

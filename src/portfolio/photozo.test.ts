@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Noeud, horloge, module_, navigateur } from './faux-dom'
 
 /** La série complète ; `visiteur` agit sur l'album avant chaque pas de 100 ms. Rend les lampes des prises, en pixels. */
-async function serie(visiteur: (toile: Noeud) => void) {
+async function serie(visiteur: (toile: Noeud, q: (s: string) => Noeud) => void) {
   navigateur()
   const temps = horloge()
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
@@ -52,7 +52,7 @@ async function serie(visiteur: (toile: Noeud) => void) {
   await temps.derouler(80)
   q('.ph-auto').emettre('click')
   for (let i = 0; i < 20; i++) {
-    visiteur(toile)
+    visiteur(toile, q)
     await vi.advanceTimersByTimeAsync(100)
     await temps.derouler(80)
   }
@@ -81,6 +81,12 @@ describe('démonstration PhotoZo, les trois prises d’un coup', () => {
       toile.emettre('pointerdown', souris)
       toile.emettre('pointerup', souris)
     })
+    expect(cliquee).toEqual(seule)
+  })
+
+  it('ne laisse pas photographier entre deux prises', async () => {
+    const seule = await serie(() => {})
+    const cliquee = await serie((_, q) => q('.ph-prendre').emettre('click'))
     expect(cliquee).toEqual(seule)
   })
 })
